@@ -5,9 +5,10 @@ import { EMPTY_STRING, LOGIN_ROUTE, SLASH_SYSMBL } from '../../models/main';
 import { getDateTimeFormat, getServerErrorMessage, httpHeaders, nvl, toCamelCaseHash } from '../../common/helper';
 import { startsWith, first, isArray, isEmpty, size, forEach } from 'lodash';
 import { Router } from '@angular/router';
-import { environment } from '../../environments/environment';
+// import { environment } from '../../environments/environment';
 
-const { API_URL } = environment;
+// const { API_URL } = environment;
+const API_URL = EMPTY_STRING;
 
 @Injectable()
 export class CoreService {
@@ -19,6 +20,7 @@ export class CoreService {
   post(url: string, endpoint: string, req: any): Observable<any> {
     const _payload = JSON.stringify(req);
     const _url = this._getUrl(url, endpoint);
+    console.log(_url);
     if (isEmpty(this._httpClient)) {
       return of();
     }

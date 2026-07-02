@@ -94,3 +94,12 @@ export const INJECTION_COMMAND = [
 ];
 
 export type AbmntSafeType = SafeHtml | SafeStyle | SafeScript | SafeUrl | SafeResourceUrl;
+
+/**
+ * @attribute modifiedAt - Date
+ * @attribute data - any
+ */
+export interface IDefaultValueChange {
+  modifiedAt: Date;
+  data: any;
+}

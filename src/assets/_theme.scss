@@ -1,0 +1,66 @@
+.theme-light {
+  @extend .theme-color;
+
+  color-scheme: light;
+
+  // --login-bg-img: url('../assets/images/login_background.svg');
+}
+
+.theme-dark {
+  @extend .theme-color;
+
+  color-scheme: dark;
+
+  // --login-bg-img: url('../assets/images/login_background_dark.svg');
+}
+
+.theme-color {
+  // Font Family
+  --font-family: 'segoe ui', arial, sans-serif;
+  --xs-font-family: sans-serif;
+
+  // Colors
+  --text: light-dark(#505050, #f4f4f4);
+  --place-holder: light-dark(#50505080, #f4f4f480);
+  --input-active: light-dark(#4e9fb4, #3eb1d6);
+  --required: light-dark(#e33333, #f55);
+  --input-invalid: light-dark(#e33333, #f33);
+  --input-invalid-50: light-dark(#e3333380, #f33c);
+  --input-underline: light-dark(#eaeaea, #5f5e5e);
+  --input-underline-readonly: light-dark(#0000006b, #ffffff4d);
+  --input-fill: light-dark(#0000000a, #ffffff0a);
+  --input-border: light-dark(#eaeaea, #5f5e5e);
+  --light-shadow: light-dark(#0000001a, #00000029);
+  --login-label: light-dark(#0a5d85, #00b1ea);
+  --primary-color: light-dark(#0a5d85, #00b1ea);
+  --primary-color-70: light-dark(#0a5d85b3, #00b1eab3);
+  --primary-color-50: light-dark(#0a5d8580, #00b1ea80);
+  --menu-bg: light-dark(#fff, #454545);
+  --header-toggle-bg: light-dark(#ebebeb, #282828);
+  --header-toggle: light-dark(#fafafa, #404040);
+  --popup-shadow: light-dark(#00000029, #000c);
+  --hover-color: #86cceb33;
+  --focus-color: #86cceb80;
+  --shadow-color: #00000029;
+  --primary-icon-color: #0a5d85;
+  --primary-btn: #005d7b;
+  --scrollbar: #75757540;
+  --scrollbar-hover: #75757575;
+
+  // Login
+  --login-header-background: light-dark(#fff, #303030);
+  --login-header-color: light-dark(#0a5d85, #fff);
+  --login-header-shadow: light-dark(#0000000d, #0000001a);
+  --login-bg: light-dark(#eef0ef, #454545);
+  --login-card-bg: light-dark(#fff, #303030);
+
+  // AG grid
+  --ag-header-text: light-dark(#707070, #f5f5f5);
+  --ag-app-bg: light-dark(#f4f4f4, #333);
+  --ag-row-bg: light-dark(#fff, #444);
+  --ag-menu-shadow-color: light-dark(#0000001a, #00000080);
+  --ag-menu-input-bg: light-dark(#ebebeb, #353535);
+  --ag-status-icon: light-dark(#fff, #ffffff1a);
+  --ag-checkbox-bg: light-dark(#ebebeb, #2a2a2a);
+  --ag-checkbox-border: light-dark(#ddd, #5f5e5e);
+}
