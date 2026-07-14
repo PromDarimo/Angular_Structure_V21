@@ -1,0 +1,21 @@
+services:
+  angular:
+    build: .
+
+    container_name: angular-structure
+
+    ports:
+      - "4200:4200"
+
+    environment:
+      BUILD_ENV: dev
+
+    volumes:
+      - .:/app
+      - /app/node_modules
+
+    command: >
+      sh -c "
+      node setup-env.js &&
+      pnpm start
+      "
