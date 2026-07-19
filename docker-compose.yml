@@ -4,11 +4,12 @@ services:
 
     container_name: angular-structure
 
+
     ports:
       - "4200:4200"
 
     environment:
-      BUILD_ENV: dev
+      - BUILD_ENV=dev # base on .env.dev
 
     volumes:
       - .:/app
@@ -19,3 +20,6 @@ services:
       node setup-env.js &&
       pnpm start
       "
+
+# docker build -t angular-structure:latest .
+# docker compose up --build
