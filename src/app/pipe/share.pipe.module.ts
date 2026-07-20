@@ -2,9 +2,7 @@ import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { SafePipe } from './safe.pipe';
 
-const pipes = [
-  SafePipe
-];
+const pipes = [SafePipe];
 
 @NgModule({
   declarations: pipes,

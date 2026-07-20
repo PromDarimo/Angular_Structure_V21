@@ -1,25 +1,25 @@
 services:
   angular:
     build: .
-
-    container_name: angular-structure
-
-
+    image: angular-structure-demo-image
+    container_name: angular-structure-demo-container
     ports:
-      - "4200:4200"
-
+      - '2077:2077'
     environment:
-      - BUILD_ENV=dev # base on .env.dev
-
+      BUILD_ENV: ${BUILD_ENV:-dev} # defualt dev
+      PORT: ${PORT:-2077}
     volumes:
       - .:/app
       - /app/node_modules
-
     command: >
       sh -c "
       node setup-env.js &&
-      pnpm start
+      pnpm start:docker
       "
+    restart: unless-stopped
 
 # docker build -t angular-structure:latest .
 # docker compose up --build
+
+# compose specific env
+# set BUILD_ENV=dev && docker compose up -d --build

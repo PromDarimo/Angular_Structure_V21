@@ -253,7 +253,10 @@
         top: calc($input-height/2);
       }
 
-      &:has(.mdc-floating-label--float-above) .mat-mdc-text-field-wrapper .mat-mdc-form-field-flex .mat-mdc-floating-label {
+      &:has(.mdc-floating-label--float-above)
+        .mat-mdc-text-field-wrapper
+        .mat-mdc-form-field-flex
+        .mat-mdc-floating-label {
         top: 12.5px;
       }
     }
@@ -303,7 +306,9 @@
       top: calc($input-height/2);
     }
 
-    .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mdc-notched-outline--upgraded .mdc-floating-label--float-above {
+    .mat-mdc-text-field-wrapper.mdc-text-field--outlined
+      .mdc-notched-outline--upgraded
+      .mdc-floating-label--float-above {
       --label-transform: translateY(calc(calc(6.75px + var(--floating-label) / 2) * -1)) scale(0.75);
 
       transform: var(--label-transform);

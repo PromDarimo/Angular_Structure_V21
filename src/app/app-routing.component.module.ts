@@ -13,12 +13,12 @@ export const routes: Routes = [
   // }
   {
     path: EMPTY_STRING,
-    component: HomePageComponent,
+    component: HomePageComponent
     // canActivate: [LoggedGuard]
   },
   {
     path: 'homepage',
-    component: HomePageComponent,
+    component: HomePageComponent
     // canActivate: [AuthGuard]
   }
 ];
@@ -27,4 +27,4 @@ export const routes: Routes = [
   imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule]
 })
-export class AppRoutingModule { }
+export class AppRoutingModule {}

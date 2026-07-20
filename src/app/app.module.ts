@@ -8,15 +8,9 @@ import { CoreService } from './services/core/core.service';
 import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { AuthInterceptor } from './interceptor/app.interceptor';
 
-const _components = [
-  AppComponent,
-];
+const _components = [AppComponent];
 
-const _modules = [
-  BrowserModule,
-  AppRoutingModule,
-  NgxSpinnerModule,
-];
+const _modules = [BrowserModule, AppRoutingModule, NgxSpinnerModule];
 
 const _services = [
   CoreService,

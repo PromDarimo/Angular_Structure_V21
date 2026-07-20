@@ -6,7 +6,7 @@ import { LOGIN_INFO_PATH } from '../models/main';
 @Injectable()
 export class AbmntStaticService {
   private readonly _httpClient = inject(HttpClient);
-  private readonly _coreService = inject(CoreService)
+  private readonly _coreService = inject(CoreService);
 
   fetchLoginInfo() {
     return this._httpClient.get(LOGIN_INFO_PATH, {});

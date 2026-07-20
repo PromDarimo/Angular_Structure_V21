@@ -1,8 +1,10 @@
-import { camelCase, includes, join, reduce, some, toUpper, truncate, union } from 'lodash'
-import { EMPTY_STRING, INJECTION_COMMAND, SPACE } from '../models/main';
+/* eslint-disable unused-imports/no-unused-vars */
+/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import { HttpErrorResponse, HttpHeaders } from '@angular/common/http';
 import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
-
+import { camelCase, includes, join, reduce, some } from 'lodash';
+import { EMPTY_STRING, INJECTION_COMMAND, SPACE } from '../models/main';
 
 export const httpHeaders = {
   headers: new HttpHeaders({
@@ -21,8 +23,7 @@ export const getServerErrorMessage = (error: HttpErrorResponse): string => {
     case 500:
       return message;
     default:
-      const msg = message || '500';
-      return `Unexpected error: ${msg}`;
+      return `Unexpected error: ${message || 500 }`;
   }
 };
 
@@ -36,11 +37,15 @@ export const nvl = (inStr: any, ioStr: any): any => {
 
 export const toCamelCaseHash = (hash: any): any => {
   try {
-    return reduce(hash, (obj: any, val: any, key: any) => {
-      const _name = camelCase(key);
-      obj[_name] = val;
-      return obj;
-    }, {});
+    return reduce(
+      hash,
+      (obj: any, val: any, key: any) => {
+        const _name = camelCase(key);
+        obj[_name] = val;
+        return obj;
+      },
+      {}
+    );
   } catch (ex: any) {
     // eslint-disable-next-line no-console
     console.log(`function [getHash] was throw : ${ex.message}`);
@@ -56,12 +61,18 @@ export const convertSeconds = (totalSeconds: number) => {
     { label: 's', value: 1 }
   ];
 
-  const result = reduce(_units, (acc: string[], unit: any) => {
-    const _amount = Math.floor(totalSeconds / unit.value);
-    totalSeconds %= unit.value;
-    if (_amount > 0) { acc.push(`${_amount}${unit.label}`) };
-    return acc;
-  }, []);
+  const result = reduce(
+    _units,
+    (acc: string[], unit: any) => {
+      const _amount = Math.floor(totalSeconds / unit.value);
+      totalSeconds %= unit.value;
+      if (_amount > 0) {
+        acc.push(`${_amount}${unit.label}`);
+      }
+      return acc;
+    },
+    []
+  );
 
   return join(result, SPACE);
 };
@@ -102,9 +113,9 @@ export const customSecurityValidator = (): ValidatorFn => {
     const _dangerousPatterns = INJECTION_COMMAND;
     const hasViolation = some(_dangerousPatterns, (pattern: any) => pattern.test(value));
 
-    return hasViolation ? { 'securityViolation': { value } } : null;
+    return hasViolation ? { securityViolation: { value } } : null;
   };
-}
+};
 
 export const isInjectionInput = (value: string): boolean => {
   if (!value) {

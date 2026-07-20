@@ -1,8 +1,10 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import {
   Directive,
   ElementRef,
   EventEmitter,
   HostListener,
+  inject,
   Input,
   OnChanges,
   Output,
@@ -10,8 +12,8 @@ import {
 } from '@angular/core';
 import { includes, isNil, replace, split, toNumber, trim, truncate } from 'lodash';
 import { nvl } from '../common/helper';
-import { IDefaultValueChange, DOT_SYMBL, EMPTY_STRING, HYPHEN_SYSMBL, ZERO_NUMBER } from '../models/main';
-import { COMMA_REGX, DEGIT_REGEX, ENDING_ZERO_REGEX, LEADING_ZERO_REGEX, NOT_NUMBER_REGEX } from '../models/regx'
+import { DOT_SYMBL, EMPTY_STRING, HYPHEN_SYSMBL, IDefaultValueChange, ZERO_NUMBER } from '../models/main';
+import { COMMA_REGX, DEGIT_REGEX, ENDING_ZERO_REGEX, LEADING_ZERO_REGEX, NOT_NUMBER_REGEX } from '../models/regx';
 
 const ZERO = 0;
 
@@ -28,8 +30,8 @@ export class AbmntNumberFormatDirective implements OnChanges {
   private _real = EMPTY_STRING;
 
   /**
-  * Listener input
-  */
+   * Listener input
+   */
   @HostListener('input', ['$event']) onInput(event: any) {
     this._handleInputValue(event);
   }
@@ -46,7 +48,7 @@ export class AbmntNumberFormatDirective implements OnChanges {
     this._handleFocusout(event);
   }
 
-  constructor(private readonly _hostElement: ElementRef) {}
+  private readonly _hostElement = inject(ElementRef)
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['defaultValue']) {
@@ -118,15 +120,6 @@ export class AbmntNumberFormatDirective implements OnChanges {
     return this._getTruncateValue(value);
   }
 
-  private _getTruncateAfterDot(value: any) {
-    let { beforeDot, afterDot } = this._getSplittedValues(value);
-
-    afterDot = nvl(afterDot, EMPTY_STRING);
-    afterDot = afterDot === EMPTY_STRING ? afterDot : `${DOT_SYMBL}${afterDot}`;
-
-    return `${beforeDot}${afterDot}`;
-  }
-
   private _getSplittedValues(value: any) {
     const [beforeDot, afterDot] = split(value, DOT_SYMBL);
     return { beforeDot, afterDot };
@@ -146,6 +139,7 @@ export class AbmntNumberFormatDirective implements OnChanges {
 
   /** format value on focusin */
   private _getFocusinValue(value: string): string {
+    // eslint-disable-next-line prefer-const
     let [_beforeDot, _afterDot] = split(value, DOT_SYMBL);
     _afterDot = replace(_afterDot, ENDING_ZERO_REGEX, EMPTY_STRING);
 
@@ -171,15 +165,9 @@ export class AbmntNumberFormatDirective implements OnChanges {
       return true;
     }
 
-    const _isNumericInput = DEGIT_REGEX.test(event.key) ||
-    includes([
-      'Backspace',
-      'Delete',
-      'ArrowLeft',
-      'ArrowRight',
-      'Tab',
-      'Enter'
-    ], event.key);
+    const _isNumericInput =
+      DEGIT_REGEX.test(event.key) ||
+      includes(['Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'Tab', 'Enter'], event.key);
 
     if (!_isNumericInput) {
       event.preventDefault();
@@ -199,7 +187,7 @@ export class AbmntNumberFormatDirective implements OnChanges {
    *
    * @PURPOSE Format value after focusout
    *
-  */
+   */
   private _getValueFormatter(value: any): string {
     let _value = this._toNumberFormatter(value);
     let [_beforeDot, _afterDot] = split(_value, DOT_SYMBL);
@@ -222,7 +210,7 @@ export class AbmntNumberFormatDirective implements OnChanges {
    *
    * @PURPOSE Format only beforeDot numbers
    *
-  */
+   */
   private _getFormattedBeforeDot(value: string): string {
     const _maxSize = toNumber(this.field?.size) || 0;
     let beforeDot = this._toInteger(value) as any;
@@ -240,7 +228,7 @@ export class AbmntNumberFormatDirective implements OnChanges {
    *
    * @PURPOSE How value should be formatted after focusout
    *
-  */
+   */
   private _getValueAfterFocusout(value: string): string {
     const [beforeDot, afterDot] = split(value, DOT_SYMBL);
 
@@ -253,6 +241,7 @@ export class AbmntNumberFormatDirective implements OnChanges {
 
   private _getValueAfterCheckNegative(oldValue: string, newValue: string): string {
     if (this._isEnabledNegative() && oldValue.charAt(0) === HYPHEN_SYSMBL) {
+      // eslint-disable-next-line prefer-const
       let { beforeDot, afterDot } = this._getSplittedValues(newValue);
       afterDot = nvl(afterDot, EMPTY_STRING) === EMPTY_STRING ? EMPTY_STRING : `${DOT_SYMBL}${afterDot}`;
       return beforeDot === '0' ? `${beforeDot}${afterDot}` : `${HYPHEN_SYSMBL}${newValue}`;
@@ -283,7 +272,7 @@ export class AbmntNumberFormatDirective implements OnChanges {
    *
    * @PURPOSE whether to format number as decimal and should add extra zeros or not
    *
-  */
+   */
   private _getFormattedFocusoutValue(beforeDot: string, afterDot: string): string {
     const _decimalPlaces = this._getDecimalPlaces();
     const _beforeDot = nvl(beforeDot, ZERO_NUMBER);
@@ -311,7 +300,7 @@ export class AbmntNumberFormatDirective implements OnChanges {
    *
    * - formatNumber = 'number' => value = 0.1
    *
-  */
+   */
   private _expendZeroNumber(value: string, decimalPlace: number): string {
     if (decimalPlace === 0) {
       return EMPTY_STRING;
@@ -332,7 +321,7 @@ export class AbmntNumberFormatDirective implements OnChanges {
    *
    * @PURPOSE Format value on user input
    *
-  */
+   */
   private _getFormattedValue(value: string): string {
     const _decimalPlaces = this._getDecimalPlaces();
     let [_beforeDot, _afterDot] = split(value, DOT_SYMBL);
@@ -398,10 +387,10 @@ export class AbmntNumberFormatDirective implements OnChanges {
     switch (true) {
       case isNil(value):
       case maxSize === 0:
-      case (value.length <= maxSize):
+      case value.length <= maxSize:
         return value;
-      case (value.length > maxSize):
-        return truncate(value, { 'length': maxSize, 'omission': EMPTY_STRING });
+      case value.length > maxSize:
+        return truncate(value, { length: maxSize, omission: EMPTY_STRING });
       default:
         return value;
     }

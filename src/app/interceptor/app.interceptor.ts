@@ -15,12 +15,12 @@ export class AuthInterceptor implements HttpInterceptor {
   // private _standardKey!: string;
 
   constructor() {
-    console.log("Interceptor Construct");
+    console.log('Interceptor Construct');
   }
 
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     console.log(req);
-    console.log("meeeeeeeeeeee");
+    console.log('meeeeeeeeeeee');
     const _currentDate = moment();
     // generate keys for encryption
     // this._standardKey = this._secureAuthService.getSecureKey(_currentDate, 16);

@@ -6,7 +6,7 @@ export const INTERVAL_COOKIE = 'interval';
 /**
  * @attribute name - `string`
  * @attribute value - `string`
-*/
+ */
 export interface IAbmntSecureCookie {
   name: string;
   value: string;

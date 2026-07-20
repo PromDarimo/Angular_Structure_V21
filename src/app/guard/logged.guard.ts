@@ -25,14 +25,14 @@ export class LoggedGuard implements CanActivate {
   }
 
   private _notActive(): Observable<boolean> {
-    return new Observable((observer) => {
+    return new Observable(observer => {
       observer.next(false);
       observer.complete();
     });
   }
 
   private _isActive(): Observable<boolean> {
-    return new Observable((observer) => {
+    return new Observable(observer => {
       observer.next(true);
       observer.complete();
     });

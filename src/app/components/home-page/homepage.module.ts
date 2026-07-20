@@ -1,4 +1,3 @@
-
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
@@ -6,15 +5,9 @@ import { AbmntStaticService } from '../../services/static.service';
 import { HomePageComponent } from './homepage.component';
 import { CoreService } from '../../services/core/core.service';
 
-const _modules = [
-  CommonModule,
-];
+const _modules = [CommonModule];
 
-const _services = [
-  CoreService,
-  AbmntStaticService,
-  provideHttpClient(withInterceptorsFromDi())
-];
+const _services = [CoreService, AbmntStaticService, provideHttpClient(withInterceptorsFromDi())];
 
 // const authInterceptorProviders = [
 //   {
@@ -29,7 +22,7 @@ const _services = [
   imports: _modules,
   exports: [HomePageComponent],
   providers: [
-    ..._services,
+    ..._services
     // ...authInterceptorProviders
   ]
 })

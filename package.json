@@ -3,25 +3,20 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve --host 0.0.0.0 --live-reload true --configuration development",
+    "start": "ng serve",
     "build": "ng build",
-    "watch": "ng build --watch --configuration development",
-    "test": "ng test"
-  },
-  "prettier": {
-    "printWidth": 100,
-    "singleQuote": true,
-    "overrides": [
-      {
-        "files": "*.html",
-        "options": {
-          "parser": "angular"
-        }
-      }
-    ]
+    "start:docker": "ng serve --host 0.0.0.0 --port ${PORT:-2077}",
+    "docker:dev": "set BUILD_ENV=dev && docker compose up -d --build",
+    "docker:uat": "set BUILD_ENV=uat && docker compose up -d --build",
+    "docker:prod": "set BUILD_ENV=production && docker compose up -d --build",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "prepare": "husky"
   },
   "private": true,
-  "packageManager": "pnpm@9.15.9",
+  "packageManager": "pnpm@11.15.1",
   "dependencies": {
     "@angular/animations": "^21.2.18",
     "@angular/cdk": "^21.0.0",
@@ -38,6 +33,7 @@
     "ngx-cookie": "^6.0.1",
     "ngx-cookie-service": "^21.3.1",
     "ngx-spinner": "^21.1.0",
+    "pnpm": "^11.15.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "^0.16.2"
@@ -46,13 +42,32 @@
     "@angular/build": "^21.2.18",
     "@angular/cli": "^21.2.18",
     "@angular/compiler-cli": "^21.2.18",
+    "@eslint/js": "^10.0.1",
     "@tailwindcss/postcss": "^4.3.2",
     "@types/crypto-js": "^4.2.2",
     "@types/lodash": "^4.17.24",
+    "angular-eslint": "^22.1.0",
+    "eslint": "^10.7.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-prettier": "^5.5.6",
+    "eslint-plugin-unused-imports": "^4.4.1",
+    "husky": "^9.1.7",
     "jsdom": "^27.1.0",
+    "lint-staged": "^17.1.0",
     "postcss": "^8.5.16",
+    "prettier": "^3.9.5",
     "tailwindcss": "^4.3.2",
     "typescript": "~5.9.2",
+    "typescript-eslint": "^8.64.0",
     "vitest": "^4.0.8"
+  },
+  "lint-staged": {
+    "*.{ts,js}": [
+      "eslint --fix"
+    ],
+    "*.{html,css,scss,json}": [
+      "prettier --write"
+    ]
   }
 }

@@ -1,4 +1,4 @@
-import { Component, signal, inject } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { AbmntStaticService } from './services/static.service';
 
 @Component({
@@ -7,15 +7,15 @@ import { AbmntStaticService } from './services/static.service';
   styleUrl: './app.component.scss',
   standalone: false
 })
-export class AppComponent {
+export class AppComponent implements OnInit {
   protected readonly title = signal('angular-structure');
 
   private readonly _staticService = inject(AbmntStaticService);
 
   ngOnInit(): void {
-    this._staticService.fetchMockApiData()
-      .subscribe((res) => {
-        console.log(res);
-      })
+    this._staticService.fetchMockApiData().subscribe(res => {
+      // eslint-disable-next-line no-console
+      console.log(res);
+    });
   }
 }

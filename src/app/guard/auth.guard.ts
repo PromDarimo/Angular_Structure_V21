@@ -1,10 +1,5 @@
 import { Injectable, NgZone } from '@angular/core';
-import {
-  ActivatedRouteSnapshot,
-  CanActivate,
-  Router,
-  RouterStateSnapshot
-} from '@angular/router';
+import { ActivatedRouteSnapshot, CanActivate, Router, RouterStateSnapshot } from '@angular/router';
 import { Observable } from 'rxjs';
 // import { AbmntTokenStorageService } from '../service/token-storage.service';
 import { isEmpty } from 'lodash';
@@ -44,14 +39,14 @@ export class AuthGuard implements CanActivate {
   }
 
   private _notActive(): Observable<boolean> {
-    return new Observable((observer) => {
+    return new Observable(observer => {
       observer.next(false);
       observer.complete();
     });
   }
 
   private _isActive(): Observable<boolean> {
-    return new Observable((observer) => {
+    return new Observable(observer => {
       observer.next(true);
       observer.complete();
     });

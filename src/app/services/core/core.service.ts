@@ -14,7 +14,7 @@ const API_URL = EMPTY_STRING;
 export class CoreService {
   constructor(
     private readonly _httpClient: HttpClient,
-    private readonly _router: Router,
+    private readonly _router: Router
   ) {}
 
   post(url: string, endpoint: string, req: any): Observable<any> {
@@ -25,11 +25,10 @@ export class CoreService {
       return of();
     }
 
-    return this._httpClient?.post(_url, _payload, httpHeaders)
-      .pipe(
-        mergeMap(this._afterHttpReponse.bind(this)),
-        catchError((response) => this._httpErrorHandling(toCamelCaseHash(response)))
-      );
+    return this._httpClient?.post(_url, _payload, httpHeaders).pipe(
+      mergeMap(this._afterHttpReponse.bind(this)),
+      catchError(response => this._httpErrorHandling(toCamelCaseHash(response)))
+    );
   }
 
   private _getUrl(url: string, endpoint: string) {
@@ -51,7 +50,6 @@ export class CoreService {
 
     return `${url}${SLASH_SYSMBL}${endpoint}`;
   }
-
 
   private _afterHttpReponse(res: any): Observable<any> {
     const _isEmptyError = this._isNotResponseError(res);
@@ -75,8 +73,8 @@ export class CoreService {
   }
 
   /**
-  * Handling error with http code: 4xx, 5xxx
-  */
+   * Handling error with http code: 4xx, 5xxx
+   */
   private _httpErrorHandling(error: HttpErrorResponse): Observable<any> {
     let errorMsg: string;
 

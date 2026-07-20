@@ -4,7 +4,6 @@ const LOCAL_DATA = 'local-data';
 
 @Injectable()
 export class AppStorageService {
-
   /**
    *
    * @param key string
@@ -39,4 +38,3 @@ export class AppStorageService {
     return localStorage.getItem(key); // if not work use JSON.parse(key)
   }
 }
-
