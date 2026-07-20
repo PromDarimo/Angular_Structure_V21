@@ -1,10 +1,14 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
+ 
+/* eslint-disable no-console */
+/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable unused-imports/no-unused-vars */
+import { HttpEvent, HttpHandler, HttpInterceptor, HttpRequest } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { HttpRequest, HttpHandler, HttpEvent, HttpInterceptor } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { isEmpty, last, split } from 'lodash-es';
 import moment, { Moment } from 'moment';
-import { isEmpty, last, split } from 'lodash';
+import { Observable } from 'rxjs';
 import { EMPTY_STRING, SLASH_SYSMBL } from '../models/main';
-import { CoreService } from '../services/core/core.service';
 import { SecureAuthService } from '../services/secure-auth.service';
 
 const LOGIN_ENPOINT = 'getLogin';
@@ -20,7 +24,6 @@ export class AuthInterceptor implements HttpInterceptor {
 
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     console.log(req);
-    console.log('meeeeeeeeeeee');
     const _currentDate = moment();
     // generate keys for encryption
     // this._standardKey = this._secureAuthService.getSecureKey(_currentDate, 16);

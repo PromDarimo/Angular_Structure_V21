@@ -36,7 +36,6 @@ module.exports = tseslint.config(
 
     rules: {
       '@angular-eslint/prefer-standalone': 'off',
-
       '@angular-eslint/component-class-suffix': [
         'error',
         {
@@ -48,7 +47,7 @@ module.exports = tseslint.config(
         'error',
         {
           type: 'element',
-          prefix: 'app',
+          prefix: 'app', // Prefix project name
           style: 'kebab-case'
         }
       ],
@@ -103,14 +102,15 @@ module.exports = tseslint.config(
         'error',
         {
           alphabetical: false,
-          order: [
-            'STRUCTURAL_DIRECTIVE',
-            'TEMPLATE_REFERENCE',
-            'ATTRIBUTE_BINDING',
-            'INPUT_BINDING',
-            'TWO_WAY_BINDING',
-            'OUTPUT_BINDING'
-          ]
+           order: [
+              "STRUCTURAL_DIRECTIVE", // e.g. `*ngIf="true"`, `*ngFor="let item of items"`
+              "TEMPLATE_REFERENCE", // e.g. `<input #inputRef>`
+              "ATTRIBUTE_BINDING", // e.g. `<input required>`, `id="3"`
+              "INPUT_BINDING", // e.g. `[id]="3"`, `[attr.colspan]="colspan"`, [style.width.%]="100",
+                              //  [@triggerName]="expression", `bind-id="handleChange()"`
+              "TWO_WAY_BINDING", // e.g. `[(id)]="id"`, `bindon-id="id"
+              "OUTPUT_BINDING" // e.g. `(idChange)="handleChange()"`, `on-id="handleChange()"`
+            ]
         }
       ]
     }

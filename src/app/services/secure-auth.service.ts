@@ -1,5 +1,7 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import { Injectable } from '@angular/core';
-import { size } from 'lodash';
+import { size } from 'lodash-es';
 import { EMPTY_STRING } from '../models/main';
 
 const PWD_LENGTH = 8;

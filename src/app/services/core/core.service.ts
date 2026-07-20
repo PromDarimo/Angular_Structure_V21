@@ -1,12 +1,14 @@
+/* eslint-disable no-console */
+/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @angular-eslint/prefer-inject */
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { catchError, mergeMap, Observable, of } from 'rxjs';
-import { EMPTY_STRING, LOGIN_ROUTE, SLASH_SYSMBL } from '../../models/main';
-import { getDateTimeFormat, getServerErrorMessage, httpHeaders, nvl, toCamelCaseHash } from '../../common/helper';
-import { startsWith, first, isArray, isEmpty, size, forEach } from 'lodash';
 import { Router } from '@angular/router';
+import { isEmpty, startsWith } from 'lodash-es';
+import { catchError, mergeMap, Observable, of } from 'rxjs';
+import { getServerErrorMessage, httpHeaders, nvl, toCamelCaseHash } from '../../common/helper';
+import { EMPTY_STRING, LOGIN_ROUTE, SLASH_SYSMBL } from '../../models/main';
 // import { environment } from '../../environments/environment';
-
 // const { API_URL } = environment;
 const API_URL = EMPTY_STRING;
 

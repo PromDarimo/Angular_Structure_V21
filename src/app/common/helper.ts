@@ -3,7 +3,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { HttpErrorResponse, HttpHeaders } from '@angular/common/http';
 import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
-import { camelCase, includes, join, reduce, some } from 'lodash';
+import { camelCase, includes, join, reduce, some } from 'lodash-es';
 import { EMPTY_STRING, INJECTION_COMMAND, SPACE } from '../models/main';
 
 export const httpHeaders = {
