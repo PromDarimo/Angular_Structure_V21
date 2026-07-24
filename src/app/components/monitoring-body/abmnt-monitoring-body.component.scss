@@ -1,0 +1,103 @@
+@use '../../../assets/mixin' as mix;
+
+$tab-color: #0a5d85;
+$bg-color: var(--ag-app-bg);
+
+.abmnt_ {
+  &_body {
+    display: flex;
+    flex-flow: column;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background-color: $bg-color;
+  }
+
+  &_content {
+    flex: 1 1 auto;
+    padding: 0 7px 0 15px;
+    overflow: hidden;
+  }
+
+  &_tab {
+    flex: 1 1 auto;
+    overflow: hidden;
+
+    &_group {
+      gap: 12px;
+      height: 100%;
+    }
+
+    // Header
+    .mat-mdc-tab-header {
+      flex: 0 0 38px;
+      padding: 0 30px;
+      border-bottom: none;
+    }
+
+    // Container
+    .mat-mdc-tab-label-container {
+      flex-grow: 0;
+    }
+
+    // List
+    .mat-mdc-tab-list {
+      @include mix.flex(row, normal, center);
+
+      padding: 5px;
+      border-radius: 18px;
+      background-color: blue;
+      border: 1px solid yellow;
+    }
+
+    // Individual tab
+    .mdc-tab {
+      min-width: 90px;
+      height: 26px;
+      padding: 0;
+      border-radius: 18px;
+    }
+
+    // Text
+    .mdc-tab__text-label {
+      font: 600 14px/20px var(--font-family);
+      color: $tab-color;
+      transition: .15s ease-in-out;
+    }
+
+    // Active text
+    .mdc-tab--active .mdc-tab__text-label {
+      color: #fff;
+    }
+
+    // Active indicator (ink bar)
+    .mdc-tab-indicator__content--underline {
+      height: 26px;
+      border: none;
+      border-radius: 18px;
+      background-color: red;
+    }
+
+    .mat-mdc-tab-body-content {
+      overflow: hidden;
+    }
+  }
+
+  &_progress_bar_wrapper {
+    width: 98%;
+    height: .5px;
+    margin: 0 auto 1px;
+  }
+}
+
+::ng-deep {
+  .abmnt__progress_bar .mdc-linear-progress__bar-inner {
+    border-color: $tab-color;
+  }
+
+  .abmnt__progress_bar .mdc-linear-progress__buffer-bar {
+    height: .5px;
+    background-color: $tab-color;
+    opacity: .2;
+  }
+}

@@ -1,0 +1,494 @@
+<div
+  cdkDrag
+  cdkDragRootElement=".cdk-overlay-pane"
+  cdkDragBoundary=".cdk-overlay-container"
+  class="abmnt__modify"
+  [class.abmnt__hidden]="isActionHidden"
+  [class.abmnt__no_hidden]="!isActionHidden"
+  [@animation]="animationState"
+  (@animation.done)="onAnimationEnd($event)"
+>
+  <div class="abmnt__modify_header">
+    <div class="abmnt__modify_title_wrapper">
+      <span class="abmnt__modify_icon"></span>
+      <div class="abmnt__modify_title">
+        {{ isHasNote ? title : 'Modify' }} >
+        @if (!data.isModifyJob) {
+          <span>Server</span>
+        }
+        <span [matTooltip]="data.name">{{ data.name }}</span>
+      </div>
+    </div>
+
+    <button
+      matSuffix
+      mat-button
+      type="button"
+      class="abmnt__modify_close_btn"
+      (click)="close()"
+    >
+      <mat-icon [outerHTML]="icon | safe: 'html'"></mat-icon>
+    </button>
+  </div>
+
+  @if (data.isModifyJob) {
+    <div class="abmnt__modify_project">
+      Project:
+
+      <span [matTooltip]="data.projectName">
+        {{ data.projectName }}
+      </span>
+    </div>
+
+    <form
+      class="abmnt__modify_form"
+      [formGroup]="formGroups"
+      (submit)="submit()"
+    >
+      <!-- endpoint -->
+      <mat-form-field
+        appearance="outline"
+        class="abmnt__modify_input"
+      >
+        <mat-label>Endpoint job name</mat-label>
+        <input
+          #inputProject
+          matInput
+          type="text"
+          formControlName="endpoint"
+        />
+        @if (endpointCtrl?.hasError('required')) {
+          <mat-error>Endpoint job name is required</mat-error>
+        }
+      </mat-form-field>
+
+      <div class="abmnt__group">
+        <!-- Interval type -->
+        <mat-form-field
+          appearance="outline"
+          class="abmnt__modify_input"
+        >
+          <mat-label>Interval Type</mat-label>
+          <mat-select
+            panelClass="abmnt__modify_menu"
+            formControlName="intervalType"
+          >
+            @for (type of intervalTypes; track type.name) {
+              <mat-option [value]="type">
+                {{ type.name }}
+              </mat-option>
+            }
+          </mat-select>
+          @if (intervalTypeCtrl?.hasError('required')) {
+            <mat-error>Interval type is required</mat-error>
+          }
+        </mat-form-field>
+
+        <!-- max response -->
+        <mat-form-field
+          appearance="outline"
+          class="abmnt__modify_input"
+        >
+          <mat-label>Max response (seconds)</mat-label>
+          <input
+            abmntNumberFormat
+            matInput
+            formControlName="maxResponse"
+          />
+          @if (maxResponseCtrl?.hasError('required')) {
+            <mat-error>New project max response is required</mat-error>
+          }
+        </mat-form-field>
+      </div>
+
+      <!-- option type -->
+      <mat-form-field
+        appearance="outline"
+        class="abmnt__modify_input"
+      >
+        <mat-label>Option Type</mat-label>
+        <mat-select
+          panelClass="abmnt__modify_menu"
+          formControlName="optionType"
+        >
+          @for (type of optionTypes; track type.name) {
+            <mat-option [value]="type">
+              {{ type.name }}
+            </mat-option>
+          }
+        </mat-select>
+        @if (optionTypeCtrl?.hasError('required')) {
+          <mat-error>Option type is required</mat-error>
+        }
+      </mat-form-field>
+
+      <div [ngClass]="{ 'abmnt__group': schedule.isTimeRange }">
+        <!-- Schedule type -->
+        <mat-form-field
+          appearance="outline"
+          class="abmnt__modify_input"
+        >
+          <mat-label>Schedule Type</mat-label>
+          <mat-select
+            panelClass="abmnt__modify_menu"
+            formControlName="scheduleType"
+            (selectionChange)="onSelectScheduleType($event)"
+          >
+            @for (type of scheduleTypes; track type.name) {
+              <mat-option [value]="type">
+                {{ type.name }}
+              </mat-option>
+            }
+          </mat-select>
+          @if (scheduleTypeCtrl?.hasError('required')) {
+            <mat-error>Schedule type is required</mat-error>
+          }
+        </mat-form-field>
+
+        <!-- interval -->
+        @if (isEnableIntervalAmount) {
+          <mat-form-field
+            appearance="outline"
+            class="abmnt__modify_input"
+          >
+            <mat-label>Interval (seconds)</mat-label>
+            <input
+              abmntNumberFormat
+              matInput
+              formControlName="interval"
+            />
+            @if (intervalCtrl?.hasError('required')) {
+              <mat-error>New project interval is required</mat-error>
+            }
+          </mat-form-field>
+        }
+      </div>
+
+      <!-- Days -->
+      @if (!schedule.isLastDay) {
+        <mat-form-field
+          appearance="outline"
+          class="abmnt__modify_input"
+        >
+          <mat-label>Schedule Date (days)</mat-label>
+          <mat-select
+            multiple
+            panelClass="abmnt__modify_menu"
+            formControlName="days"
+            (selectionChange)="onSelectDay($event)"
+          >
+            @if (!schedule.isSpecificDay) {
+              @for (day of days; track day.name; let last = $last) {
+                <mat-option
+                  [value]="day"
+                  [disabled]="!last && isAllDay"
+                >
+                  {{ day.name }}
+                </mat-option>
+              }
+            }
+
+            @if (schedule.isSpecificDay) {
+              @for (day of specificDays; track day.name) {
+                <mat-option
+                  [value]="day"
+                >
+                  {{ day.name }}
+                </mat-option>
+              }
+            }
+          </mat-select>
+          @if (daysCtrl?.hasError('required')) {
+            <mat-error>Schedule date(s) is required</mat-error>
+          }
+        </mat-form-field>
+      }
+
+      <!-- isSpecific Day -->
+      @if (schedule.isSpecificDay) {
+        <div class="abmnt__toggle">
+          <span class="abmnt__toggle_label">
+            Enable Schedule Time
+          </span>
+        </div>
+      }
+
+      <!-- isSpecific Time || isLastDay -->
+      @if (isSpecificTimeOrLastDay) {
+        <div class="abmnt__toggle">
+          <span class="abmnt__toggle_label">
+            Schedule Time
+          </span>
+        </div>
+      }
+
+      <!-- isTimeRange -->
+      @if (schedule.isTimeRange) {
+        <div class="abmnt__toggle">
+          <span class="abmnt__toggle_label">
+            From Time to Time
+          </span>
+        </div>
+      }
+
+      <!-- Time -->
+      @if (isDisplayTime) {
+        <mat-form-field
+          appearance="outline"
+          class="abmnt__modify_input"
+        >
+          <mat-label>Schedule Time (times)</mat-label>
+          <mat-select
+            multiple
+            panelClass="abmnt__modify_menu"
+            formControlName="times"
+            (selectionChange)="onSelectTime($event)"
+          >
+            @for (time of times; track time.name) {
+              <mat-option [value]="time">
+                {{ time.name }}
+              </mat-option>
+            }
+          </mat-select>
+          @if (timesCtrl?.hasError('required')) {
+            <mat-error>Schedule Time(s) is required</mat-error>
+          }
+        </mat-form-field>
+      }
+
+      @if (schedule.isTimeRange) {
+        <div class="abmnt__group">
+          <!-- From time -->
+          <mat-form-field
+            appearance="outline"
+            class="abmnt__modify_input"
+          >
+            <mat-label>From Time</mat-label>
+            <mat-select
+              panelClass="abmnt__modify_menu"
+              formControlName="fromTime"
+            >
+              @for (time of fromTimes; track time.name) {
+                <mat-option [value]="time">
+                  {{ time.name }}
+                </mat-option>
+              }
+            </mat-select>
+            @if (fromTimeCtrl?.hasError('required')) {
+              <mat-error>From Time is required</mat-error>
+            }
+          </mat-form-field>
+
+          <!-- To time -->
+          <mat-form-field
+            appearance="outline"
+            class="abmnt__modify_input"
+          >
+            <mat-label>To Time</mat-label>
+            <mat-select
+              panelClass="abmnt__modify_menu"
+              formControlName="toTime"
+            >
+              @for (time of toTimes; track time.name) {
+                <mat-option [value]="time">
+                  {{ time.name }}
+                </mat-option>
+              }
+            </mat-select>
+            @if (toTimeCtrl?.hasError('required')) {
+              <mat-error>To Time is required</mat-error>
+            }
+          </mat-form-field>
+        </div>
+      }
+
+      <!-- Hidden Note -->
+      @if (isHasNote) {
+        <mat-form-field
+          class="abmnt__modify_textarea"
+          appearance="outline"
+        >
+          <mat-label>Reasion</mat-label>
+          <textarea
+            #inputNote
+            matInput
+            abmntIgnoreDuplSpaces
+            cdkTextareaAutosize
+            cdkAutosizeMinRows="6"
+            cdkAutosizeMaxRows="12"
+            formControlName="hiddenNote"
+            [isSingleSpace]="true"
+            >
+          </textarea>
+          @if (hiddenNoteCtrl?.hasError('required')) {
+            <mat-error>Note is required</mat-error>
+          }
+        </mat-form-field>
+      }
+
+      <div class="abmnt__modify_footer">
+        <button
+          mat-button
+          type="button"
+          class="abmnt__modify_footer_close_btn"
+          (click)="close()"
+        >
+          Close
+        </button>
+
+        <button
+          mat-button
+          type="submit"
+          [class.abmnt__modify_footer_save_btn]="!isActionUnhidden"
+          [class.abmnt__modify_footer_hidden]="isActionUnhidden"
+          [disabled]="formGroups.invalid || !isHasPreModifyJob"
+        >
+          {{ isHasNote ? title : 'Save' }}
+        </button>
+      </div>
+    </form>
+  }
+
+  @if (!data.isModifyJob) {
+    <form
+      class="abmnt__modify_form"
+      [formGroup]="formGroups"
+      (submit)="submit()"
+    >
+      <!-- server lists -->
+      <mat-form-field
+        appearance="outline"
+        class="abmnt__modify_input"
+      >
+        <mat-select
+          placeholder="Server List"
+          panelClass="abmnt__modify_menu"
+          [value]="selectedServer"
+          (selectionChange)="onSelectServer($event)"
+        >
+          @for (filter of serverFilterList; track filter.serverName) {
+            <mat-option [value]="filter">
+              {{ filter.serverName }}
+            </mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <div class="abmnt__server_modify">
+        <!-- old ip -->
+        <mat-form-field
+          appearance="outline"
+          class="abmnt__modify_input"
+        >
+          <mat-label>IP</mat-label>
+          <input
+            #ipInput
+            matInput
+            type="text"
+            formControlName="ip"
+          />
+        </mat-form-field>
+
+        <!-- old port -->
+        <mat-form-field
+          appearance="outline"
+          class="abmnt__modify_input"
+        >
+          <mat-label>Port</mat-label>
+          <input
+            abmntNumberFormat
+            matInput
+            type="text"
+            formControlName="port"
+          />
+        </mat-form-field>
+      </div>
+
+      <div class="abmnt__modify_new_changes"></div>
+
+      <!-- new server name -->
+      <mat-form-field
+        appearance="outline"
+        class="abmnt__modify_input"
+      >
+        <mat-label>New Name</mat-label>
+        <input
+          matInput
+          type="text"
+          formControlName="newServerName"
+        />
+        @if (newServerNameCtrl?.hasError('required')) {
+          <mat-error>New server's name is required</mat-error>
+        }
+      </mat-form-field>
+
+      <div class="abmnt__server_modify">
+        <!-- new ip -->
+        <mat-form-field
+          appearance="outline"
+          class="abmnt__modify_input"
+        >
+          <mat-label>New IP</mat-label>
+          <input
+            matInput
+            type="text"
+            formControlName="newIp"
+          />
+          @if (newIpCtrl?.hasError('required')) {
+            <mat-error>New server's IP is required</mat-error>
+          }
+        </mat-form-field>
+
+        <!-- new port -->
+        <mat-form-field
+          appearance="outline"
+          class="abmnt__modify_input"
+        >
+          <mat-label>New Port</mat-label>
+          <input
+            abmntNumberFormat
+            matInput
+            type="text"
+            formControlName="newPort"
+          />
+          @if (newPortCtrl?.hasError('required')) {
+            <mat-error>New server's port is required</mat-error>
+          }
+        </mat-form-field>
+      </div>
+
+      <div class="abmnt__modify_footer">
+        <span>
+          <button
+            mat-button
+            type="button"
+            class="abmnt__modify_footer_delete_btn"
+            [matTooltip]="'Delete'"
+            (click)="onDeleteServer()"
+          >
+            <div [outerHTML]="deleteIcon | safe: 'html'"></div>
+          </button>
+        </span>
+
+        <div class="abmnt__modify_footer_submit">
+          <button
+            mat-button
+            type="button"
+            class="abmnt__modify_footer_close_btn"
+            (click)="close()"
+          >
+            Close
+          </button>
+
+          <button
+            mat-button
+            type="submit"
+            class="abmnt__modify_footer_save_btn"
+          >
+            Save
+          </button>
+        </div>
+      </div>
+    </form>
+  }
+</div>

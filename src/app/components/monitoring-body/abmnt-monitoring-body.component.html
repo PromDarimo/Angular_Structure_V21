@@ -1,0 +1,35 @@
+<div class="abmnt__body">
+  <abmnt-monitoring-header
+    [filterGirdApi]="filterGirdInputApi"
+    (tabChanged)="onTabChange($event)"
+    (requestedLinuxUrl)="requestLinuxUrl($event)"
+    (requestedApiUrl)="requestApiUrl($event)"
+  ></abmnt-monitoring-header>
+
+  <div class="abmnt__progress_bar_wrapper">
+    <mat-progress-bar
+      mode="determinate"
+      class="abmnt__progress_bar"
+      [value]="progressValue"
+    ></mat-progress-bar>
+  </div>
+
+  <div class="abmnt__content">
+    <!-- <ng-container *ngTemplateOutlet="isSelectedLinux ? linuxJobTemplate : restApiTemplate"></ng-container> -->
+
+    <!-- <ng-template #linuxJobTemplate> -->
+      <abmnt-linux-job
+        (searchFilterInput)="searchFilter($event)"
+      ></abmnt-linux-job>
+    <!-- </ng-template> -->
+<!-- 
+    <ng-template #restApiTemplate>
+      <abmnt-rest-api
+        [restApiurl]="apiUrl"
+        [interval]="interval"
+        [rowData]="rowData"
+        (searchFilterInput)="searchFilter($event)"
+        ></abmnt-rest-api>
+    </ng-template> -->
+  </div>
+</div>

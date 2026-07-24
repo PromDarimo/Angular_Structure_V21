@@ -1,0 +1,118 @@
+<div
+  cdkDrag
+  class="abmnt__dialog"
+  cdkDragBoundary=".cdk-overlay-container"
+  cdkDragRootElement=".cdk-overlay-pane"
+>
+  <!-- Header -->
+  <div
+    cdkDragHandle
+    class="abmnt__dialog_header"
+  >
+    <!-- Title -->
+    <span class="abmnt__dialog_header_title">
+      {{ data.title }}
+    </span>
+  </div>
+
+  <!-- Body -->
+  <div
+    mat-dialog-content
+    class="abmnt__dialog_body"
+  >
+    <div
+      *ngIf="!isStepper"
+      class="abmnt__dialog_detail"
+    >
+      {{ description }}
+    </div>
+
+    <ng-template [ngIf]="isStepper">
+      <mat-stepper
+        class="abmnt__dialog_stepper"
+        [disableRipple]="true"
+      >
+        <mat-step *ngFor="let item of data.content; let isFirst = first; let isLast = last; let i = index">
+          <ng-template
+            matStepperIcon="number"
+            let-index="index"
+          >
+            <div>{{ index + 1 }}</div>
+          </ng-template>
+
+          <ng-template
+            matStepperIcon="edit"
+            let-index="index"
+          >
+            <div>{{ index + 1 }}</div>
+          </ng-template>
+
+          <ng-template
+            matStepperIcon="done"
+            let-index="index"
+          >
+            <div>{{ index + 1 }}</div>
+          </ng-template>
+
+          <ng-template matStepLabel>{{ item.title }}</ng-template>
+
+          <div class="abmnt__dialog_stepper_content">
+            <span class="abmnt__dialog_stepper_title">
+              {{ item.title }}
+            </span>
+
+            <span class="abmnt__dialog_detail">{{ item.desc }}</span>
+          </div>
+
+          <div class="abmnt__dialog_stepper_footer">
+            <div [hidden]="!isFirst"></div>
+
+            <button
+              *ngIf="!isFirst"
+              mat-button
+              matStepperPrevious
+              class="abmnt__dialog_action_btn"
+              type="button"
+            >
+              Previous
+            </button>
+
+            <button
+              *ngIf="!isLast"
+              mat-button
+              matStepperNext
+              class="abmnt__dialog_action_btn"
+              type="button"
+            >
+              Next
+            </button>
+
+            <button
+              *ngIf="isLast"
+              mat-button
+              type="button"
+              class="abmnt__dialog_action_btn"
+              [mat-dialog-close]="true"
+            >
+              Accept
+            </button>
+          </div>
+        </mat-step>
+      </mat-stepper>
+    </ng-template>
+  </div>
+
+  <div
+    *ngIf="!isStepper"
+    class="abmnt__dialog_footer"
+  >
+    <button
+      mat-button
+      type="button"
+      class="abmnt__dialog_action_btn"
+      [mat-dialog-close]="true"
+    >
+      Accept
+    </button>
+  </div>
+</div>

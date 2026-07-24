@@ -1,0 +1,14 @@
+{
+  "users": [
+    {
+      "username": "admin",
+      "password": "12345678",
+      "role": "ADMIN"
+    },
+    {
+      "username": "yang_sina",
+      "password": "yangsina",
+      "role": "USER"
+    }
+  ]
+}

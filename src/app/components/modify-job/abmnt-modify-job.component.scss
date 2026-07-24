@@ -1,0 +1,457 @@
+@use '../../../assets/mixin' as mix;
+@use '../../../assets/svg' as icon;
+
+$text: var(--text);
+$primary-color: var(--primary-color);
+$primary-bg: var(--primary-btn);
+$shadow: var(--popup-shadow);
+$menu-bg: var(--menu-bg);
+$light-shadow: var(--light-shadow);
+$scrollshadow: var(--scrollbar);
+$border: var(--input-border);
+
+$dialog-bg: light-dark(#fff, #444);
+$input-bg: light-dark(#fff, #333);
+$check-box: light-dark(#505050, #fff);
+
+$save-btn: light-dark(#ececee, #333);
+$delete-btn: light-dark(#e33333, #f55);
+$project-bg: light-dark(#c3e4ff33, #0069bf33);
+
+$focus-border: #e33333;
+
+$white: #fff;
+
+:host ::ng-deep .abmnt_ {
+
+  &_group {
+    @include mix.flex(row, normal, normal);
+    gap: 6px;
+  }
+
+  &_hidden {
+    width: 750px;
+  }
+
+  &_no_hidden {
+    width: 550px;
+  }
+
+  // Modify dialog
+  &_modify {
+    @include mix.flex(column, normal, normal);
+    width: 550px;
+    background: $dialog-bg;
+    border-radius: 10px;
+    box-shadow: 0 0 10px $shadow;
+
+    &_header {
+      @include mix.flex(row, space-between, center);
+      flex: 0 0 66px;
+      gap: 12px;
+      padding: 0 20px;
+      overflow: hidden;
+    }
+
+    &_title {
+      @include mix.text-ellipse;
+
+      &_wrapper {
+        @include mix.flex(row, normal, center);
+        gap: 12px;
+        overflow: hidden;
+        font: 700 16px/22px var(--font-family);
+        color: $text;
+      }
+    }
+
+    &_icon::before {
+      @include icon.modify-svg(cover);
+      content: '';
+      display: block;
+      flex: 0 0 26px;
+      width: 26px;
+      height: 26px;
+      background-color: $text;
+    }
+
+    &_close_btn,
+    &_delete_btn {
+      @include mix.flex(row, center, center);
+      width: 26px;
+      min-width: 26px;
+      height: 26px;
+      padding: 0;
+
+      svg {
+        width: 14px;
+        height: 14px;
+        opacity: .5;
+        transition: .15s ease-out;
+
+        path {
+          fill: $text;
+        }
+      }
+
+      &:hover svg {
+        opacity: 1;
+      }
+    }
+
+    &_project {
+      @include mix.flex(row, normal, center);
+      @include mix.text-ellipse;
+      flex: 0 0 26px;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding: 0 20px;
+      font: 600 12px/16px var(--font-family);
+      color: $text;
+
+      span {
+        @include mix.text-ellipse;
+        padding: 3px 12px;
+        border-radius: 6px;
+        background: $project-bg;
+        font: 600 14px/20px var(--font-family);
+        color: $primary-color;
+      }
+    }
+
+    &_form {
+      flex: 1 1 auto;
+      padding: 0 20px 20px;
+    }
+
+    // Material 21 Input
+    &_input {
+      --input-height: 40px;
+      --input-font-family: var(--font-family);
+
+      @include mix.mat-input(100%, $text);
+
+      font: 600 12px/16px var(--font-family);
+      color: $text;
+      margin-bottom: 0;
+      transition: .25s ease-in-out;
+
+      &.mat-mdc-form-field {
+        margin-top: 0;
+        border-radius: 6px;
+
+        &.mat-mdc-form-field-disabled {
+          opacity: .6;
+        }
+
+        .mat-mdc-text-field-wrapper {
+          background-color: $input-bg;
+          border-radius: 6px;
+        }
+      }
+
+      &:has(.mat-mdc-form-field-error) {
+        margin-bottom: 12px;
+      }
+
+      // Focused state (input or select) — red border
+      &.mat-focused {
+        --mdc-outlined-text-field-focus-outline-color: #{$focus-border};
+        --mat-select-focused-arrow-color: #{$focus-border};
+
+        .mdc-notched-outline__leading,
+        .mdc-notched-outline__notch,
+        .mdc-notched-outline__trailing {
+          border-color: $focus-border;
+        }
+      }
+    }
+
+    &_textarea {
+      --input-font-family: var(--font-family);
+
+      @include mix.text-area(100%, $text);
+
+      &.mat-mdc-form-field {
+        margin-top: 0;
+        border-radius: 6px;
+
+        &.mat-mdc-form-field-disabled {
+          opacity: .8;
+        }
+      }
+
+      &:has(.mat-mdc-form-field-error) {
+        margin-bottom: 12px;
+      }
+
+      // Focused state — red border
+      &.mat-focused {
+        --mdc-outlined-text-field-focus-outline-color: #{$focus-border};
+
+        .mdc-notched-outline__leading,
+        .mdc-notched-outline__notch,
+        .mdc-notched-outline__trailing {
+          border-color: $focus-border;
+        }
+      }
+    }
+
+    &_new_changes {
+      @include mix.flex(row, normal, center);
+      gap: 12px;
+      margin-bottom: 20px;
+
+      &::before {
+        content: 'New Changes';
+        flex: 0 0 auto;
+        font: 400 12px/16px var(--font-family);
+        color: $text;
+        opacity: .5;
+      }
+
+      &::after {
+        content: '';
+        display: block;
+        flex: 1 1 auto;
+        width: 100%;
+        height: 1px;
+        background-color: $border;
+      }
+    }
+
+    // Footer buttons
+    &_footer {
+      @include mix.flex(row, space-between, normal);
+      gap: 12px;
+
+      &_close_btn,
+      &_save_btn,
+      &_delete_btn {
+        @include mix.flex(row, center, center);
+        width: 64px;
+        height: 30px;
+        border-radius: 6px;
+        transition: .15s background-color ease-in-out;
+
+        .mdc-button__label {
+          font: 600 13px/18px var(--font-family);
+          letter-spacing: .2px;
+          color: $text;
+          transition: .15s color ease-in-out;
+        }
+
+        &:hover {
+          background-color: $primary-bg;
+
+          .mdc-button__label {
+            color: $white;
+          }
+        }
+      }
+
+      &_hidden {
+        @include mix.flex(row, center, center);
+        width: 74px;
+        height: 30px;
+        border-radius: 6px;
+        transition: .15s background-color ease-in-out;
+
+        .mdc-button__label {
+          font: 600 13px/18px var(--font-family);
+          letter-spacing: .2px;
+          color: $text;
+          transition: .15s color ease-in-out;
+        }
+
+        &:hover {
+          background-color: $primary-bg;
+
+          .mdc-button__label {
+            color: $white;
+          }
+        }
+      }
+
+      &_submit {
+        @include mix.flex(row, center, normal);
+        gap: 12px;
+      }
+
+      &_save_btn {
+        background-color: $save-btn;
+      }
+
+      &_delete_btn {
+        .mdc-button__label {
+          @include mix.flex(row, center, center);
+        }
+
+        svg {
+          width: 16px;
+          height: 16px;
+
+          path {
+            fill: $text;
+            opacity: .5;
+            transition: .15s fill ease-out;
+          }
+        }
+
+        &:hover {
+          background: $delete-btn;
+
+          path {
+            fill: $white;
+            opacity: 1;
+          }
+        }
+      }
+    }
+  }
+
+  &_server_modify {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  // Material 21 MDC Switch
+  &_toggle {
+    width: 100%;
+    height: 25px;
+    padding: 0 6px 10px;
+    font: 600 16px/22px var(--font-family);
+    color: $text;
+
+    &:has(.mat-mdc-slide-toggle) {
+      padding-bottom: 20px;
+    }
+
+    &_label {
+      padding-right: 12px;
+    }
+
+    .mat-mdc-slide-toggle {
+      --mdc-switch-track-width: 80px;
+      --mdc-switch-track-height: 28px;
+
+      .mdc-switch {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .mdc-switch__track {
+        position: relative;
+        width: 80px;
+        height: 28px;
+        overflow: hidden;
+        border: 1px solid light-dark(#eaeaea, #eaeaea50);
+        border-radius: 6px;
+      }
+
+      .mdc-switch__handle-track {
+        display: flex;
+        align-items: center;
+        transition: transform .3s ease-in-out;
+      }
+
+      .mdc-switch__handle {
+        width: 36px;
+        height: 24px;
+        margin-left: 3px;
+        border-radius: 5px;
+        background-color: #fff;
+        z-index: 2;
+
+        > * {
+          display: none;
+        }
+
+        &::after {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 100%;
+          height: 100%;
+          font-size: 12px;
+          font-weight: bold;
+          color: #fff;
+        }
+      }
+
+      // OFF
+      .mdc-switch:not(.mdc-switch--selected) .mdc-switch__handle::after {
+        content: 'Yes';
+        background-color: $primary-color;
+        opacity: .9;
+      }
+
+      // ON
+      .mdc-switch--selected .mdc-switch__handle::after {
+        content: 'No';
+        background-color: $primary-color;
+        opacity: .9;
+      }
+
+      .mdc-switch__track::before {
+        content: 'No';
+        position: absolute;
+        top: 0;
+        left: 0;
+        padding: 6px 0 0 35px;
+        font-size: 12px;
+      }
+
+      .mdc-switch__track::after {
+        content: 'Yes';
+        position: absolute;
+        top: 0;
+        right: 0;
+        padding: 6px 33px 0 0;
+        font-size: 12px;
+      }
+
+      // selected position
+      .mdc-switch--selected .mdc-switch__handle-track {
+        transform: translateX(40px);
+      }
+
+      .mdc-switch:enabled:hover .mdc-switch__track::after {
+        background-color: $dialog-bg;
+        opacity: .7;
+      }
+
+      .mdc-switch:enabled:focus:not(:active) .mdc-switch__track::after {
+        background-color: $dialog-bg;
+        opacity: .7;
+      }
+    }
+  }
+}
+
+// Select panel
+::ng-deep {
+
+  .abmnt__modify_menu {
+    @include mix.mat-mdc-select-panel(350px, $menu-bg, $light-shadow);
+
+    &.mat-mdc-select-panel {
+      width: 100%;
+      max-width: 100%;
+    }
+  }
+
+  // Material 21 checkbox
+  .mat-pseudo-checkbox {
+    border-color: $check-box;
+    opacity: .8;
+  }
+
+  .mat-pseudo-checkbox-full.mat-pseudo-checkbox-checked, .mat-pseudo-checkbox-full.mat-pseudo-checkbox-indeterminate {
+    background-color: $primary-bg !important;
+  }
+}

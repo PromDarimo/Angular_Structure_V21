@@ -97,7 +97,6 @@ module.exports = tseslint.config(
     rules: {
       '@angular-eslint/template/button-has-type': 'error',
       '@angular-eslint/template/no-duplicate-attributes': 'error',
-
       '@angular-eslint/template/attributes-order': [
         'error',
         {

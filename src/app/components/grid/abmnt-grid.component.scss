@@ -1,0 +1,569 @@
+@use '../../../assets/mixin' as mix;
+@use '../../../assets/svg' as icon;
+
+$text: var(--text);
+$bg-color: var(--ag-app-bg);
+$row-bg: var(--ag-row-bg);
+$loading-bg: light-dark(#0002, #0008);
+$transparent: transparent;
+$primary-color: var(--primary-color);
+
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+::ng-deep {
+  // AG grid styling
+  .abmnt__ag_grid {
+    --ag-cell-horizontal-padding: calc(12px * var(--ag-cell-horizontal-padding-scale));
+
+    width: 100%;
+    height: 100%;
+
+    // Follow our color scheme
+    .ag-chart,
+    .ag-dnd-ghost,
+    .ag-popup,
+    .ag-root-wrapper {
+      color-scheme: inherit;
+    }
+
+    // Root
+    .ag-root-wrapper {
+      background-color: $bg-color;
+      border: none;
+
+      .ag-root {
+        .ag-body-vertical-scroll,
+        .ag-body-vertical-scroll-viewport {
+          // We use !important here because these are no selector can change AG grid inline style
+          width: 8px !important;
+          min-width: 8px !important;
+          max-width: 8px !important;
+        }
+
+        .ag-body-vertical-scroll-viewport {
+          @include mix.scrollable-alt(5px, 5px, 2.5px, var(--scrollbar));
+        }
+
+        .ag-body-horizontal-scroll,
+        .ag-body-horizontal-scroll-viewport {
+          // We use !important here because these are no selector can change AG grid inline style
+          height: 8px !important;
+          min-height: 8px !important;
+          max-height: 8px !important;
+        }
+
+        .ag-horizontal-right-spacer {
+          // We use !important here because these are no selector can change AG grid inline style
+          width: 8px !important;
+          min-width: 8px !important;
+          max-width: 8px !important;
+          height: 8px !important;
+          min-height: 8px !important;
+          max-height: 8px !important;
+        }
+
+        .ag-body-horizontal-scroll-viewport {
+          @include mix.scrollable-alt(5px, 5px, 2.5px, var(--scrollbar));
+        }
+
+        &:hover {
+          .ag-body-horizontal-scroll-viewport,
+          .ag-body-vertical-scroll-viewport {
+            @include mix.scrollable-alt(8px, 8px, 4px, var(--scrollbar-hover));
+          }
+        }
+      }
+    }
+
+    // Row font style
+    .ag-row,
+    .ag-spanned-row {
+      font: 400 16px var(--font-family);
+      color: var(--text);
+    }
+
+    // Auto hide menu
+    .abmnt__ag_auto_hide_menu {
+      border-radius: 4px;
+
+      .ag-header-cell-menu-button {
+        margin: 0;
+        opacity: 0;
+
+        .ag-icon {
+          width: 0;
+          transition: 0.15s ease-in-out;
+        }
+      }
+
+      &:hover,
+      &.ag-column-menu-visible {
+        .ag-header-cell-menu-button {
+          margin-left: 4px;
+          opacity: 1;
+
+          .ag-icon {
+            width: 16px;
+          }
+        }
+      }
+    }
+
+    // AG menu
+    .ag-menu {
+      color: var(--text);
+      border-color: var(--input-underline);
+      border-radius: 8px;
+
+      .ag-menu-list {
+        padding: 0;
+      }
+
+      .ag-menu-separator {
+        height: 3px;
+
+        &-part::after {
+          border-color: var(--input-underline);
+        }
+      }
+    }
+
+    // AG dialog
+    .ag-dialog.ag-panel {
+      border-color: var(--input-underline);
+      border-radius: 8px;
+      background-color: var(--menu-bg);
+      box-shadow: 0 0 6px var(--ag-menu-shadow-color);
+
+      .ag-panel-title-bar {
+        border-bottom-color: var(--input-underline);
+      }
+
+      .ag-panel-title-bar-button {
+        color: var(--text);
+      }
+
+      .ag-column-select-column,
+      .ag-column-select-column-group {
+        color: var(--text);
+      }
+
+      .ag-checkbox-input-wrapper {
+        background-color: var(--ag-checkbox-bg);
+        border-color: var(--ag-checkbox-border);
+      }
+
+      .ag-input-wrapper::before {
+        color: var(--text);
+      }
+
+      .ag-input-field-input {
+        color: var(--text);
+        background-color: var(--ag-menu-input-bg);
+        border-color: var(--input-underline);
+
+        &::placeholder {
+          color: var(--text);
+        }
+      }
+
+      .ag-virtual-list-viewport {
+        @include mix.scrollable-alt(5px, 5px, 2.5px, var(--scrollbar));
+
+        padding-right: 3px;
+
+        &:hover {
+          @include mix.scrollable-alt(8px, 8px, 4px, var(--scrollbar-hover));
+
+          padding-right: 0;
+        }
+      }
+    }
+
+    // Row class
+    .abmnt__ag_row {
+      background-color: $row-bg;
+      border-radius: 8px;
+      border: none;
+
+      &.ag-row-hover:not(.ag-full-width-row)::before {
+        border-radius: 8px;
+      }
+    }
+
+    .ag-spanned-cell-wrapper {
+      background-color: $row-bg;
+
+      .ag-spanned-cell:hover {
+        background-color: var(--ag-row-hover-color);
+      }
+    }
+
+    // Cell align
+    // Header align
+    .abmnt__ag_header_align_center {
+      @include mix.flex(row, center, center);
+
+      text-align: center;
+
+      .ag-header-cell-label {
+        @include mix.flex(row, center, center);
+      }
+    }
+
+    .abmnt__ag_cell_flex_center {
+      @include mix.flex(row, normal, center);
+
+      text-align: center;
+    }
+
+    .abmnt__ag_cell_align_center {
+      @include mix.flex(row, center, center);
+
+      text-align: center;
+    }
+
+    .abmnt__ag_cell_align_start {
+      @include mix.flex(row, flex-start, center);
+
+      text-align: start;
+
+      .ag-header-cell-label {
+        @include mix.flex(row, flex-start, center);
+      }
+    }
+
+    .abmnt__ag_cell_viewlog_align_start {
+      @include mix.flex(row, flex-start, start);
+
+      text-align: start;
+
+      .ag-header-cell-label {
+        @include mix.flex(row, flex-start, center);
+      }
+    }
+
+    .abmnt__ag_cell_align_end {
+      @include mix.flex(row, flex-end, center);
+
+      text-align: end;
+
+      .ag-header-cell-label {
+        @include mix.flex(row, flex-end, center);
+      }
+    }
+
+    .abmnt__ag_first_cell_font {
+      font-weight: 700;
+      color: var(--ag-header-text);
+      padding-left: 12px;
+    }
+
+    .ag-spanned-cell-wrapper:has([aria-colindex='1'], [aria-colindex='2']) {
+      border-radius: 8px 0 0 8px;
+    }
+
+    .abmnt__ag_execute_latency {
+      background-color: #f306;
+    }
+
+    // Cell status
+    .abmnt__ag_job_enabled,
+    .abmnt__ag_job_disabled,
+    .abmnt__ag_script_executing,
+    .abmnt__ag_script_sleep,
+    .abmnt__ag_script_stop,
+    .abmnt__ag_status_error {
+      span {
+        z-index: 3;
+        font-weight: 600;
+      }
+
+      &::before {
+        content: '';
+        display: block;
+        position: absolute;
+        top: 1px;
+        left: 1px;
+        z-index: 2;
+        width: 36px;
+        height: 36px;
+        background-color: var(--ag-status-icon);
+        transition: 0.25s background-color ease-out;
+      }
+
+      &::after {
+        content: '';
+        display: block;
+        position: absolute;
+        z-index: 1;
+        width: calc(100% - 2px);
+        height: calc(100% - 2px);
+      }
+
+      &.abmnt__ag_api_port,
+      &.abmnt__ag_site_status,
+      &.abmnt__ag_pool_status {
+        span {
+          font-weight: 400;
+        }
+      }
+    }
+
+    .abmnt__ag_api_q,
+    .abmnt__ag_request_no {
+      font-weight: 700;
+      color: var(--ag-header-text);
+    }
+
+    // Job status
+    .abmnt__ag_job_enabled {
+      &::before {
+        @include icon.status-enable-svg(cover);
+      }
+
+      &::after {
+        background-color: #00ff5d66;
+      }
+    }
+
+    .abmnt__ag_job_disabled {
+      &::before {
+        @include icon.status-disable-svg(cover);
+
+        opacity: 1;
+      }
+
+      &::after {
+        background-color: #f306;
+      }
+    }
+
+    // Script status
+    .abmnt__ag_script_executing {
+      &::before {
+        @include icon.executing-svg(cover);
+      }
+
+      &::after {
+        background-color: #00ff5d66;
+      }
+    }
+
+    .abmnt__ag_script_sleep {
+      &::before {
+        @include icon.sleep-svg(cover);
+
+        opacity: 1;
+      }
+
+      &::after {
+        background-color: #ffc32d66;
+      }
+    }
+
+    .abmnt__ag_script_stop {
+      &::before {
+        @include icon.stop-svg(cover);
+
+        opacity: 1;
+      }
+
+      &::after {
+        background-color: #f306;
+      }
+    }
+
+    // Error status
+    .abmnt__ag_status_error {
+      &::before {
+        @include icon.error-svg(cover);
+      }
+
+      &::after {
+        background-color: #f306;
+      }
+    }
+
+    .ag-overlay .ag-overlay-no-rows-center {
+      @include mix.flex(column, center, center);
+
+      gap: 12px;
+      font: 400 12px/16px var(--font-family);
+      color: var(--text);
+      letter-spacing: 0.15px;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      max-width: 300px;
+      max-height: 350px;
+      opacity: 0.5;
+
+      &::before {
+        @include icon.no-data-svg(cover);
+
+        content: '';
+        display: block;
+        width: 50px;
+        height: 50px;
+        background-color: var(--text);
+      }
+    }
+
+    .ag-column-last.ag-header-cell {
+      &::after {
+        opacity: 0;
+        transition: 0.15s ease-out;
+      }
+
+      &:hover::after {
+        opacity: 1;
+      }
+    }
+
+    // Loading
+    &:has(.ag-overlay-loading-wrapper) {
+      width: calc(100% - 10px);
+      height: calc(100% - 15px);
+    }
+
+    .ag-overlay-loading-wrapper {
+      border-radius: 4px;
+      background: linear-gradient(90deg, $loading-bg 33%, #0003 50%, $loading-bg 66%) #0000;
+      background-size: 300% 100%;
+      animation: loading 1.5s infinite cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+      @keyframes loading {
+        0% {
+          background-position: right;
+        }
+      }
+
+      .ag-overlay-loading-center {
+        display: none;
+      }
+    }
+  }
+
+  .abmnt__ag_grid :where(.ag-ltr) .ag-cell {
+    border-right: none;
+  }
+
+  .ag-cell,
+  .ag-full-width-row .ag-cell-wrapper.ag-row-group {
+    border: 0;
+    line-height: var(--ag-internal-content-line-height);
+    -webkit-font-smoothing: subpixel-antialiased;
+  }
+
+  // Only show hover effects when role is enabled
+  .hover-enabled .ag-cell:has(.abmnt__project_name):hover .abmnt__project_icon {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-50%) translateX(0);
+  }
+
+  .hover-enabled .ag-cell:hover .abmnt__project_icon {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-50%) translateX(0);
+  }
+
+  .abmnt__project_name {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    line-height: 1.2;
+    font-size: 18px;
+    font-weight: bold;
+  }
+
+  .abmnt__project_icon {
+    opacity: 0;
+    visibility: hidden;
+    position: absolute;
+    top: 50%;
+    right: 4px;
+    transform: translateY(-50%) translateX(20px);
+    z-index: 10;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    // Only apply hover when enabled
+    .hover-enabled &:hover {
+      background: #5a9d8b;
+      transform: translateY(-50%) translateX(-2px);
+      transition: all 0.2s ease-in-out;
+    }
+
+    // Disable interaction when hover is disabled
+    .hover-disabled & {
+      cursor: default;
+      pointer-events: none;
+    }
+  }
+
+  .abmnt__ag_action {
+    @include icon.threedot-svg(contain);
+
+    background: $primary-color;
+    width: 16px;
+    height: 16px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 16px;
+    border-radius: 3px;
+    transition: all 0.25s ease-in-out;
+
+    // Only apply hover when enabled
+    .hover-enabled &:hover {
+      background: $primary-color;
+      transform: rotate(90deg) scale(1.05);
+      box-shadow: 0 3px 10px #6abaa866;
+    }
+
+    // Disable interaction when hover is disabled
+    .hover-disabled & {
+      cursor: default;
+      pointer-events: none;
+    }
+  }
+
+  .ag-pinned-right-header {
+    border-left: none;
+  }
+
+  // We use !important here because these are no selector can change AG grid inline style(on focus border)
+  .ag-cell-focus,
+  .ag-cell-range-selected {
+    border: 1px solid #6fcbf0 !important;
+    box-sizing: border-box;
+  }
+
+  // We use !important here because these are no selector can change AG grid inline style(to hide scroll on top pinned)
+  .ag-floating-top {
+    overflow: hidden !important;
+    padding-right: 8px;
+  }
+
+  .ag-menu-option-icon {
+    color: $primary-color;
+  }
+
+  .ag-menu .ag-menu-option.abmnt__context_menu_icon .ag-menu-option-icon {
+    color: $primary-color;
+  }
+
+  .ag-menu .ag-menu-option.abmnt__context_menu_icon .ag-menu-option-icon svg {
+    fill: $primary-color;
+  }
+
+  .ag-menu .ag-menu-option.abmnt__context_menu_icon .ag-menu-option-icon svg path {
+    fill: $primary-color;
+  }
+}

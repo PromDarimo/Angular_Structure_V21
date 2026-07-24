@@ -1,0 +1,166 @@
+<div
+  cdkDrag
+  cdkDragRootElement=".cdk-overlay-pane"
+  cdkDragBoundary=".cdk-overlay-container"
+  class="abmnt__viewlog"
+  [@animation]="animationState"
+  (@animation.done)="onAnimationEnd($event)"
+>
+  <div class="abmnt__viewlog_header">
+    <div
+      class="abmnt__viewlog_title"
+      [matTooltip]="fullTitle"
+    >
+      <div
+        class="abmnt__viewlog_aba_logo"
+        [innerHTML]="abaIcon | safe: 'html'"
+      ></div>
+
+      <span>{{ jobTitle }} > {{ displayDate }}</span>
+    </div>
+
+    <form
+      class="abmnt__viewlog_input_wrapper"
+      [formGroup]="formGroup"
+      (submit)="submit()"
+    >
+      <!-- search filter -->
+      <div class="abmnt__header_filter">
+        <mat-form-field
+          appearance="outline"
+          class="abmnt__header_input"
+        >
+          <input
+            #filterInput
+            matInput
+            type="text"
+            placeholder="Search"
+            class="abmnt__header_search"
+            (input)="onFilterTextBoxChanged()"
+          />
+
+          <button
+            *ngIf="isHasSearchCtrl"
+            mat-button
+            type="button"
+            class="abmnt__header_clear_btn"
+            (click)="clearSearch()"
+          >
+            <span [outerHTML]="closeIcon | safe: 'html'"></span>
+          </button>
+
+          <span
+            *ngIf="!isHasSearchCtrl"
+            class="abmnt__header_search_icon"
+            [innerHTML]="searchIcon | safe: 'html'"
+          ></span>
+        </mat-form-field>
+      </div>
+      
+      <!-- Choose date -->
+      <mat-form-field
+        appearance="outline"
+        class="abmnt__viewlog_input"
+      >
+        <mat-label>Date</mat-label>
+        <input
+          matInput
+          required
+          [max]="today"
+          [matDatepicker]="filterPicker"
+          formControlName="selectedDate"
+        />
+
+        <mat-datepicker-toggle
+          matIconSuffix
+          [for]="filterPicker"
+        ></mat-datepicker-toggle>
+
+        <mat-datepicker
+          #filterPicker
+          panelClass="abmnt__viewlog_datepicker"
+        ></mat-datepicker>
+      </mat-form-field>
+
+      <!-- From Time, To Time and UUid only for Rest Api -->
+      <ng-container *ngIf="isViewLogSite">
+        <!-- From time -->
+        <mat-form-field
+          appearance="outline"
+          class="abmnt__viewlog_input"
+        >
+          <mat-label>From Time</mat-label>
+          <input
+            matInput
+            [max]="today"
+            [matTimepicker]="fromTime"
+            formControlName="startTime"
+          />
+
+          <mat-timepicker-toggle
+            matIconSuffix
+            [for]="fromTime"
+          />
+          <mat-timepicker #fromTime />
+        </mat-form-field>
+
+        <!-- To time -->
+        <mat-form-field
+          appearance="outline"
+          class="abmnt__viewlog_input"
+        >
+          <mat-label>To Time</mat-label>
+          <input
+            matInput
+            [max]="today"
+            [matTimepicker]="toTime"
+            formControlName="endTime"
+          />
+
+          <mat-timepicker-toggle
+            matIconSuffix
+            [for]="toTime"
+          />
+          <mat-timepicker #toTime />
+        </mat-form-field>
+
+        <!-- Uid -->
+        <mat-form-field
+          appearance="outline"
+          class="abmnt__viewlog_input"
+        >
+          <mat-label>UUID</mat-label>
+          <input
+            matInput
+            formControlName="uuidFilter"
+          />
+        </mat-form-field>
+      </ng-container>
+
+      <button
+        mat-button
+        type="submit"
+        class="abmnt__viewlog_filter_btn"
+        [disabled]="formGroup.invalid"
+      >
+        Filter
+      </button>
+
+      <button
+        mat-button
+        type="button"
+        class="abmnt__viewlog_close_btn"
+        (click)="close()"
+      ></button>
+    </form>
+  </div>
+
+  <div class="abmnt__viewlog_grid">
+    <abmnt-ag-grid
+      [rowData]="rowData"
+      [colDef]="colDefs"
+      [pinnedBottomRowData]="pinnedBottomRowData"
+      (searchGrid)="searchGirdFilter($event)"
+    ></abmnt-ag-grid>
+  </div>
+</div>

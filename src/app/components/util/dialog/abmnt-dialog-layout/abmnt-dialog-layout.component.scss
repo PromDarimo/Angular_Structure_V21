@@ -1,0 +1,473 @@
+@use '../../../../../assets/mixin' as mix;
+
+$bg-color: light-dark(#fff, #444);
+$text-color: var(--text);
+$shadow-color: var(--popup-shadow);
+$light-shadow-color: var(--static-dialog-box-light-shadow-color);
+$border-color: var(--static-dialog-box-border);
+$header-btn: var(--static-qms-text-color);
+$copy-icon: light-dark(#0087c7b3, #00b1ea);
+$footer-btn-border: light-dark(#eaeaea, #fff3);
+$des: light-dark(#000, #fff);
+$footer-txt-color: light-dark(#363739, #eaeaea);
+$success: #08A95B;
+$success-txt-color: #29C46A;
+$warning: #FC851D;
+$warning-txt-color: #FFAB00;
+$error: #f35c4e;
+$info: #006FDF;
+$info-txt-color: #015D7B;
+$scrollbar: #75757540;
+$scrollbar-hover: #75757575;
+$white: #fff;
+$transparent: transparent;
+
+@mixin footer-btn {
+  @include mix.font-style(var(--font-semi-bold), 16px, var(--font-family));
+
+  height: 30px;
+  width: 120px;
+  border-radius: 6px;
+  transition: 0.25s ease-in-out;
+}
+
+:host::ng-deep {
+  .abmnt__alert {
+    &_warning {
+      .abmnt__alert {
+        &_title {
+          color: $warning-txt-color;
+        }
+
+        &_btn {
+          border-radius: 0 0 10px 10px;
+          background-color: $bg-color;
+
+          &:hover {
+            background-color: $warning;
+            color: $white;
+          }
+        }
+      }
+
+      .abmnt_ {
+        &_reject_btn {
+          font-weight: var(--font-normal);
+          color: $text-color;
+          background-color: $bg-color;
+          border-radius: 0 0 0 10px;
+
+          &:hover {
+            font-weight: var(--font-semi-bold);
+            color: $white;
+            background-color: $warning;
+          }
+        }
+
+        &_confirm_btn {
+          color: $text-color;
+          background-color: $bg-color;
+          border-radius: 0 0 10px;
+
+          &:hover {
+            color: $white;
+            background-color: $warning;
+          }
+        }
+      }
+    }
+
+    &_success {
+      .abmnt__alert {
+        &_title {
+          color: $success-txt-color;
+        }
+
+        &_btn {
+          border-radius: 0 0 10px 10px;
+          background-color: $bg-color;
+
+          &:hover {
+            background-color: $success;
+            color: $white;
+          }
+        }
+      }
+
+      .abmnt_ {
+        &_reject_btn {
+          font-weight: var(--font-normal);
+          color: $success;
+          background-color: $bg-color;
+          border-radius: 0 0 0 10px;
+
+          &:hover {
+            font-weight: var(--font-semi-bold);
+            color: $white;
+            background-color: $success;
+          }
+        }
+
+        &_confirm_btn {
+          color: $text-color;
+          background-color: $success;
+          border-radius: 0 0 10px;
+
+          &:hover {
+            color: $white;
+            background-color: $error;
+          }
+        }
+      }
+    }
+
+    &_info {
+      .abmnt__alert {
+        &_title {
+          color: $info-txt-color;
+        }
+
+        &_btn {
+          border-radius: 0 0 10px 10px;
+          background-color: $bg-color;
+
+          &:hover {
+            background-color: $info;
+            color: $white;
+          }
+        }
+      }
+
+      .abmnt_ {
+        &_reject_btn {
+          font-weight: var(--font-normal);
+          color: $info;
+          background-color: $bg-color;
+          border-radius: 0 0 0 10px;
+
+          &:hover {
+            font-weight: var(--font-semi-bold);
+            color: $white;
+            background-color: $info;
+          }
+        }
+
+        &_confirm_btn {
+          color:  $white;
+          background-color: $info;
+          border-radius: 0 0 10px;
+
+          &:hover {
+            color: $white;
+            background-color: $info;
+          }
+        }
+      }
+    }
+
+    &_error {
+      .abmnt__alert {
+        &_title {
+          color: $error;
+        }
+
+        &_btn {
+          border-radius: 0 0 10px 10px;
+          background-color: $bg-color;
+
+          &:hover {
+            background-color: $error;
+            color: $white;
+          }
+        }
+      }
+
+      .abmnt_ {
+        &_reject_btn {
+          font-weight: var(--font-normal);
+          color: $error;
+          background-color: $bg-color;
+          border-radius: 0 0 0 10px;
+
+          &:hover {
+            font-weight: var(--font-semi-bold);
+            color: $white;
+            background-color: $error;
+          }
+        }
+
+        &_confirm_btn {
+          color:  $white;
+          background-color: $error;
+          border-radius: 0 0 10px;
+
+          &:hover {
+            color: $white;
+            background-color: $error;
+          }
+        }
+      }
+    }
+
+    &_dialog {
+      @include mix.flex(column, flex-start, normal);
+
+      gap: 20px;
+      width: 350px;
+      min-width: 350px;
+      min-height: 346px;
+      height: max-content;
+      border-radius: 10px;
+      box-shadow: 0 0 10px $shadow-color;
+      background-color: $bg-color;
+
+      // Large dialog
+      &.abmnt__alert_dialog_lg {
+        width: 350px;
+        min-width: 350px;
+        height: max-content;
+        max-height: 80vh;
+        overflow: hidden;
+
+        .abmnt__alert_dec {
+          @include mix.flex(column, normal, normal);
+          @include mix.scrollable-alt(5px, 5px, 4px, $scrollbar);
+          @include mix.scroll-shadow($bg-color, $light-shadow-color);
+
+          text-align: left;
+          max-height: unset;
+          padding-left: 5px;
+          margin: 0 25px;
+          overflow: hidden scroll;
+
+          &:hover {
+            @include mix.scrollable-alt(5px, 5px, 4px, $scrollbar-hover);
+          }
+        }
+      }
+
+      // Switch Dialog
+      .abmnt__alert_dialog_switch {
+        width: 400px;
+        min-width: 400px;
+
+        .abmnt__alert_dec {
+          text-align: center;
+        }
+      }
+
+      &:hover .abmnt__alert_header_btn {
+        .mat-button-wrapper {
+          opacity: 0.5;
+        }
+
+        &:hover .mat-button-wrapper {
+          opacity: 1;
+        }
+      }
+    }
+
+    &_drag {
+      @include mix.flex(row, flex-end, normal);
+
+      gap: 5px;
+      flex: 0 0 40px;
+      width: 336px;
+      padding: 14px 14px 0 0;
+    }
+
+    &_header_btn {
+      @include mix.flex(row, center, center);
+
+      width: 26px;
+      min-width: 26px;
+      height: 26px;
+      padding: 0;
+
+      .mdc-button__label {
+        @include mix.flex(row, center, center);
+
+        opacity: 0.25;
+        transition: 0.15s opacity;
+
+        svg {
+          width: 12px;
+          height: 12px;
+
+          path {
+            fill: $header-btn;
+          }
+        }
+
+        .grey-cross-svg {
+          width: 9px;
+          height: 9px;
+
+          path {
+            stroke: $bg-color;
+            stroke-linecap: round;
+            stroke-width: 1px;
+          }
+        }
+      }
+
+      &:hover .mat-button-button__label {
+        opacity: 1;
+      }
+    }
+
+    &_header {
+      @include mix.flex(column, center, center);
+
+      flex: 0 0 60px;
+      width: 100%;
+
+      .abmnt__alert_icon {
+        width: 56px;
+        height: 56px;
+      }
+    }
+
+    &_title {
+      @include mix.font-style(var(--font-semi-bold), 18px, var(--font-family));
+      @include mix.line-clamp(1);
+
+      text-align: center;
+      width: max-content;
+
+      &_wrapper {
+        @include mix.flex(row, center, center);
+
+        flex: 0 0 30px;
+        min-height: 30px;
+        padding: 0 30px;
+      }
+    }
+
+    &_content {
+      @include mix.flex(column, normal, normal);
+
+      position: relative;
+      display: flex;
+      flex: 0 1 auto;
+      width: 100%;
+      overflow: hidden;
+
+      &.abmnt__alert_content_new {
+        flex: 1 1 auto;
+      }
+    }
+
+    &_dec {
+      @include mix.font-style(var(--font-normal), 14px, var(--font-family));
+      @include mix.line-clamp(3);
+
+      color: $des;
+      max-height: 80px;
+      margin: 0 30px;
+      opacity: 1;
+      border-radius: 6px;
+      transition: 0.25s ease-in-out;
+    }
+
+    &_detail {
+      display: block;
+      white-space: pre-line;
+      text-wrap: wrap;
+      padding-top: 20px;
+    }
+
+    &_footer {
+      @include mix.flex(row, center, center);
+
+      flex: 0 0 30px;
+      gap: 12px;
+      width: 100%;
+      padding: 20px 30px 30px;
+
+      &.abmnt__alert_full_footer {
+        @include mix.flex(row, center, flex-end);
+
+        flex: 0 0 auto;
+        padding: unset;
+
+        .abmnt__footer_wrapper {
+          gap: unset;
+        }
+
+        .abmnt__footer_btn {
+          height: 50px;
+          width: 100%;
+          border-top: 1px solid $footer-btn-border;
+          transition: 0.25s ease-in-out;
+        }
+      }
+    }
+
+    &_btn {
+      @include footer-btn;
+      @include mix.font-style(var(--font-semi-bold), 14px, var(--font-family));
+
+      color: $footer-txt-color;
+    }
+
+    &_action {
+      @include mix.flex(column, center, center);
+
+      width: 100%;
+    }
+
+    // Error code
+    &_dev_code {
+      @include mix.font-style(var(--font-normal), 12px, var(--font-family));
+
+      color: $text-color;
+      text-align: center;
+      width: max-content;
+      min-width: 120px;
+      max-width: 100%;
+      height: 14px;
+      padding: 0 5px;
+      opacity: 0.4;
+      transition: 0.25s ease-in-out;
+      margin-bottom: 10px;
+      background-color: $bg-color;
+
+      .mat-button-wrapper {
+        display: block;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        width: 100%;
+        height: 100%;
+      }
+
+      &:hover {
+        opacity: 1;
+        background: $transparent;
+      }
+
+      .mat-button-focus-overlay {
+        background: $transparent;
+      }
+    }
+  }
+
+  .abmnt_ {
+    &_confirm_action {
+      @include mix.flex(row, center, center);
+
+      gap: 12px;
+      width: 100%;
+    }
+
+    &_reject_btn {
+      @include footer-btn;
+
+      background-color: $transparent;
+    }
+
+    &_confirm_btn.mdc-button__label {
+      color: $white;
+    }
+  }
+}

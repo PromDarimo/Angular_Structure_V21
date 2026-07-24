@@ -1,0 +1,55 @@
+{
+  "header": {
+    "icon": "ABA_WHITE_ICO"
+  },
+  "appName": "Dashboard",
+  "loginForm": {
+    "sitename": "Login Dashboard",
+    "env": "DEV",
+    "btnText": "Login",
+    "phone": "3030",
+    "email": "ITHelpDesk@cyberpunk.com",
+    "dialog": [
+      {
+        "title": "Request for development?",
+        "content": [
+          {
+            "id": 1,
+            "title": "Discussion and Fill RS",
+            "desc": "The product owner will collect the requirement specification and bring to discussion with IT Business Analysis then will require fill in Confluence Application within approval some step from management."
+          },
+          {
+            "id": 2,
+            "title": "Development",
+            "desc": "After getting approval for RS from management, the development team will arrange to check RS in detail for estimate timeline and provide to product owner. So, if everything agrees together, the development team will start development and release into UAT for user do sanity testing."
+          },
+          {
+            "id": 3,
+            "title": "Release",
+            "desc": "After getting signed off UAT (User Acceptance Testing), the development team will collect service/product feature and register in release schedule deployment."
+          }
+        ]
+      },
+      {
+        "title": "Terms and Conditions",
+        "content": [
+          {
+            "id": 1,
+            "title": "Terms and Conditions",
+            "desc": "The Advance Banking System Application is type of Operational Bank System that allow you create, customize and integration any automation product/service for serve bank process that has many features such as screen functionalities, Report, Dashboard, Rawdata and other ERP features. Beside on this, Application has been involved for convert physical work to automation work instead of paper. So, you can request any development as you need into this centralized application."
+          }
+        ]
+      },
+      {
+        "title": "Support",
+        "content": [
+          {
+            "id": 1,
+            "title": "Support",
+            "desc":  "If you have any problem with login process, please contact:"
+          }
+        ]
+      }
+    ]
+  }
+}

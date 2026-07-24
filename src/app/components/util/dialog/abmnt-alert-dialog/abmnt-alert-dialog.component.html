@@ -1,0 +1,34 @@
+<abmnt-dialog-layout
+  [dialogData]="data"
+  [isClose]="isClose"
+>
+  <ng-container body>
+    <span
+      *ngIf="!data.allowRenderHTML"
+      class="abmnt__alert_detail"
+    >
+      {{ data.content }}
+    </span>
+
+    <div
+      *ngIf="data.allowRenderHTML"
+      class="abmnt__alert_detail"
+      [innerHtml]="data.content | safe : 'html'"
+    ></div>
+  </ng-container>
+
+  <div
+    fullFooter
+    class="abmnt__alert_action abmnt__footer_wrapper"
+  >
+
+    <button
+      mat-button
+      type="button"
+      class="abmnt__alert_btn abmnt__footer_btn"
+      (click)="close()"
+    >
+      Close
+    </button>
+  </div>
+</abmnt-dialog-layout>

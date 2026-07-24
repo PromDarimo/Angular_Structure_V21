@@ -1,0 +1,27 @@
+<div class="abmnt__error_page">
+  <div class="abmnt__error_page_content">
+    <div
+      class="abmnt__error_page_artwork"
+      [innerHTML]="error500Icon | safe : 'html'"
+    ></div>
+
+    <div class="abmnt__error_page_message">
+      <span class="abmnt__error_page_message_title">Internal Server Error</span>
+
+      <span>
+        The server encountered an error or misconfiguration and could not complete your request.
+        <br />
+        If the problem persists, please refer to your system administrator and mention this error message.
+      </span>
+    </div>
+
+    <button
+      mat-button
+      type="button"
+      class="abmnt__btn_return"
+      (click)="gotoSite()"
+    >
+      Go back
+    </button>
+  </div>
+</div>

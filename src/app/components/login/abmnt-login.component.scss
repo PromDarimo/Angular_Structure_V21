@@ -1,0 +1,542 @@
+@use '../../../assets/mixin' as mix;
+@use '../../../assets/svg' as icon;
+
+$text-color: var(--text);
+$required: var(--required);
+$login-label: var(--login-label);
+$header-bg: var(--login-header-background);
+$header-color: var(--login-header-color);
+$header-shadow: var(--login-header-shadow);
+$menu-bg: var(--menu-bg);
+$light-shadow: var(--light-shadow);
+$shadow: var(--shadow-color);
+$page-bg-color: var(--login-bg);
+$page-bg: var(--login-bg-img);
+$card-bg: var(--login-card-bg);
+$input-active: var(--primary-color);
+$hover: var(--hover-color);
+
+$login-btn: light-dark(#9b9b9b, #454545);
+$login-info: light-dark(#707070, #fff);
+$login-btn-active: #ef5350;
+
+$title-color: #606060;
+$env-color: #ed2024;
+
+$transparent: transparent;
+$white: #fff;
+
+:host {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+
+:host::ng-deep .abmnt_ {
+  &_login {
+    @include mix.flex(column, normal, normal);
+
+    width: 100%;
+    height: 100%;
+    background: $page-bg-color $page-bg center / cover content-box no-repeat;
+
+    // Header
+    &_header {
+      @include mix.flex(row, space-between, center);
+
+      width: 100%;
+      background-color: $header-bg;
+      box-shadow: 0 6px 20px $header-shadow;
+
+      abmnt-monitoring-header {
+        flex: 1 1 auto;
+
+        .abmnt__header {
+          display: flex;
+        }
+      }
+    }
+
+    .abmnt__header_container {
+      width: 100%;
+    }
+
+    .abmnt__header_title::before {
+      content: 'Dashboard Monitoring';
+    }
+
+    // Language button
+    &_lang {
+      @include mix.flex(row, center, center);
+
+      position: relative;
+      height: 100%;
+      border-radius: 0;
+      transition: background-color .15s;
+
+      &:hover {
+        background-color: $hover;
+      }
+
+      &::before {
+        position: absolute;
+        left: 0;
+        content: '';
+        display: block;
+        width: 1px;
+        height: 100%;
+        background-color: $header-color;
+        opacity: .1;
+      }
+
+      svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .mdc-button__label {
+        @include mix.flex(row, center, center);
+
+        svg path {
+          fill: $header-color;
+        }
+      }
+    }
+
+    // Page
+    &_page {
+      @include mix.flex(row, center, center);
+
+      flex: 1 1 auto;
+      width: 100%;
+    }
+
+    // Login form
+    &_form {
+      width: 470px;
+      background: $card-bg;
+      border: none;
+      border-radius: 6px;
+      box-shadow: 0 0 10px $light-shadow;
+    }
+
+    &_form_header {
+      @include mix.flex(row, space-between, center);
+
+      padding: 25px 25px 30px 40px;
+    }
+
+    &_title {
+      font: 700 30px/40px var(--font-family);
+      color: $login-label;
+    }
+
+    &_env {
+      @include mix.flex(row, center, center);
+      @include icon.env-svg;
+
+      width: 70px;
+      height: 70px;
+      font: 700 11px/14px var(--font-family);
+      color: $env-color;
+    }
+
+    &_info {
+      @include mix.flex(column, normal, normal);
+
+      width: 100%;
+    }
+        // Material 21 Input
+    &_input {
+      --input-height: 50px;
+      --input-font-family: var(--font-family);
+
+      @include mix.mat-input(100%, $input-active);
+
+      &.mat-mdc-form-field {
+        .mdc-text-field--filled,
+        .mdc-text-field--outlined {
+          .mdc-floating-label {
+            font:
+              400 18px/18px var(--input-font-family);
+          }
+
+          .mdc-text-field__input {
+            font:
+              500 16px/20px var(--input-font-family);
+          }
+        }
+      }
+    }
+
+    // Input colors
+    &_input.mat-mdc-form-field:not(.mat-form-field-invalid) {
+      .mdc-text-field--filled,
+      .mdc-text-field--outlined {
+        &:not(.mdc-text-field--disabled) .mdc-floating-label {
+          color: $text-color;
+
+          &:not(.mdc-floating-label--float-above) {
+            opacity: .5;
+          }
+        }
+
+        &:not(.mdc-text-field--disabled) .mdc-floating-label.mdc-floating-label--float-above {
+          color: $input-active;
+        }
+
+        &:not(.mdc-text-field--disabled) &.mdc-text-field--focused .mdc-floating-label {
+          color: $input-active;
+
+          .mdc-floating-label--required &:not(.mdc-floating-label--hide-required-marker)::after {
+            color: $required;
+          }
+        }
+
+        .mdc-line-ripple::before {
+          border-bottom-width: 2px;
+        }
+      }
+
+      .mdc-floating-label--required &:not(.mdc-floating-label--hide-required-marker)::after {
+        color: $input-active;
+      }
+
+      .mdc-text-field--filled.mdc-text-field--focused,
+      .mdc-text-field--outlined.mdc-text-field--focused {
+        &:not(.mdc-text-field--disabled) .mdc-floating-label--required &:not(.mdc-floating-label--hide-required-marker)::after {
+          color: $input-active;
+        }
+
+        .mdc-line-ripple::before {
+          border-color: var(--primary-color);
+        }
+      }
+    }
+
+    &_card {
+      padding: 0 40px 40px;
+    }
+
+    // Footer
+    &_footer {
+      @include mix.flex(row, center, center);
+
+      height: 24px;
+      margin-bottom: 20px;
+
+      &_btn.mat-mdc-button {
+        position: relative;
+        height: 24px;
+        padding: 0 25px;
+        opacity: .5;
+
+        &:not(:last-child) {
+          margin-right: 1px;
+
+          &::after {
+            content: '';
+
+            position: absolute;
+            right: -1px;
+
+            display: block;
+
+            width: 1px;
+            height: 12px;
+
+            background-color: $text-color;
+          }
+        }
+
+        .mdc-button__label {
+          @include mix.flex(column, center, center);
+
+          position: relative;
+
+          font:
+            400 14px/18px var(--font-family);
+
+          letter-spacing: .2px;
+          color: $text-color;
+
+          &::after {
+            content: '';
+
+            position: absolute;
+            bottom: 0;
+
+            display: block;
+
+            width: 0;
+            height: 1px;
+
+            background-color: $text-color;
+
+            opacity: 0;
+
+            transition:
+              .25s width cubic-bezier(.25, .46, .45, .94),
+              .15s opacity ease-in-out;
+          }
+
+          &:hover::after {
+            width: 100%;
+            opacity: 1;
+          }
+        }
+
+        >.mat-mdc-button-persistent-ripple {
+          display: none;
+        }
+      }
+    }
+
+    .abmnt__header_aba_logo {
+      @include mix.flex(row, center, center);
+
+      gap: 8px;
+
+      &::after {
+        content: '';
+
+        width: 2px;
+        height: 20px;
+
+        background: $header-color;
+        box-shadow: none;
+      }
+    }
+  }
+
+  // Material 21 form field
+  .mat-mdc-form-field-bottom-align {
+    height: 15px;
+  }
+
+  .mat-mdc-form-field {
+    width: 100%;
+  }
+    // Login button
+  &_login_btn {
+    width: 100%;
+    height: 50px;
+    border-radius: 25px;
+
+    .mdc-button__label {
+      font:
+        600 20px/27px var(--font-family);
+
+      color: $white;
+    }
+
+    &.mat-mdc-button:not(.mat-mdc-button-disabled) {
+      background-color: $login-btn-active;
+    }
+
+    &.mat-mdc-button.mat-mdc-button-disabled {
+      background-color: $login-btn;
+    }
+  }
+
+  // Information
+  &_info {
+    @include mix.flex(column, normal, center);
+
+    gap: 10px;
+
+    font:
+      400 14px/20px var(--font-family);
+
+    color: $login-info;
+    text-align: center;
+    opacity: .7;
+  }
+
+  &_contact {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    [aria-label='phone'],
+    [aria-label='email'] {
+      display: inline-flex;
+
+      align-items: center;
+
+      gap: 5px;
+
+      &::before {
+        content: '';
+
+        display: inline-block;
+
+        width: 14px;
+        height: 14px;
+
+        background-color: $login-info;
+      }
+    }
+
+    [aria-label='phone']::before {
+      @include icon.phone-svg(cover);
+    }
+
+    [aria-label='email']::before {
+      @include icon.email-svg(cover);
+    }
+  }
+}
+
+// Header
+:host ::ng-deep .abmnt__header {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 12px;
+
+  width: 100%;
+
+  overflow: hidden;
+
+  background-color: $transparent;
+
+  &_container {
+    @include mix.flex(row, normal, center);
+
+    gap: 12px;
+
+    width: max-content;
+
+    overflow: hidden;
+  }
+
+  &_app_title {
+    @include mix.flex(row, flex-start, center);
+
+    gap: 8px;
+
+    width: 100%;
+
+    margin-left: 20px;
+  }
+
+  &_aba_logo {
+    @include mix.flex(row, center, center);
+
+    gap: 8px;
+
+    &::after {
+      content: '';
+
+      width: 2px;
+      height: 20px;
+
+      background: $white;
+
+      box-shadow: 0 0 3px #0005;
+    }
+
+    .aba-icon {
+      height: 25px;
+
+      .path-1 {
+        fill: $header-color;
+      }
+
+      .path-2 {
+        fill: #ef5350;
+      }
+    }
+  }
+
+  &_title {
+    @include mix.text-ellipse;
+
+    font:
+      700 26px/36px var(--font-family);
+
+    color: $header-color;
+  }
+}
+
+// Menu
+::ng-deep .abmnt__login_lang_opt {
+  @include mix.mat-menu(300px, $menu-bg, $shadow, 180px);
+}
+
+// Responsive
+@media only screen and (min-width: 1367px) {
+  :host ::ng-deep .abmnt__login_header {
+    flex: 0 0 55px;
+
+    .abmnt__header_aba_logo .aba-icon {
+      height: 25px;
+    }
+
+    .abmnt__header_title {
+      font:
+        700 24px/36px var(--font-family);
+
+      padding-bottom: 4px;
+    }
+  }
+}
+
+@media only screen and (min-height: 851px) {
+  .abmnt__login {
+    &_info {
+      gap: 20px;
+    }
+
+    &_btn {
+      margin-top: 35px;
+    }
+
+    &_card:last-child {
+      padding-bottom: 40px;
+    }
+  }
+
+  .abmnt__info {
+    margin-top: 40px;
+  }
+}
+
+@media only screen and (max-width: 1366px) {
+  :host ::ng-deep .abmnt__login_header {
+    flex: 0 0 40px;
+
+    .abmnt__header_aba_logo .aba-icon {
+      height: 20px;
+    }
+
+    .abmnt__header_title {
+      font:
+        700 20px/28px var(--font-family);
+    }
+  }
+}
+
+@media only screen and (max-height: 850px) {
+  .abmnt__login {
+    &_info {
+      gap: 15px;
+    }
+
+    &_btn {
+      margin-top: 20px;
+    }
+
+    &_card:last-child {
+      padding-bottom: 30px;
+    }
+  }
+
+  .abmnt__info {
+    margin-top: 25px;
+  }
+}

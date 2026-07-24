@@ -1,0 +1,73 @@
+<!-- eslint-disable @angular-eslint/template/no-duplicate-attributes -->
+<div
+  cdkDrag
+  cdkDragRootElement=".cdk-overlay-pane"
+  cdkDragBoundary=".cdk-overlay-container"
+  class="abmnt__alert_dialog"
+  [class]="clsName"
+  [@animation]="animationState"
+  (@animation.done)="onAnimationEnd($event)"
+>
+  <!-- eslint-enable @angular-eslint/template/no-duplicate-attributes -->
+  <div class="abmnt__alert_header">
+    <div
+      cdkDragHandle
+      class="abmnt__alert_drag"
+    >
+        
+      @if (isCopy) {
+        <button
+          mat-button
+          type="button"
+          class="abmnt__alert_header_btn"
+          [matTooltip]="copyTooltip"
+          [cdkCopyToClipboard]="content"
+          (click)="updateTooltip()"
+        >
+          <span [outerHTML]="copyIcon | safe : 'html'"></span>
+        </button>
+      }
+      
+      @if (isCopy) {
+        <button
+          mat-button
+          type="button"
+          matTooltip="Close"
+          class="abmnt__alert_header_btn"
+          (click)="close()"
+        >
+          <div [outerHTML]="closeIcon | safe : 'html'"></div>
+        </button>
+      }
+      
+    </div>
+
+    <div
+      class="abmnt__alert_icon"
+      [innerHTML]="icon | safe : 'html'"
+    ></div>
+  </div>
+
+  <div class="abmnt__alert_content abmnt__alert_content_new">
+    <div class="abmnt__alert_title_wrapper">
+      <span
+        class="abmnt__alert_title"
+        [matTooltip]="dialogData.title"
+        [matTooltipPosition]="'right'"
+      >
+        {{ dialogData.title }}
+      </span>
+    </div>
+
+    <div
+      #body
+      class="abmnt__alert_dec"
+    >
+      <ng-content select="[body]"></ng-content>
+    </div>
+  </div>
+
+  <div class="abmnt__alert_full_footer abmnt__alert_footer">
+    <ng-content select="[fullFooter]"></ng-content>
+  </div>
+</div>

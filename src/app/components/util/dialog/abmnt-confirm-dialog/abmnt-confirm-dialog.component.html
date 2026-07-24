@@ -1,0 +1,45 @@
+<abmnt-dialog-layout
+  [dialogData]="data"
+  [isClose]="isClose"
+  [emitData]="emitData"
+>
+  <ng-container body>
+    <span
+      *ngIf="!data.allowRenderHTML"
+      class="abmnt__alert_detail"
+    >
+      {{ data.content }}
+    </span>
+
+    <div
+      *ngIf="data.allowRenderHTML"
+      class="abmnt__alert_detail"
+      [innerHtml]="data.content | safe : 'html'"
+    ></div>
+  </ng-container>
+
+  <div
+    class="abmnt__alert_action"
+    footer
+  >
+    <div class="abmnt__confirm_action">
+      <button
+        mat-button
+        type="button"
+        class="abmnt__reject_btn"
+        (click)="dismiss()"
+      >
+        No
+      </button>
+
+      <button
+        mat-button
+        type="button"
+        class="abmnt__confirm_btn"
+        (click)="accept()"
+      >
+        Yes
+      </button>
+    </div>
+  </div>
+</abmnt-dialog-layout>

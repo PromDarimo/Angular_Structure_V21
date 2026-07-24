@@ -23,3 +23,7 @@ docker compose up
 ```bash with env
 set BUILD_ENV=dev && docker compose up -d --build
 ```
+
+```ng-service-docker
+npx http-server -p 8081 -c-1 dist/browser
+```

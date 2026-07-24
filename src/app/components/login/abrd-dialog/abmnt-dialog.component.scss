@@ -1,0 +1,255 @@
+@use '../../../../assets/mixin' as *;
+
+$dialog-bg: var(--static-widget-bg);
+$text-color: #000;
+$detail-border: #eaeaea;
+$selected-step-color: var(--static-login-form-label);
+$shadow-color: var(--shadow-color);
+$light-shadow-color: var(--light-shadow-color);
+$stepper-bg: #42b7c3;
+$btn-bg: var(--primary-color);
+$btn-active: var(--primary-color);
+$scrollbar: #75757540;
+$scrollbar-hover: #75757575;
+$transparent: transparent;
+
+:host::ng-deep {
+  // Hide mat-icons by default
+  mat-icon {
+    display: none !important;
+
+    // Show only specific mat-icons when needed
+    &.show-icon {
+      display: inline-block !important;
+    }
+  }
+
+  // Dialog
+  .abmnt__dialog {
+    @include flex(column, normal, normal);
+
+    &_header {
+      @include flex(row, space-between, center);
+
+      flex: 0 0 55px;
+      padding: 0 12px 0 20px;
+      margin-bottom: 10px;
+
+      &_title {
+        font: 700 16px/1 'Segoe UI', Arial;
+        color: $text-color;
+      }
+    }
+
+    &_close_btn {
+      @include flex(row, center, center);
+
+      height: 30px;
+      width: 30px;
+      min-width: 30px;
+      padding: 8px;
+      opacity: 0.5;
+      transition: 0.25s opacity ease-in-out;
+      background-color: transparent;
+
+      .mat-button-wrapper {
+        height: 100%;
+        width: 100%;
+        line-height: 1;
+      }
+
+      .grey-cross-svg {
+        width: 100%;
+        height: 100%;
+
+        path {
+          fill: $text-color;
+        }
+      }
+
+      &:hover {
+        opacity: 1;
+
+        &:not(.mat-button-disabled) .mat-button-focus-overlay {
+          opacity: 0;
+        }
+      }
+    }
+
+    &_body {
+      flex: 1 1 auto;
+      padding: 0 20px !important; // Conflict style "!important" in ".mat-dialog-content" from abmnt ClientApp\src\assets\_custom-theme.scss
+      margin: 0;
+    }
+
+    &_detail {
+      @include scrollable-alt(5px, 5px, 4px, $scrollbar);
+      @include scroll-shadow($dialog-bg, $light-shadow-color);
+
+      font: 400 12px/20px sans-serif, Arial;
+      letter-spacing: 0.4px;
+      text-indent: 12px;
+      color: $text-color;
+      height: max-content;
+      min-height: 110px;
+      max-height: 200px;
+      padding: 12px 7px 12px 12px;
+      border: 1px solid $detail-border;
+      border-radius: 6px;
+      overflow: hidden scroll;
+
+      &:hover {
+        padding: 12px 4px 12px 12px;
+
+        &::-webkit-scrollbar {
+          width: 8px;
+          height: 8px;
+        }
+
+        &::-webkit-scrollbar-thumb {
+          background-color: $scrollbar-hover;
+        }
+      }
+    }
+
+    &_stepper {
+      background: $dialog-bg;
+
+      &_title {
+        font: 700 14px/1 'Segoe UI', Arial;
+        text-align: center;
+        color: $text-color;
+      }
+
+      &_content {
+        @include flex(column, normal, normal);
+
+        font: 400 12px/15px 'Segoe UI', Arial;
+        color: $text-color;
+        gap: 15px;
+        background: $dialog-bg;
+      }
+
+      &_footer {
+        @include flex(row, space-between, center);
+
+        height: 70px;
+        min-height: 70px;
+      }
+
+      // Mat Stepper
+      .mat-horizontal {
+        &-stepper-wrapper {
+          gap: 20px;
+        }
+
+        &-stepper-header {
+          @include flex(column, normal, center);
+
+          pointer-events: none;
+          gap: 5px;
+          height: max-content;
+          padding: 0;
+          background-color: $transparent;
+
+          .mat-step-icon {
+            margin: 0;
+            width: 30px;
+            height: 30px;
+            background-color: $stepper-bg;
+          }
+
+          .mat-step-icon-content {
+            font: 400 13px/1 'Segoe UI', Arial;
+          }
+
+          .mat-step-icon .mat-icon {
+            font-size: 14px;
+            width: 14px;
+            height: 14px;
+            display: inline-block !important; // Override the default hide for stepper icons
+          }
+
+          .mat-step-icon-selected,
+          .mat-step-icon-state-done,
+          .mat-step-icon-state-edit {
+            background-color: $btn-active;
+          }
+
+          .mat-step-label {
+            text-align: center;
+            max-width: 100%;
+          }
+
+          .mat-step-text-label {
+            font: 400 12px/1 'Segoe UI', Arial;
+            color: $text-color;
+          }
+
+          &-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+          }
+        }
+
+        &-content-container {
+          padding: 0;
+        }
+
+        &-steppemat-horizontal-stepper-content {
+          gap: 20px;
+        }
+      }
+
+      .mat-stepper-horizontal-line {
+        display: none;
+      }
+    }
+
+    &_footer {
+      @include flex(row, flex-end, center);
+
+      flex: 0 0 70px;
+      padding: 0 20px;
+    }
+
+    &_action_btn {
+      @include flex(row, center, center);
+
+      height: 30px;
+      padding: 0 12px;
+      background-color: $btn-bg;
+      transition: 0.25s background ease-in-out;
+      color: white;
+      font: 600 12px/1 'Segoe UI', Arial;
+
+      .mat-button-wrapper {
+        transition: 0.25s color ease-in-out;
+      }
+
+      &:hover .mat-button-wrapper {
+        color: $text-color;
+
+        svg path {
+          fill: $text-color;
+        }
+      }
+    }
+  }
+}
+
+::ng-deep {
+  // Dialog Wrapper
+  .abmnt__dialog_info {
+    width: 35%;
+    min-width: 600px;
+
+    .mat-dialog-container {
+      padding: 0;
+      background: $dialog-bg;
+      border-radius: 6px;
+      box-shadow: 0 0 10px $shadow-color;
+    }
+  }
+}

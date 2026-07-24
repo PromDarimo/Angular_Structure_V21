@@ -1,0 +1,27 @@
+<div class="abmnt__error_page">
+  <div class="abmnt__error_page_content">
+    <div
+      class="abmnt__error_page_artwork"
+      [innerHTML]="error401Icon | safe : 'html'"
+    ></div>
+
+    <div class="abmnt__error_page_message">
+      <span class="abmnt__error_page_message_title">Unauthorized</span>
+
+      <span>
+        Invalid credentials or you are not authorized to access this page.
+        <br />
+        If you believe you are seeing this message in error, please reach out for support.
+      </span>
+    </div>
+
+    <button
+      mat-button
+      type="button"
+      class="abmnt__btn_return"
+      (click)="gotoLogin()"
+    >
+      Go To login
+    </button>
+  </div>
+</div>

@@ -1,0 +1,22 @@
+
+.theme-light {
+  --static-dialog-box-bg: #fff;
+  --static-dialog-box-text: #3d3d3d;
+  --static-dialog-box-shadow-color: #00000029;
+  --static-dialog-box-light-shadow-color: #00000026;
+  --static-dialog-box-primary-color: #005d7b;
+  --static-dialog-box-border: #eaeaea;
+}
+
+.theme-dark {
+  --static-dialog-box-bg: #404040;
+  --static-dialog-box-text: #f4f4f4;
+  --static-dialog-box-shadow-color: #00000080;
+  --static-dialog-box-light-shadow-color: #0003;
+  --static-dialog-box-primary-color: #00b1ea;
+  --static-dialog-box-border: #5f5e5e;
+}
+
+.cdk-overlay-container:has(abmnt-dialog-layout) {
+  z-index: 1001;
+}

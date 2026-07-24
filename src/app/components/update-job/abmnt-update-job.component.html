@@ -1,0 +1,96 @@
+<!-- eslint-disable @angular-eslint/template/no-duplicate-attributes -->
+<div
+  cdkDrag
+  cdkDragRootElement=".cdk-overlay-pane"
+  cdkDragBoundary=".cdk-overlay-container"
+  class="abmnt__alert_dialog"
+  [class]="'abmnt__alert_warning'"
+  [@animation]="animationState"
+  (@animation.done)="onAnimationEnd($event)"
+>
+  <div class="abmnt__alert_header">
+    <div
+      cdkDragHandle
+      class="abmnt__alert_drag"
+    >
+      <button
+        mat-button
+        type="button"
+        matTooltip="Close"
+        class="abmnt__alert_header_btn"
+        (click)="close()"
+      >
+        <div [outerHTML]="closeIcon | safe: 'html'"></div>
+      </button>
+    </div>
+
+    <div
+      class="abmnt__alert_icon"
+      [innerHTML]="icon | safe: 'html'"
+    ></div>
+  </div>
+
+  <div class="abmnt__alert_content abmnt__alert_content_new">
+    <div class="abmnt__alert_title_wrapper">
+      <span
+        class="abmnt__alert_title"
+        [matTooltip]="dialogData().title"
+        [matTooltipPosition]="'right'"
+      >
+        {{ data.title }}
+      </span>
+    </div>
+
+    <div class="abmnt__alert_dec">
+      @if (!data.allowRenderHTML) {
+        <span class="abmnt__alert_detail">
+        {{ data.content }}
+      </span>
+      } @else {
+        <div
+          class="abmnt__alert_detail"
+          [innerHtml]="data.content | safe: 'html'"
+        ></div>
+      }
+    </div>
+  </div>
+
+  <div class="abmnt__alert_full_footer abmnt__alert_footer">
+    <div
+      class="abmnt__alert_action"
+      fullFooter
+    >
+      <div class="abmnt__confirm_action abmnt__footer_wrapper">
+        <button
+          mat-button
+          type="button"
+          class="abmnt__reject_btn abmnt__footer_btn"
+          (click)="close()"
+        >
+          No
+        </button>
+
+        <button
+          mat-button
+          type="button"
+          class="abmnt__confirm_btn abmnt__footer_btn"
+          (click)="onUpdateJobOrServer()"
+        >
+          Yes
+        </button>
+      </div>
+
+      @if (isClose) {
+        <button
+            mat-button
+            type="button"
+            matTooltip="Copy"
+            matTooltipPosition="right"
+            class="abmnt__alert_dev_code"
+          >
+          {{ data.code }}
+        </button>
+      }
+    </div>
+  </div>
+</div>

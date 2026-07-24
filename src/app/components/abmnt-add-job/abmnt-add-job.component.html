@@ -1,0 +1,145 @@
+<div
+  cdkDrag
+  cdkDragRootElement=".cdk-overlay-pane"
+  cdkDragBoundary=".cdk-overlay-container"
+  class="abmnt__modify"
+  [@animation]="animationState"
+  (@animation.done)="onAnimationEnd($event)"
+>
+  <div class="abmnt__modify_header">
+    <div class="abmnt__modify_title_wrapper">
+      <span class="abmnt__modify_icon"></span>
+      <div class="abmnt__modify_title">Add New Job</div>
+    </div>
+    <button
+      matSuffix
+      mat-button
+      class="abmnt__modify_close_btn"
+      [matTooltip]="'Close'"
+      (click)="close()"
+    >
+      <mat-icon [outerHTML]="icon | safe: 'html'"></mat-icon>
+    </button>
+  </div>
+  <!-- form -->
+  <form
+    class="abmnt__modify_form"
+    [formGroup]="formGroup"
+    (submit)="submit()"
+  >
+    <!-- job name -->
+    <mat-form-field
+      appearance="outline"
+      aria-label="job-name"
+      class="abmnt__modify_input abmnt__modify_project"
+    >
+      <mat-label class="abmnt__modify_project_name">Job Name</mat-label>
+      <input
+        #inputProject
+        matInput
+        abmntIgnoreDuplSpaces
+        type="text"
+        formControlName="jobName"
+        
+      />
+      <span matPrefix>job_</span>
+      <mat-error *ngIf="jobNameCtrl?.hasError('required')">Job name is required</mat-error>
+    </mat-form-field>
+
+    <!-- project name-->
+    <mat-form-field
+      appearance="outline"
+      class="abmnt__modify_input abmnt__modify_project"
+    >
+      <mat-label>Project Name</mat-label>
+      <input
+        #inputProject
+        matInput
+        abmntIgnoreDuplSpaces
+        type="text"
+        formControlName="projectName"
+        [isSingleSpace]="true"
+      />
+      <mat-error *ngIf="projectNameCtrl?.hasError('required')">Project name is required</mat-error>
+    </mat-form-field>
+
+    <!-- job name -->
+    <mat-form-field
+      appearance="outline"
+      class="abmnt__modify_input abmnt__modify_project"
+    >
+      <mat-label>Job Description</mat-label>
+      <input
+        #inputProject
+        matInput
+        abmntIgnoreDuplSpaces
+        type="text"
+        formControlName="description"
+        [isSingleSpace]="true"
+      />
+      <mat-error *ngIf="descriptionCtrl?.hasError('required')">Job description is required</mat-error>
+    </mat-form-field>
+
+    <!-- endpoint group -->
+    <div
+      #bodyRef
+      formArrayName="endpoints"
+      class="abmnt__endpoint_list"
+    >
+      <div
+        *ngFor="let endpoint of endpoints.controls; let i = index; let isFirst = first; let isLast = last"
+        class="abmnt__endpoint_wrapper"
+        [formGroupName]="i"
+      >
+        <ng-container>
+          <div class="abmnt__endpoint">
+            <div class="abmnt__endpoint_header">
+              <div class="abmnt__endpoint_title">
+                <div class="abmnt__endpoint_title_spacer">
+                  <span>Endpoint {{ i + 1 }}</span>
+                </div>
+              </div>
+
+              <button
+                *ngIf="endpoints.controls.length > 1"
+                mat-button
+                type="button"
+                class="abmnt__endpoint_remove_btn"
+                [matTooltip]="'Remove'"
+                (click)="onRemoveEndpoint(i)"
+              >
+                Remove
+              </button>
+            </div>
+            <!-- endpoint field -->
+            <abmnt-job-endpoint [formGroups]="endpoint"></abmnt-job-endpoint>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+    <!--end endpoint group -->
+    <div class="abmnt__modify_footer">
+      <button
+        mat-button
+        type="button"
+        class="abmnt__modify_footer_add_btn"
+        [matTooltip]="'Add Endpoint'"
+        (click)="onAddEndpoint()"
+      >
+        Add Endpoint
+      </button>
+
+      <div class="abmnt__modify_footer_group">
+        <button
+          mat-button
+          type="submit"
+          class="abmnt__modify_footer_save_btn"
+          [matTooltip]="'Create'"
+        >
+          Create
+        </button>
+      </div>
+    </div>
+  </form>
+  <!-- end form -->
+</div>

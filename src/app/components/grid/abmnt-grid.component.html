@@ -1,0 +1,15 @@
+<ag-grid-angular
+  class="abmnt__ag_grid"
+  domLayout="normal"
+  [rowData]="rowData"
+  [rowHeight]="rowHeight"
+  [rowClass]="rowClass"
+  [columnDefs]="colDef"
+  [enableCellSpan]="true"
+  [theme]="theme"
+  [gridOptions]="gridOptions"
+  [pinnedTopRowData]="pinnedTopRowData"
+  [pinnedBottomRowData]="pinnedBottomRowData"
+  (gridReady)="onGridReady($event)"
+  (gridSizeChanged)="onGridSizeChanged($event)"
+/>

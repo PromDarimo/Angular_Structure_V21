@@ -1,0 +1,38 @@
+@for (action of actionBtns; track action) {
+  <button
+    mat-button
+    type="button"
+    class="abmnt__grid_action_btn"
+    [ariaLabel]="action?.name"
+    [matTooltip]="getToolTip(action)"
+    [matTooltipPosition]="'left'"
+    [matMenuTriggerFor]="getMenuTrigger(action)"
+    (click)="onActionClicked(action)"
+  >
+    {{ action.name }}
+  </button>
+}
+
+<!-- if disable or enable job -->
+<mat-menu
+  #menu="matMenu"
+  disableRipple="true"
+  class="abmnt__grid_action_menu"
+>
+
+  @for (updateBtn of updateJobBtns; track updateBtn) { 
+    <button
+      mat-button
+      type="button"
+      class="abmnt__grid_action_option abmnt__grid_action_btn"
+      [ariaLabel]="updateBtn?.name"
+      [matTooltip]="updateBtn?.tooltip"
+      [matTooltipPosition]="'left'"
+      (click)="onActionClicked(updateBtn)"
+    >
+      <span>
+        {{ updateBtn?.name }}
+      </span>
+    </button>
+  }
+</mat-menu>

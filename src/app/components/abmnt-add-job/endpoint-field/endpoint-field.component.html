@@ -1,0 +1,392 @@
+<ng-container [formGroup]="formGroups">
+  <!-- endpoint -->
+  <mat-form-field
+    appearance="outline"
+    class="abmnt__modify_input"
+  >
+    <mat-label>Endpoint job name</mat-label>
+    <input
+      matInput
+      abmntIgnoreDuplSpaces
+      type="text"
+      formControlName="endpoint"
+      [isSingleSpace]="true"
+    />
+    <mat-error *ngIf="endpointCtrl?.hasError('required')">Endpoint job name is required</mat-error>
+  </mat-form-field>
+
+  <div class="abmnt__group">
+    <!-- Security type -->
+    <mat-form-field
+      appearance="outline"
+      class="abmnt__modify_input"
+    >
+      <mat-label>Security Type</mat-label>
+      <mat-select
+        panelClass="abmnt__modify_menu"
+        formControlName="securityType"
+      >
+        <ng-template
+          ngFor
+          let-type
+          [ngForOf]="securityTypes"
+        >
+          <mat-option [value]="type">
+            {{ type.name }}
+          </mat-option>
+        </ng-template>
+      </mat-select>
+      <mat-error *ngIf="securityTypesCrel?.hasError('required')">Security type is required</mat-error>
+    </mat-form-field>
+
+    <!-- Interval type -->
+    <mat-form-field
+      appearance="outline"
+      class="abmnt__modify_input"
+    >
+      <mat-label>Interval Type</mat-label>
+      <mat-select
+        panelClass="abmnt__modify_menu"
+        formControlName="intervalType"
+      >
+        <ng-template
+          ngFor
+          let-type
+          [ngForOf]="intervalTypes"
+        >
+          <mat-option [value]="type">
+            {{ type.name }}
+          </mat-option>
+        </ng-template>
+      </mat-select>
+      <mat-error *ngIf="intervalTypeCtrl?.hasError('required')">Interval type is required</mat-error>
+    </mat-form-field>
+
+    <!-- max response -->
+    <mat-form-field
+      appearance="outline"
+      class="abmnt__modify_input"
+    >
+      <mat-label>Max response (seconds)</mat-label>
+      <input
+        abmntNumberFormat
+        matInput
+        formControlName="maxResponse"
+      />
+      <mat-error *ngIf="maxResponseCtrl?.hasError('required')">New project max response is required</mat-error>
+    </mat-form-field>
+  </div>
+
+  <div class="abmnt__group">
+    <!-- shell script -->
+    <mat-form-field
+      appearance="outline"
+      class="abmnt__modify_input"
+    >
+      <mat-label>Shell Script (Optional)</mat-label>
+      <input
+        matInput
+        abmntIgnoreDuplSpaces
+        type="text"
+        formControlName="shellScript"
+      />
+      <mat-error *ngIf="shellScriptCtrl?.hasError('required')">Shell Script is required</mat-error>
+    </mat-form-field>
+
+    <!-- url -->
+    <mat-form-field
+      appearance="outline"
+      class="abmnt__modify_input"
+    >
+      <mat-label>Url</mat-label>
+      <input
+        matInput
+        abmntIgnoreDuplSpaces
+        type="text"
+        formControlName="url"
+      />
+      <mat-error *ngIf="urlCtrl?.hasError('required')">Url is required</mat-error>
+    </mat-form-field>
+  </div>
+
+  <div class="abmnt__group">
+    <!-- code -->
+    <mat-form-field
+      appearance="outline"
+      class="abmnt__modify_input"
+    >
+      <mat-label>Code</mat-label>
+      <input
+        matInput
+        abmntIgnoreDuplSpaces
+        type="text"
+        formControlName="code"
+      />
+      <mat-error *ngIf="codeCtrl?.hasError('required')">Code is required</mat-error>
+    </mat-form-field>
+
+    <!-- log Directory -->
+    <mat-form-field
+      appearance="outline"
+      class="abmnt__modify_input"
+    >
+      <mat-label>Log Directory (Optional)</mat-label>
+      <input
+        matInput
+        abmntIgnoreDuplSpaces
+        type="text"
+        formControlName="logDir"
+      />
+      <mat-error *ngIf="logDirCtrl?.hasError('required')">Log Directory is required</mat-error>
+    </mat-form-field>
+
+    <!-- url -->
+    <mat-form-field
+      appearance="outline"
+      class="abmnt__modify_input"
+    >
+      <mat-label>Back Date</mat-label>
+      <input
+        abmntNumberFormat
+        matInput
+        formControlName="backDate"
+      />
+      <mat-error *ngIf="backDateCtrl?.hasError('required')">Back date is required</mat-error>
+    </mat-form-field>
+  </div>
+
+  <div class="abmnt__group">
+    <!-- isSpecific Day -->
+    <div class="abmnt__toggle">
+      <!-- Is Running -->
+      <div class="abmnt__toggle_running">
+        <span class="abmnt__toggle_label">Running Status:</span>
+        <mat-slide-toggle
+          formControlName="isRunning"
+          [checked]="false"
+        ></mat-slide-toggle>
+      </div>
+
+      <!-- Is Interval Check -->
+      <div class="abmnt__toggle_interval">
+        <span class="abmnt__toggle_label">Interval Check:</span>
+        <mat-slide-toggle
+          formControlName="intervalCheck"
+          [checked]="true"
+        ></mat-slide-toggle>
+      </div>
+    </div>
+  </div>
+
+  <div class="abmnt__group">
+    <!-- Option type -->
+    <mat-form-field
+      appearance="outline"
+      class="abmnt__modify_input"
+    >
+      <mat-label>Option Type</mat-label>
+      <mat-select
+        panelClass="abmnt__modify_menu"
+        formControlName="optionType"
+      >
+        <ng-template
+          ngFor
+          let-type
+          [ngForOf]="optionTypes"
+        >
+          <mat-option [value]="type">
+            {{ type.name }}
+          </mat-option>
+        </ng-template>
+      </mat-select>
+      <mat-error *ngIf="scheduleTypeCtrl?.hasError('required')">Option type is required</mat-error>
+    </mat-form-field>
+
+    <!-- Schedule type -->
+    <mat-form-field
+      appearance="outline"
+      class="abmnt__modify_input"
+    >
+      <mat-label>Schedule Type</mat-label>
+      <mat-select
+        panelClass="abmnt__modify_menu"
+        formControlName="scheduleType"
+        (selectionChange)="onSelectScheduleType($event)"
+      >
+        <ng-template
+          ngFor
+          let-type
+          [ngForOf]="scheduleTypes"
+        >
+          <mat-option [value]="type">
+            {{ type.name }}
+          </mat-option>
+        </ng-template>
+      </mat-select>
+      <mat-error *ngIf="scheduleTypeCtrl?.hasError('required')">Schedule type is required</mat-error>
+    </mat-form-field>
+
+    <!-- interval -->
+    <mat-form-field
+      *ngIf="isEnableIntervalAmount"
+      appearance="outline"
+      class="abmnt__modify_input"
+    >
+      <mat-label>Interval (seconds)</mat-label>
+      <input
+        abmntNumberFormat
+        matInput
+        formControlName="interval"
+      />
+      <mat-error *ngIf="intervalCtrl?.hasError('required')">New project interval is required</mat-error>
+    </mat-form-field>
+  </div>
+
+  <!-- Days -->
+  <mat-form-field
+    *ngIf="!schedule.isLastDay"
+    appearance="outline"
+    class="abmnt__modify_input"
+  >
+    <mat-label>Schedule Date (days)</mat-label>
+    <mat-select
+      multiple
+      panelClass="abmnt__modify_menu"
+      formControlName="days"
+      (selectionChange)="onSelectDay($event)"
+    >
+      <ng-container *ngIf="!schedule.isSpecificDay">
+        <ng-template
+          ngFor
+          let-day
+          let-last="last"
+          [ngForOf]="days"
+        >
+          <mat-option
+            [value]="day"
+            [disabled]="!last && isAllDay"
+          >
+            {{ day.name }}
+          </mat-option>
+        </ng-template>
+      </ng-container>
+
+      <ng-container *ngIf="schedule.isSpecificDay">
+        <ng-template
+          ngFor
+          let-day
+          [ngForOf]="specificDays"
+        >
+          <mat-option [value]="day">
+            {{ day.name }}
+          </mat-option>
+        </ng-template>
+      </ng-container>
+    </mat-select>
+    <mat-error *ngIf="daysCtrl?.hasError('required')">Schedule date(s) is required</mat-error>
+  </mat-form-field>
+
+  <!-- isSpecific Day -->
+  <div
+    *ngIf="schedule.isSpecificDay"
+    class="abmnt__toggle"
+  >
+    <span class="abmnt__toggle_label">Enable Schedule Time</span>
+
+    <mat-slide-toggle
+      [checked]="!isEnableSchedule"
+      (change)="onToggleChange($event)"
+    ></mat-slide-toggle>
+  </div>
+
+  <!-- isSpecific Time || isLastDay -->
+  <div
+    *ngIf="isSpecificTimeOrLastDay"
+    class="abmnt__toggle"
+  >
+    <span class="abmnt__toggle_label">Schedule Time</span>
+  </div>
+
+  <!-- isTimeRange -->
+  <div
+    *ngIf="schedule.isTimeRange"
+    class="abmnt__toggle"
+  >
+    <span class="abmnt__toggle_label">From Time to Time</span>
+  </div>
+
+  <!-- Time -->
+  <mat-form-field
+    *ngIf="isDisplayTime"
+    appearance="outline"
+    class="abmnt__modify_input"
+  >
+    <mat-label>Schedule Time (times)</mat-label>
+    <mat-select
+      multiple
+      panelClass="abmnt__modify_menu"
+      formControlName="times"
+      (selectionChange)="onSelectTime($event)"
+    >
+      <ng-template
+        ngFor
+        let-time
+        [ngForOf]="times"
+      >
+        <mat-option [value]="time">
+          {{ time.name }}
+        </mat-option>
+      </ng-template>
+    </mat-select>
+    <mat-error *ngIf="timesCtrl?.hasError('required')">Schedule Time(s) is required</mat-error>
+  </mat-form-field>
+  <div class="abmnt__group">
+    <!-- From time -->
+    <mat-form-field
+      *ngIf="schedule.isTimeRange"
+      appearance="outline"
+      class="abmnt__modify_input"
+    >
+      <mat-label>From Time</mat-label>
+      <mat-select
+        panelClass="abmnt__modify_menu"
+        formControlName="fromTime"
+      >
+        <ng-template
+          ngFor
+          let-time
+          [ngForOf]="fromTimes"
+        >
+          <mat-option [value]="time">
+            {{ time.name }}
+          </mat-option>
+        </ng-template>
+      </mat-select>
+      <mat-error *ngIf="fromTimeCtrl?.hasError('required')">From Time is required</mat-error>
+    </mat-form-field>
+
+    <!-- To time -->
+    <mat-form-field
+      *ngIf="schedule.isTimeRange"
+      appearance="outline"
+      class="abmnt__modify_input"
+    >
+      <mat-label>To Time</mat-label>
+      <mat-select
+        panelClass="abmnt__modify_menu"
+        formControlName="toTime"
+      >
+        <ng-template
+          ngFor
+          let-time
+          [ngForOf]="toTimes"
+        >
+          <mat-option [value]="time">
+            {{ time.name }}
+          </mat-option>
+        </ng-template>
+      </mat-select>
+      <mat-error *ngIf="toTimeCtrl?.hasError('required')">To Time is required</mat-error>
+    </mat-form-field>
+  </div>
+</ng-container>

@@ -1,0 +1,124 @@
+<div class="abmnt__login">
+  <div class="abmnt__login_header">
+    <div class="abmnt__header">
+      <div class="abmnt__header_container">
+        <div class="abmnt__header_app_title">
+          <!-- <span
+            class="abmnt__header_aba_logo"
+            [innerHTML]="abaIcon | safe: 'html'"
+          ></span> -->
+
+          <span class="abmnt__header_title"></span>
+        </div>
+      </div>
+    </div>
+
+     <button
+      mat-button
+      matTooltip="Language"
+      type="button"
+      class="abmnt__login_lang"
+      [matMenuTriggerFor]="menu"
+    >
+      <span [outerHTML]="globeIcon | safe: 'html'"></span>
+    </button>
+
+    <mat-menu
+      #menu="matMenu"
+      class="abmnt__login_lang_opt"
+    >
+      <button
+        type="button"
+        mat-menu-item
+      >
+        <span>English</span>
+      </button>
+    </mat-menu>
+  </div>
+
+  <div class="abmnt__login_page">
+    <mat-card class="abmnt__login_form">
+      <div class="abmnt__login_form_header">
+        <span class="abmnt__login_title">{{ siteName }}</span>
+        <span class="abmnt__login_env">{{ env }}</span>
+      </div>
+
+      <mat-card-content class="abmnt__login_card">
+        <form
+          class="abmnt__login_info"
+          autocomplete="off"
+          [formGroup]="formGroup"
+          (submit)="submit($event)"
+        >
+          <mat-form-field class="abmnt__login_input">
+            <mat-label>User AD</mat-label>
+            <input
+              #userAdRef
+              matInput
+              type="text"
+              formControlName="username"
+              autocomplete="username"
+              required
+            />
+            <mat-error *ngIf="userAd?.hasError('required')">User AD is required</mat-error>
+          </mat-form-field>
+
+          <mat-form-field class="abmnt__login_input">
+            <mat-label>Password</mat-label>
+            <input
+              #passwordRef
+              required
+              matInput
+              type="password"
+              formControlName="password"
+              autocomplete="new-password"
+              (inputChanged)="onInputChange($event)"
+            />
+            <mat-error *ngIf="password?.hasError('required')">Password is required</mat-error>
+            <mat-error *ngIf="password?.hasError('minlength')">Password length must be equal or greater than 8</mat-error>
+          </mat-form-field>
+
+          <button
+            type="submit"
+            class="abmnt__login_btn"
+            mat-button
+            [disabled]="formGroup.invalid"
+          >
+            Login
+          </button>
+        </form>
+
+        <div class="abmnt__info">
+          <span>{{ contactInfo }}</span>
+
+          <div class="abmnt__contact">
+            <span aria-label="phone">{{ phone }}</span>
+            Or E-mail:
+            <span aria-label="email">{{ email }}</span>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <div class="abmnt__login_footer">
+    <p>
+      <ng-template
+        *ngIf="dialogInfo"
+        let-item
+        ngFor
+        [ngForOf]="dialogInfo"
+      >
+        <button
+          mat-button
+          type="button"
+          class="abmnt__login_footer_btn"
+          [disableRipple]="true"
+          (click)="openDialog(item)"
+        >
+          {{ item.title }}
+        </button>
+      </ng-template>
+    </p>
+  </div>
+</div>

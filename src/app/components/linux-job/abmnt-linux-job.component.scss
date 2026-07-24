@@ -1,0 +1,74 @@
+@use '../../../assets/mixin' as mix;
+@use '../../../assets/svg' as icon;
+
+$menu-bg: var(--menu-bg);
+$shadow: var(--shadow-color);
+$text: var(--text);
+
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+::ng-deep .abmnt__grid_action_menu {
+  @include mix.mat-menu(300px, $menu-bg, $shadow, 240px);
+
+  .abmnt__grid_action_option.mat-mdc-button {
+    @include mix.flex(row, center, center);
+
+    width: 100%;
+    min-width: 80px;
+    max-width: 100%;
+    height: 30px;
+    padding-inline: 5px;
+    border-radius: 4px;
+
+    &:not(:disabled) {
+      color: $text;
+    }
+
+    .mdc-button__label {
+      @include mix.flex(row, flex-start, center);
+
+      width: 100%;
+      gap: 5px;
+      color: inherit;
+
+      &::before {
+        content: '';
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+      }
+    }
+
+    // Enable
+    &[aria-label^='E'],
+    &[aria-label^='e'] {
+      background: #00ff5d33;
+      border: 1px solid #17b86d33;
+
+      .mdc-button__label::before {
+        @include icon.enable-svg(cover);
+        background-color: #17b86d;
+      }
+    }
+
+    // Disable
+    &[aria-label^='D'],
+    &[aria-label^='d'] {
+      background: #e7624133;
+      border: 1px solid #e7624133;
+
+      .mdc-button__label::before {
+        @include icon.disable-svg(cover);
+        background-color: #e76241;
+      }
+    }
+  }
+}
+
+.abmnt__menu_trigger {
+  display: none;
+}

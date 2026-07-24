@@ -1,0 +1,31 @@
+<abmnt-ag-grid
+  [rowData]="rowData"
+  [colDef]="colDefs"
+  [isLinux]="true"
+  (searchGrid)="searchGirdFilter($event)"
+></abmnt-ag-grid>
+
+<mat-menu
+  #menu="matMenu"
+  disableRipple="true"
+  class="abmnt__grid_action_menu"
+>
+  <button
+    mat-button
+    type="button"
+    class="abmnt__project_btn abmnt__grid_action_option abmnt__grid_action_btn"
+    [ariaLabel]="updateJobBtns?.actionType"
+    [matTooltip]="updateJobBtns?.tooltip"
+    [matTooltipPosition]="'right'"
+    (click)="onUpdateIntervalProject(updateJobBtns)"
+  >
+    {{ updateJobBtns?.actionName }}
+  </button>
+</mat-menu>
+
+<!-- The trigger element - this is what we reference in ViewChild -->
+<div
+  #menuTrigger="matMenuTrigger"
+  class="abmnt__menu_trigger"
+  [matMenuTriggerFor]="menu"
+></div>

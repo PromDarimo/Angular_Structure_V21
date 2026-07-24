@@ -1,0 +1,73 @@
+<div class="abmnt__header">
+  <div class="abmnt__header_container">
+    <div class="abmnt__header_app_title">
+      <!-- <span
+        class="abmnt__header_aba_logo"
+        [innerHTML]="abaIcon | safe: 'html'"
+      ></span> -->
+
+      <span class="abmnt__header_title"></span>
+    </div>
+  </div>
+
+  <div
+    *ngIf="isUserloggedIn"
+    class="abmnt__header_actions"
+  >
+
+    <button
+      mat-button
+      class="abmnt__header_user_menu"
+      [matMenuTriggerFor]="menu"
+    >
+      {{ userAD }}
+    </button>
+
+    <mat-menu
+      #menu="matMenu"
+      class="abmnt__header_menu"
+      disableRipple="true"
+    >
+      <div
+        class="abmnt__header_theme_switch"
+        [class.checked]="isIntervalChecked"
+      >
+        <div class="abmnt__header_theme_ui">
+          <span class="abmnt__header_theme_enable"></span>
+          <span class="abmnt__header_theme_disable"></span>
+        </div>
+
+        <mat-slide-toggle
+          class="abmnt__header_theme_toggle"
+          [(ngModel)]="isIntervalChecked"
+          (click)="$event.stopPropagation()"
+          (change)="onUpdateIntervalChecked($event)"
+          (keyup)="$event.preventDefault()"
+        ></mat-slide-toggle>
+      </div>
+
+       <div class="abmnt__header_theme_switch">
+        <div class="abmnt__header_theme_ui">
+          <span class="abmnt__header_theme_dark"></span>
+          <span class="abmnt__header_theme_light"></span>
+        </div>
+
+        <mat-slide-toggle
+          class="abmnt__header_theme_toggle"
+          [(ngModel)]="isLightMode"
+          (click)="$event.stopPropagation()"
+          (change)="onChecked($event)"
+          (keyup)="$event.preventDefault()"
+        ></mat-slide-toggle>
+      </div>
+
+      <button
+        mat-menu-item
+        type="button"
+        (click)="logout()"
+      >
+        Logout
+      </button>
+    </mat-menu>
+  </div>
+</div>

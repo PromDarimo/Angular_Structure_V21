@@ -1,0 +1,897 @@
+@use '../../../assets/mixin' as mix;
+@use '../../../assets/svg' as icon;
+
+$text: var(--text);
+$header-color: var(--login-header-color);
+$toggle-bg: var(--header-toggle-bg);
+$toggle-bg-hover: var(--hover-color);
+$toggle-bg-focus: var(--focus-color);
+$toggle: var(--header-toggle);
+$primary-color: var(--primary-color);
+$menu-bg: var(--menu-bg);
+$shadow: var(--shadow-color);
+$border: var(--input-border);
+$white: #fff;
+$transparent: transparent;
+
+
+:host {
+  @include mix.flex(row, normal, center);
+
+  flex: 0 0 55px;
+}
+
+
+
+:host ::ng-deep .abmnt__header {
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 12px;
+
+  width: 100%;
+
+  overflow: hidden;
+
+  background-color: $transparent;
+
+
+
+  &_container {
+
+    @include mix.flex(row, normal, center);
+
+    gap: 12px;
+
+    width: max-content;
+
+    overflow: hidden;
+  }
+
+
+
+  &_app_title {
+
+    @include mix.flex(row, flex-start, center);
+
+    gap: 8px;
+
+    width: 100%;
+  }
+
+
+
+  &_aba_logo {
+
+    @include mix.flex(row, center, center);
+
+    gap: 8px;
+
+
+
+    &::after {
+
+      content: '';
+
+      width: 2px;
+
+      height: 20px;
+
+      background: $white;
+
+      box-shadow: 0 0 3px #0005;
+    }
+
+
+
+    .aba-icon {
+
+      height: 25px;
+
+
+
+      .path-1 {
+
+        fill: $header-color;
+      }
+
+
+
+      .path-2 {
+
+        fill: #ef5350;
+      }
+    }
+  }
+
+
+
+  &_title {
+
+    @include mix.text-ellipse;
+
+
+    font:
+
+      700 26px/36px var(--font-family);
+
+
+    color: $header-color;
+  }
+
+
+
+  &_actions {
+
+    @include mix.flex(row, flex-end, center);
+
+
+    gap: 12px;
+
+    padding-right: 12px;
+  }
+
+
+
+  // Material 21 MDC button
+  &_user_menu.mat-mdc-button {
+
+    --mdc-text-button-container-height: 31px;
+
+    --mdc-text-button-label-text-color: #{$header-color};
+
+
+    min-width: max-content;
+
+    padding: 0 8px 0 12px;
+
+    border-radius: 6px;
+
+    background-color: $toggle-bg;
+
+
+
+    .mdc-button__label {
+
+      @include mix.flex(row, normal, center);
+
+
+      gap: 10px;
+
+
+      font:
+
+        600 14px/20px var(--font-family);
+
+
+      color: $header-color;
+
+      letter-spacing: 0;
+
+
+
+      &::after {
+
+        @include icon.arrow-down-svg(cover);
+
+
+        content: '';
+
+        display: block;
+
+        width: 16px;
+
+        height: 16px;
+
+        background-color: $header-color;
+      }
+    }
+  }
+}
+
+
+
+.abmnt__switch_tab {
+
+  padding-left: 15px;
+}
+
+
+
+::ng-deep {
+
+  .abmnt_ {
+
+
+    &_header {
+
+
+      &_aba_logo {
+
+        .aba-icon {
+
+          height: 25px;
+
+
+
+          .path-1 {
+
+            fill: $header-color;
+          }
+
+
+
+          .path-2 {
+
+            fill: #ef5350;
+          }
+        }
+      }
+
+
+
+      // Material 21 Tabs
+      &_toggle.mat-mdc-tab-group {
+
+
+        background-color: $toggle-bg;
+
+        border-radius: 21px;
+
+
+
+        .mat-mdc-tab-header {
+
+          --mdc-secondary-navigation-tab-container-height: 41px;
+
+
+          border-bottom: none;
+        }
+
+
+
+        .mat-mdc-tab {
+
+
+          min-width: unset;
+
+          padding: 0 18px;
+
+
+          .mdc-tab__content {
+
+            height: 100%;
+          }
+
+
+
+          .mdc-tab__text-label {
+
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+
+            font:
+
+              600 14px/20px var(--font-family);
+
+
+            color: $primary-color;
+
+            letter-spacing: 0;
+
+
+            transition: .2s;
+          }
+
+
+
+          &.mdc-tab--active {
+
+
+            .mdc-tab__text-label {
+
+              color: $primary-color;
+            }
+          }
+
+
+
+          &:hover {
+
+            .mdc-tab__ripple::before {
+
+              background-color: $toggle-bg-hover;
+
+              opacity: 1;
+            }
+          }
+
+
+
+          &.cdk-keyboard-focused,
+          &.cdk-program-focused {
+
+
+            .mdc-tab__ripple::before {
+
+              background-color: $toggle-bg-focus;
+
+              opacity: 1;
+            }
+          }
+        }
+
+
+
+        // Material 21 indicator
+        .mdc-tab-indicator {
+
+
+          .mdc-tab-indicator__content--underline {
+
+
+            width: calc(100% - 10px);
+
+            height: calc(100% - 10px);
+
+            margin: 5px;
+
+
+            border: none;
+
+            border-radius: 20px;
+
+
+            background: $toggle;
+
+
+            box-shadow: 0 0 5px #0000001a;
+          }
+        }
+      }
+
+
+
+      &_toggle_icon.mat-icon {
+
+
+        width: 17px;
+
+        height: 17px;
+
+
+
+        &[aria-label^='Linux'] {
+
+
+          @include icon.bar-chart-svg(cover);
+
+
+          background-color: $primary-color;
+        }
+
+
+
+        &[aria-label^='Rest'] {
+
+
+          @include icon.line-chart-svg(cover);
+
+
+          background-color: $primary-color;
+        }
+      }
+
+
+
+      // Material 21 Menu
+      &_menu {
+
+
+        @include mix.mat-menu(300px, $menu-bg, $shadow, 180px);
+
+
+
+        &.mat-mdc-menu-panel {
+
+
+          padding-top: 0;
+
+
+
+          .mat-mdc-menu-content {
+
+
+            position: relative;
+
+            width: 170px;
+          }
+        }
+      }
+      &_theme_switch {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        width: 100%;
+        height: max-content;
+        padding-top: 5px;
+        background-color: $menu-bg;
+        height: 35px !important;
+
+        &:nth-of-type(2)::after {
+
+          content: '';
+
+          display: block;
+
+
+          width: 100%;
+
+          height: 1px;
+
+
+          margin: 5px 0;
+
+
+          background-color: $border;
+        }
+      }
+
+
+
+      &_theme_ui {
+
+        @include mix.flex(row, center, center);
+
+
+        position: absolute;
+
+
+        width: 100%;
+
+        height: auto;
+
+
+        border-radius: 3px;
+
+        background-color: $toggle-bg;
+
+
+
+        &::before {
+
+          @include icon.moon-svg(cover);
+        }
+
+
+
+        &::after {
+
+          @include icon.sun-svg(cover);
+        }
+      }
+
+
+
+      &_theme_light,
+      &_theme_dark,
+      &_theme_enable,
+      &_theme_disable {
+
+
+        @include mix.flex(row, center, center);
+
+
+        gap: 5px;
+
+
+        width: 50%;
+
+        height: 28px;
+
+
+        margin: 3px;
+
+
+        transition: .25s;
+
+
+
+        &::before {
+
+
+          content: '';
+
+          display: block;
+
+
+          width: 18px;
+
+          height: 18px;
+
+
+          background-color: $text;
+        }
+
+
+
+        &::after {
+
+
+          font:
+
+            400 14px/18px var(--font-family);
+
+
+          color: $text;
+        }
+      }
+
+
+
+      &_theme_light {
+
+
+        &::before {
+
+          @include icon.sun-svg(cover);
+        }
+
+
+
+        &::after {
+
+          content: 'Light';
+        }
+      }
+
+
+
+      &_theme_disable {
+
+
+        &::before {
+
+
+          @include icon.disable-svg(cover);
+
+
+          width: 15px;
+
+          height: 15px;
+
+
+          background: #e76241;
+        }
+
+
+
+        &::after {
+
+          content: 'Disable';
+
+          color: #e76241;
+        }
+      }
+
+
+
+      &_theme_dark {
+
+
+        background-color: $menu-bg;
+
+        border-radius: 2.5px;
+
+        box-shadow: 0 0 6px -2px $shadow;
+
+
+
+        &::before {
+
+          @include icon.moon-svg(cover);
+        }
+
+
+
+        &::after {
+
+          content: 'Dark';
+        }
+      }
+
+
+
+      &_theme_enable {
+
+
+        background-color: $menu-bg;
+
+        border-radius: 2.5px;
+
+        box-shadow: 0 0 6px -2px $shadow;
+
+
+
+        &::before {
+
+
+          @include icon.enable-svg(cover);
+
+
+          width: 15px;
+
+          height: 15px;
+
+
+          background: #6abaa8;
+        }
+
+
+
+        &::after {
+
+
+          content: 'Enable';
+
+          color: #6abaa8;
+        }
+      }
+
+
+
+      // Material 21 slide toggle state
+      &_theme_switch:has(.mdc-switch--selected) {
+
+
+        .abmnt__header_theme_light {
+
+
+          transform: translateX(-85px);
+
+
+
+          &::before {
+
+            @include icon.moon-svg(cover);
+          }
+
+
+
+          &::after {
+
+            content: 'Dark';
+          }
+        }
+
+
+
+        .abmnt__header_theme_dark {
+
+
+          transform: translateX(85px);
+
+
+          background-color: $menu-bg;
+
+          border-radius: 2.5px;
+
+          box-shadow: 0 0 6px -2px $shadow;
+
+
+
+          &::before {
+
+            @include icon.sun-svg(cover);
+          }
+
+
+
+          &::after {
+
+            content: 'Light';
+          }
+        }
+      }
+
+
+
+      &_theme_switch.checked {
+
+
+        .abmnt__header_theme_enable {
+
+
+          transform: translateX(85px);
+
+
+          background-color: $menu-bg;
+
+          border-radius: 2.5px;
+
+          box-shadow: 0 0 6px -2px $shadow;
+
+
+
+          &::before {
+
+
+            @include icon.disable-svg(cover);
+
+
+            width: 15px;
+
+            height: 15px;
+
+
+            background: #e76241;
+          }
+
+
+
+          &::after {
+
+
+            content: 'Disable';
+
+            color: #e76241;
+          }
+        }
+
+
+
+        .abmnt__header_theme_disable {
+
+
+          transform: translateX(-85px);
+
+
+
+          &::before {
+
+
+            @include icon.enable-svg(cover);
+
+
+            width: 15px;
+
+            height: 15px;
+
+
+            background: #6abaa8;
+          }
+
+
+
+          &::after {
+
+
+            content: 'Enable';
+
+            color: #6abaa8;
+          }
+        }
+      }
+
+
+
+      // Material 21 MDC Slide Toggle
+      &_theme_toggle.mat-mdc-slide-toggle {
+
+
+        --mdc-switch-track-height: 34px;
+
+        --mdc-switch-track-width: 100%;
+
+
+        position: relative;
+
+        z-index: 2;
+
+
+        width: 100%;
+
+
+        opacity: 0;
+
+
+
+        .mat-mdc-form-field {
+
+          width: 100%;
+        }
+
+
+
+        .mdc-form-field {
+
+          width: 100%;
+        }
+      }
+    }
+  }
+
+
+
+  // Linear progress Material 21
+  .abmnt__progress_bar {
+
+
+    .mdc-linear-progress__bar-inner {
+
+      border-color: $header-color;
+    }
+
+
+
+    .mdc-linear-progress__buffer-bar {
+
+
+      height: .5px;
+
+
+      background-color: $header-color;
+
+
+      opacity: .2;
+    }
+  }
+}
+
+
+
+// Responsive
+// Big screen
+
+@media only screen and (min-width: 1367px) {
+
+
+  .abmnt__header_app_title {
+
+    margin-left: 20px;
+  }
+}
+
+
+
+@media only screen and (min-width: 1251px) {
+
+
+  :host ::ng-deep .abmnt__header_title::before {
+
+
+    content: 'Dashboard Monitoring';
+  }
+}
+
+
+
+// Small screen
+
+@media only screen and (max-width: 1366px) {
+
+
+  .abmnt__header_app_title {
+
+    margin-left: 12px;
+  }
+}
+
+
+
+@media only screen and (max-width: 1250px) {
+
+
+  :host ::ng-deep .abmnt__header_title::before {
+
+
+    content: 'Monitoring';
+  }
+}

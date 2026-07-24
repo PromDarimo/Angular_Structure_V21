@@ -1,0 +1,425 @@
+@use '../../../assets/mixin' as mix;
+@use '../../../assets/svg' as icon;
+
+$header-color: var(--primary-color);
+$bg-color: var(--ag-app-bg);
+$text: var(--text);
+$logo-color: var(--login-header-color);
+$primary-btn: var(--primary-btn);
+$input-border: var(--input-border);
+$grid-header: var(--ag-row-bg);
+$hover-color: var(--hover-color);
+$primary-color: var(--primary-color);
+$shadow: var(--shadow-color);
+$popup-shadow: var(--popup-shadow);
+$menu-bg: light-dark(#fff, #444);
+$row-border: light-dark(#ebebeb, #404040);
+$input-bg: light-dark(#fff, #151515);
+$white: #fff;
+$transparent: transparent;
+$scrollbar: #75757540;
+$scrollbar-hover: #75757575;
+
+:host::ng-deep .abmnt__viewlog {
+  @include mix.flex(column, normal, normal);
+
+  flex: 0 1 auto;
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+  background: $bg-color;
+
+  &_header {
+    @include mix.flex(row, space-between, center);
+
+    gap: 12px;
+  }
+
+  &_aba_logo {
+    @include mix.flex(row, center, center);
+
+    gap: 8px;
+
+    &::after {
+      content: '';
+      height: 20px;
+      width: 2px;
+      background: $white;
+      box-shadow: 0 0 3px #0005;
+    }
+
+    .aba-icon {
+      height: 25px;
+
+      .path-1 {
+        fill: $logo-color;
+      }
+
+      .path-2 {
+        fill: #ef5350;
+      }
+    }
+  }
+
+  &_title {
+    @include mix.flex(row, normal, normal);
+
+    gap: 12px;
+    flex: 0 1 auto;
+    font: 600 18px/24px var(--font-family);
+    color: $logo-color;
+    min-width: 120px;
+    overflow: hidden;
+
+    span {
+      @include mix.text-ellipse;
+    }
+  }
+
+  &_input_wrapper {
+    @include mix.flex(row, flex-end, center);
+
+    gap: 12px;
+    flex: 0 1 auto;
+    min-width: 600px;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  &_input {
+    --input-height: 31px;
+    --input-font-family: var(--font-family);
+
+    @include mix.mat-input(auto, $text);
+
+    position: relative;
+    font: 600 14px/20px var(--input-font-family);
+    max-width: 250px;
+
+    &.mat-mdc-form-field {
+      border-radius: 6px;
+      margin-top: 0;
+
+      .mat-mdc-text-field-wrapper {
+        background-color: $input-bg;
+        border-radius: 6px;
+      }
+
+      .mat-mdc-form-field-subscript-wrapper {
+        display: none;
+      }
+
+      .mat-mdc-form-field-icon-suffix {
+        .mat-mdc-icon-button.mat-mdc-button-base {
+          --mdc-icon-button-state-layer-size: 27px;
+        }
+
+        .mat-datepicker-toggle .mat-mdc-icon-button svg,
+        .mat-timepicker-toggle .mat-mdc-icon-button svg {
+          mask-size: 21px;
+        }
+      }
+    }
+  }
+
+  &_filter_btn.mdc-button {
+    --mdc-text-button-container-shape: 6px;
+
+    @include mix.flex(row, center, center);
+
+    width: 80px;
+    height: 31px;
+    background-color: $input-bg;
+    border: 1px solid $input-border;
+    transition:
+      0.25s background-color ease-out,
+      0.25s border-color ease-out;
+
+    .mdc-button__label {
+      font: 600 14px/20px var(--font-family);
+      color: $text;
+      letter-spacing: 0.2px;
+      transition: 0.25s color ease-out;
+    }
+
+    &:hover {
+      background-color: $primary-btn;
+      border-color: $primary-btn;
+
+      .mdc-button__label {
+        color: $white;
+      }
+    }
+  }
+
+  &_close_btn.mdc-button {
+    @include mix.flex(row, center, center);
+    @include icon.close-svg(14px);
+
+    width: 31px;
+    min-width: 31px;
+    height: 31px;
+    background-color: $text;
+    opacity: 0.5;
+    transition: 0.25s opacity ease-in-out;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+
+  // AG grid
+  &_grid {
+    flex: 1 1 auto;
+    padding: 0 7px 0 15px;
+    overflow: hidden;
+
+    .abmnt__ag_grid {
+      .ag-header .ag-header-viewport {
+        border-radius: 4px;
+      }
+
+      .ag-header-row {
+        background: $grid-header;
+        border-radius: 4px;
+      }
+
+      .abmnt__ag_row {
+        background-color: $transparent;
+
+        &:not(.ag-row-last)::after {
+          content: '';
+          display: block;
+          position: absolute;
+          bottom: -0.5px;
+          width: 100%;
+          height: 1px;
+          background-color: $row-border;
+          border-radius: 1px;
+        }
+      }
+
+      .ag-cell-auto-height {
+        overflow-wrap: anywhere;
+
+        .ag-cell-wrapper {
+          overflow: hidden;
+        }
+      }
+
+      .abmnt__ag_row:has(.abmnt__ag_uuid_align) {
+        .abmnt__ag_cell_align_start[col-id='fileName'],
+        .abmnt__ag_cell_align_start[col-id='activityId'],
+        .abmnt__ag_cell_align_start[col-id='modifiedDate'],
+        .abmnt__ag_cell_align_start[col-id='executeLatency'] {
+          align-items: normal;
+          padding-top: 6px;
+        }
+      }
+
+      .abmnt__grid_action_btn.mat-mdc-button:not(:disabled) {
+        @include mix.flex(row, center, center);
+
+        width: 100%;
+        min-width: 80px;
+        max-width: 90px;
+        height: calc(100% - 8px);
+        background-color: #c3e4ff33;
+        border: 1px solid #57b4ff33;
+        border-radius: 6px;
+
+        .mdc-button__label {
+          @include mix.flex(row, center, center);
+
+          font: 600 14px/20px var(--font-family);
+          color: var(--text);
+          letter-spacing: 0.2px;
+        }
+      }
+    }
+  }
+
+  .abmnt__header {
+   &_filter {
+      display: grid;
+      grid-template-columns: 200px;
+      align-items: center;
+      gap: 12px;
+      transition: 0.15s ease-in-out;
+
+      &:has(.abmnt__header_select_save) {
+        grid-template-columns: 200px 150px 100px minmax(60px, 70px);
+
+        .abmnt__header_select_save.mdc-button {
+          width: 100%;
+          min-width: 60px;
+        }
+      }
+    }
+
+    &_input {
+      --input-height: 31px;
+      --input-font-family: var(--font-family);
+
+      @include mix.mat-input(100%, $text);
+
+      font: 600 12px/16px var(--font-family);
+      color: $text;
+      margin-bottom: 0;
+      transition: 0.25s ease-in-out;
+
+      &.mat-mdc-form-field {
+        border-radius: 6px;
+        margin-top: 0;
+
+        .mat-mdc-text-field-wrapper {
+          background-color: $input-bg;
+          border-radius: 6px;
+        }
+
+        .mat-mdc-form-field-bottom-align {
+          display: none;
+        }
+      }
+    }
+
+    &_clear_btn {
+      position: absolute;
+      right: 0;
+      width: 22px;
+      min-width: 22px;
+      height: 22px;
+      padding: 0;
+      border-radius: 50%;
+
+      svg {
+        width: 12px;
+        height: 12px;
+        opacity: 0.5;
+        transition: 150ms opacity ease-in-out;
+
+        path {
+          fill: $header-color;
+        }
+      }
+
+      &:hover .mat-button-wrapper svg {
+        opacity: 1;
+      }
+    }
+
+    &_search_icon {
+      position: absolute;
+      right: 0;
+      margin-top: 2px;
+      pointer-events: none;
+      padding: 0;
+      border-radius: 0;
+
+      svg {
+        width: 16px;
+        height: 16px;
+        opacity: 0.8;
+        transition: 150ms opacity ease-in-out;
+
+        path {
+          fill: $header-color;
+        }
+      }
+    }
+  }
+}
+
+::ng-deep {
+  // Mat datepicker
+  .mat-datepicker-content:has(.abmnt__viewlog_datepicker) {
+    @include mix.mat-calendar($menu-bg);
+  }
+
+  // Mat datepicker
+  .cdk-overlay-pane:has(.mat-timepicker-panel) {
+    .mat-timepicker-panel {
+      @include mix.scrollable-alt(5px, 5px, 2.5px, $scrollbar);
+      @include mix.scroll-shadow($menu-bg, $shadow);
+
+      padding: 8px 3px 8px 8px;
+      background-color: $menu-bg;
+      border-radius: 6px;
+      box-shadow: 0 0 10px $popup-shadow;
+      overflow: hidden scroll;
+
+      &:hover {
+        @include mix.scrollable-alt(8px, 8px, 4px, $scrollbar-hover);
+
+        padding: 8px 0 8px 8px;
+      }
+
+      .mat-mdc-option {
+        height: 34px;
+        min-height: 34px;
+        padding: 0 12px;
+        border-radius: 3px;
+        transition: 0.15s ease-in-out;
+
+        &:hover {
+          background-color: $hover-color;
+        }
+
+        .mdc-list-item__primary-text {
+          font: 400 14px/16px var(--font-family);
+          color: $text;
+        }
+
+        .mat-pseudo-checkbox-minimal.mat-pseudo-checkbox-checked::after {
+          width: 10px;
+          height: 4px;
+          color: $primary-color;
+        }
+
+        &.mdc-list-item--selected {
+          background-color: var(--mat-option-selected-state-layer-color);
+
+          .mdc-list-item__primary-text {
+            font-weight: 600;
+            color: $primary-color;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Responsive
+// Big Screen
+@media only screen and (min-width: 1367px) {
+  :host::ng-deep .abmnt__viewlog {
+    &_header {
+      flex: 0 0 55px;
+    }
+
+    &_title {
+      margin-left: 20px;
+    }
+
+    &_input_wrapper {
+      margin-right: 20px;
+    }
+  }
+}
+
+// Small Screen
+@media only screen and (max-width: 1366px) {
+  :host::ng-deep .abmnt__viewlog {
+    &_header {
+      flex: 0 0 40px;
+    }
+
+    &_title {
+      margin-left: 12px;
+    }
+
+    &_input_wrapper {
+      margin-right: 12px;
+    }
+  }
+}

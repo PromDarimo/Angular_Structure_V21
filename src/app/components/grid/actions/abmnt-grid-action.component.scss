@@ -1,0 +1,219 @@
+@use '../../../../assets/mixin' as mix;
+@use '../../../../assets/svg' as icon;
+
+$menu-bg: var(--menu-bg);
+$shadow: var(--shadow-color);
+$text: var(--text);
+
+:host {
+  @include mix.flex(row, center, center);
+
+  gap: 5px;
+  width: 100%;
+  height: 100%;
+
+  &:has([aria-label^='I'], [aria-label^='M']) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(57px, 60px)) 30px;
+  }
+}
+
+::ng-deep {
+  // Column logs button
+  .abmnt_view_log_btn .abmnt__grid_action_btn:not(.abmnt__grid_action_option).mat-mdc-button:not(:disabled) {
+    @include mix.flex(row, center, center);
+
+    width: 100%;
+    min-width: 80px;
+    max-width: 90px;
+    height: 30px;
+    border-radius: 6px;
+    box-shadow: #0000001a 0 1px 3px 0, #0000000f 0 1px 2px 0;
+
+    .mdc-button__label {
+      @include mix.flex(row, center, center);
+
+      font: 400 14px/20px var(--font-family);
+      color: var(--text);
+      letter-spacing: 0.2px;
+    }
+
+    &:hover .mdc-button__label {
+      font-weight: 600;
+      color: var(--primary-color);
+      text-decoration: underline var(--primary-color);
+    }
+  }
+
+  // Column actions button
+  .abmnt__grid_action_btn .abmnt__grid_action_btn.mat-mdc-button:not(:disabled) {
+    @include mix.flex(row, center, center);
+
+    min-width: 50px;
+    max-width: 80px;
+    height: 30px;
+    border-radius: 6px;
+    box-shadow: #0000001a 0 1px 3px 0, #0000000f 0 1px 2px 0;
+
+    .mdc-button__label {
+      color: transparent;
+      width: 20px;
+      height: 20px;
+    }
+
+    // Enable button
+    &[aria-label^='E'],
+    &[aria-label^='e'] {
+      .mdc-button__label {
+        @include icon.interval-check-svg(cover);
+
+        background-color: $text;
+        opacity: 0.6;
+      }
+
+      &:hover .mdc-button__label {
+        background-color: #0f0;
+      }
+    }
+
+    // Disable button
+    &[aria-label^='D'],
+    &[aria-label^='d'] {
+      .mdc-button__label {
+        @include icon.interval-not-check-svg(cover);
+
+        background-color: $text;
+        opacity: 0.6;
+      }
+
+      &:hover .mdc-button__label {
+        background-color: #f00;
+      }
+    }
+
+    // Modify button
+    &[aria-label^='M'],
+    &[aria-label^='m'] {
+      .mdc-button__label {
+        @include icon.modify-svg(cover);
+
+        background-color: $text;
+        opacity: 0.6;
+      }
+
+      &:hover .mdc-button__label {
+        background-color: #27ddb6;
+      }
+    }
+
+    &[aria-label^='t'],
+    &[aria-label^='T'] {
+      .mdc-button__label {
+        @include icon.threedot-svg(cover);
+
+        background-color: $text;
+        opacity: 0.6;
+        width: 3px;
+        height: 15px;
+      }
+
+      &:hover .mdc-button__label {
+        background-color: #27ddb6;
+      }
+    }
+
+    // Three dot btn
+    &:nth-child(3) {
+      min-width: 30px;
+      max-width: 30px;
+    }
+  }
+
+  // Menu
+  .abmnt__grid_action_menu {
+    @include mix.mat-menu(300px, $menu-bg, $shadow, 160px);
+
+    .abmnt__grid_action_option.abmnt__grid_action_btn.mat-mdc-button:not(:disabled) {
+      @include mix.flex(row, center, center);
+
+      min-width: 80px;
+      width: 170px;
+      max-width: 100%;
+      height: 30px;
+      padding: 0 5px;
+      border-radius: 4px;
+
+      .mdc-button__label {
+        @include mix.flex(row, normal, center);
+
+        width: 100%;
+        gap: 5px;
+        color: $text;
+
+        &::before {
+          content: '';
+          width: 20px;
+          height: 20px;
+        }
+      }
+
+      .mat-mdc-button-touch-target {
+        height: 100%;
+      }
+
+      // Enable button
+      &[aria-label^='E'],
+      &[aria-label^='e'] {
+        background-color: #00ff5d33;
+        border: 1px solid #17b86d33;
+
+        .mdc-button__label::before {
+          @include icon.enable-svg(cover);
+
+          background-color: #17b86d;
+        }
+      }
+
+      // Disable button
+      &[aria-label^='D'],
+      &[aria-label^='d'] {
+        background-color: #e7624133;
+        border: 1px solid #e7624133;
+
+        .mdc-button__label::before {
+          @include icon.disable-svg(cover);
+
+          background-color: #e76241;
+        }
+      }
+
+      // Hidden button
+      &[aria-label^='H'],
+      &[aria-label^='h'] {
+        background-color: #f7cc3f33;
+        border: 1px solid #f7cc3f33;
+        margin-top: 5px;
+
+        .mdc-button__label::before {
+          @include icon.hide-svg(cover);
+
+          background-color: #fd75065d;
+        }
+      }
+
+      // Unhidden button
+      &[aria-label^='U'],
+      &[aria-label^='u'] {
+        background-color: #b7f73f33;
+        border: 1px solid #b7f73f33;
+        margin-top: 5px;
+
+        .mdc-button__label::before {
+          @include icon.unhide-svg(cover);
+
+          background-color: #64ff0b93;
+        }
+      }
+    }
+  }
+}

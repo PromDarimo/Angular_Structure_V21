@@ -41,7 +41,7 @@ const getENVContent = () => {
 };
 
 const generateEnvironmentFile = () => {
-  ENVIRONMENT.production = !!env.BUILD_ENV.trim();
+  ENVIRONMENT.production = !!env.BUILD_ENV?.trim();
 
   const _envPath = path.join(SRC_PATH, 'environments');
   fs.mkdirSync(_envPath, { recursive: true });

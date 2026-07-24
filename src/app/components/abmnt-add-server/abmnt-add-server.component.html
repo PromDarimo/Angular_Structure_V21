@@ -1,0 +1,90 @@
+<div
+  cdkDrag
+  cdkDragRootElement=".cdk-overlay-pane"
+  cdkDragBoundary=".cdk-overlay-container"
+  class="abmnt__server"
+  [@animation]="animationState"
+  (@animation.done)="onAnimationEnd($event)"
+>
+  <div class="abmnt__server_header">
+    <div class="abmnt__server_title_wrapper">
+      <span class="abmnt__server_icon"></span>
+      <span class="abmnt__server_title">Add New Server</span>
+    </div>
+
+    <button
+      matSuffix
+      mat-button
+      class="abmnt__server_close_btn"
+      (click)="close()"
+    >
+      <mat-icon [outerHTML]="icon | safe: 'html'"></mat-icon>
+    </button>
+  </div>
+
+  <form
+    class="abmnt__server_form"
+    [formGroup]="formGroup"
+    (submit)="submit()"
+  >
+    <mat-form-field
+      appearance="outline"
+      class="abmnt__server_input"
+    >
+      <mat-label>Server name</mat-label>
+      <input
+        #serverInput
+        matInput
+        type="text"
+        formControlName="serverName"
+      />
+      <mat-error *ngIf="serverName?.hasError('required')">Server name is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field
+      appearance="outline"
+      class="abmnt__server_input"
+    >
+      <mat-label>Server Host</mat-label>
+      <input
+        matInput
+        type="text"
+        formControlName="serverIp"
+      />
+      <mat-error *ngIf="serverIp?.hasError('required')">Server IP is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field
+      appearance="outline"
+      class="abmnt__server_input"
+    >
+      <mat-label>Server port</mat-label>
+      <input
+        abmntNumberFormat
+        matInput
+        formControlName="serverPort"
+      />
+      <mat-error *ngIf="serverPort?.hasError('required')">Server port is required</mat-error>
+    </mat-form-field>
+
+    <div class="abmnt__server_footer">
+      <button
+        mat-button
+        type="button"
+        class="abmnt__server_footer_close_btn"
+        (click)="close()"
+      >
+        Close
+      </button>
+
+      <button
+        mat-button
+        type="submit"
+        class="abmnt__server_footer_save_btn"
+        [disabled]="formGroup.invalid"
+      >
+        Save
+      </button>
+    </div>
+  </form>
+</div>
