@@ -341,7 +341,6 @@
           type="submit"
           [class.abmnt__modify_footer_save_btn]="!isActionUnhidden"
           [class.abmnt__modify_footer_hidden]="isActionUnhidden"
-          [disabled]="formGroups.invalid || !isHasPreModifyJob"
         >
           {{ isHasNote ? title : 'Save' }}
         </button>

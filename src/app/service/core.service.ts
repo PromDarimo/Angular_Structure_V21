@@ -33,6 +33,7 @@ export class CoreService {
   post(url: string, endpoint: string, req: any): Observable<any> {
     const _payload = JSON.stringify(req);
     const _url = this._getUrl(API_URL, endpoint);
+    console.log(_url)
     if (isEmpty(this._httpClient)) {
       return of();
     }
@@ -46,7 +47,7 @@ export class CoreService {
 
   postV2(url: string, endpoint: string, req: any): Observable<any> {
     this._endpoint = endpoint;
-    const _url = this._getUrl(url, endpoint);
+    const _url = this._getUrl(API_URL, endpoint);
     const _payload = this._getSecure(JSON.stringify(req), moment());
     return this._httpClient?.post(_url, _payload, httpHeaders)
       .pipe(

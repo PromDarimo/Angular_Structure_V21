@@ -5,7 +5,7 @@
     "ng": "ng",
     "setup-env": "node setup-env",
     "serviceWorker": "ngsw-config.json",
-    "start": "ng serve --configuration development",
+    "start": "pnpm run setup-env && ng serve --configuration development",
     "build": "ng build",
     "start:docker": "ng serve --host 0.0.0.0 --port ${PORT:-2077} --poll=2000",
     "docker:dev": "set BUILD_ENV=dev && docker compose up -d --build",
@@ -23,7 +23,7 @@
     "mock-api": "json-server mock-api/db.json --port 3000"
   },
   "private": true,
-  "packageManager": "pnpm@11.15.1",
+  "packageManager": "pnpm@11.17.0",
   "dependencies": {
     "@angular/animations": "^21.2.18",
     "@angular/cdk": "^21.0.0",

@@ -1,7 +1,7 @@
 export const AUTHENTICATE_ENDPOINT = `api/Authenticate/getLogin`;
 
 // Linux
-export const LINUX_JOB_LISTS_ENDPOINT = `api/v2/joblists`;
+export const LINUX_JOB_LISTS_ENDPOINT = `api/v1/joblists`;
 export const LINUX_ENABLE_JOB_ENDPOINT = `api/v1/enable`;
 export const LINUX_DISABLE_JOB_ENDPOINT = `api/v1/disable`;
 export const LINUX_UPDATE_JOB_ENDPOINT = `api/v1/job/update`;
