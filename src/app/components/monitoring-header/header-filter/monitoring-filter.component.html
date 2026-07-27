@@ -1,0 +1,123 @@
+<div 
+  [class.abmnt__header_filter]="!isLinuxJobTab"
+  [class.abmnt__header_filter_hidden]="isLinuxJobTab"
+>
+  <mat-form-field
+    appearance="outline"
+    class="abmnt__header_input"
+  >
+    <input
+      #filterInput
+      matInput
+      type="text"
+      placeholder="Search"
+      class="abmnt__header_search"
+      (input)="onFilterTextBoxChanged()"
+    />
+
+    <button
+      *ngIf="searchCtrl"
+      mat-button
+      class="abmnt__header_clear_btn"
+      (click)="clearSearch()"
+    >
+      <span [outerHTML]="closeIcon | safe : 'html'"></span>
+    </button>
+
+    <span
+      *ngIf="!searchCtrl"
+      class="abmnt__header_search_icon"
+      [innerHTML]="searchIcon | safe: 'html'"
+    ></span>
+  </mat-form-field>
+
+  <button
+    *ngIf="isLinuxJobTab"
+    mat-button
+    type="button"
+    class="abmnt__header_refresh"
+    [matTooltip]="isRequesting ? 'Requesting...' : 'Refresh Job'"
+    [disabled]="isRequesting"
+    (click)="onRefreshLinuxJob()"
+  >
+    <span
+      class="abmnt__header_refresh_icon"
+      [innerHTML]="refreshSvg | safe: 'html'"
+    ></span>
+    <span>Refresh</span>
+  </button>
+
+
+  <!-- Server -->
+  <mat-form-field
+    appearance="outline"
+    class="abmnt__header_select"
+  >
+    <mat-select
+      #serverSelect
+      placeholder="Server"
+      panelClass="abmnt__header_select_menu"
+      [value]="selectedServer"
+      (selectionChange)="onSelectServer($event)"
+    >
+      <div class="abmnt__header_server_list">
+        <ng-container *ngFor="let filter of serverFilterList">
+          <mat-option [value]="filter">
+            {{ filter.serverName }}
+          </mat-option>
+        </ng-container>
+      </div>
+
+      <div class="abmnt__header_server_act" >
+        <mat-option
+          *ngIf="isLinuxJobTab"
+          class="abmnt__header_server_opt"
+          value="addJob"
+        >
+          Add Job
+        </mat-option>
+
+        <mat-option
+          class="abmnt__header_server_opt"
+          value="addServer"
+        >
+          Add Server
+        </mat-option>
+
+        <mat-option
+          class="abmnt__header_server_opt"
+          value="updateServer"
+        >
+          Modify Server
+        </mat-option>
+      </div>
+    </mat-select>
+  </mat-form-field>
+
+  <!-- Interval -->
+  <mat-form-field
+    appearance="outline"
+    class="abmnt__header_select abmnt__header_select_interval"
+  >
+    <mat-select
+      placeholder="Interval"
+      panelClass="abmnt__header_select_menu"
+      [value]="selectedInterval"
+      (selectionChange)="onSelectInterval($event)"
+    >
+      <ng-container *ngFor="let filter of intervalFilterList">
+        <mat-option [value]="filter.amount">{{ filter.interval }}</mat-option>
+      </ng-container>
+    </mat-select>
+  </mat-form-field>
+
+  <!-- Save -->
+  <button
+    *ngIf="isSave"
+    mat-button
+    class="abmnt__header_select_save"
+    (click)="onSave()"
+  >
+    Save
+  </button>
+</div>

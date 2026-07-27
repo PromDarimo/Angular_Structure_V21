@@ -15,21 +15,18 @@
   </div>
 
   <div class="abmnt__content">
-    <!-- <ng-container *ngTemplateOutlet="isSelectedLinux ? linuxJobTemplate : restApiTemplate"></ng-container> -->
+    <ng-container *ngTemplateOutlet="isSelectedLinux ? linuxJobTemplate : restApiTemplate"></ng-container>
 
-    <!-- <ng-template #linuxJobTemplate> -->
+    <ng-template #linuxJobTemplate>
       <abmnt-linux-job
         (searchFilterInput)="searchFilter($event)"
       ></abmnt-linux-job>
-    <!-- </ng-template> -->
-<!-- 
+    </ng-template>
+
     <ng-template #restApiTemplate>
       <abmnt-rest-api
-        [restApiurl]="apiUrl"
-        [interval]="interval"
-        [rowData]="rowData"
         (searchFilterInput)="searchFilter($event)"
         ></abmnt-rest-api>
-    </ng-template> -->
+    </ng-template>
   </div>
 </div>

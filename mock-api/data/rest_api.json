@@ -1,0 +1,2235 @@
+{
+  "restApi": [
+    {
+      "SiteName": "DCP_DBP",
+      "Port": "1000",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_DBP",
+      "PoolWorker": "1",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_DBP",
+      "Services": [
+        {
+          "ServiceName": "DBP",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T13:30:59",
+              "EndpointName": "/api/v1/dbp/outwardTransfer",
+              "EndpointSlug": "",
+              "MaxResponse": "1.05",
+              "TotalLogs": "9394"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "SiteName": "DCP_SWIFT",
+      "Port": "1600",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_SWIFT",
+      "PoolWorker": "3",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_SWIFT",
+      "Services": [
+        {
+          "ServiceName": "SWIFT",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T11:47:24",
+              "EndpointName": "/api/v1/swift/outwardGetFee",
+              "EndpointSlug": "",
+              "MaxResponse": "0.175",
+              "TotalLogs": "3"
+            },
+            {
+              "LastRequestTime": "2026-07-23T11:56:34",
+              "EndpointName": "/api/v1/swift/jpmfxGetFee",
+              "EndpointSlug": "",
+              "MaxResponse": "0.182",
+              "TotalLogs": "7"
+            },
+            {
+              "LastRequestTime": "2026-07-23T13:29:16",
+              "EndpointName": "/api/v1/swift/jpmfxCheckFCM",
+              "EndpointSlug": "",
+              "MaxResponse": "1.718",
+              "TotalLogs": "780"
+            }
+          ]
+        },
+        {
+          "ServiceName": "SWIFT_IBB",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T08:00:50",
+              "EndpointName": "/api/v1/swift/outwardTransfer",
+              "EndpointSlug": "",
+              "MaxResponse": "2.594",
+              "TotalLogs": "21"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "SiteName": "DCP_MG_INW",
+      "Port": "1200",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_MG_INW",
+      "PoolWorker": "3",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_MG_INW",
+      "Services": [
+        {
+          "ServiceName": "LOCAL",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T13:30:59",
+              "EndpointName": "/api/v1/mg/inwardTransfer",
+              "EndpointSlug": "",
+              "MaxResponse": "0.93",
+              "TotalLogs": "9394"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "SiteName": "DCP_UAPI_INW",
+      "Port": "1700",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_UAPI_INW",
+      "PoolWorker": "1",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_UAPI_INW",
+      "Services": [
+        {
+          "ServiceName": "-",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T13:00:51",
+              "EndpointName": "/api/v1/external/token",
+              "EndpointSlug": "",
+              "MaxResponse": "1.527",
+              "TotalLogs": "8"
+            }
+          ]
+        },
+        {
+          "ServiceName": "UAPI",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T13:00:51",
+              "EndpointName": "/api/v1/uapi/getFxRate",
+              "EndpointSlug": "",
+              "MaxResponse": "3.112",
+              "TotalLogs": "12"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "SiteName": "DCP_LOCAL",
+      "Port": "1100",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_LOCAL",
+      "PoolWorker": "3",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_LOCAL",
+      "Services": [
+        {
+          "ServiceName": "LOCAL_IBB",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T10:06:53",
+              "EndpointName": "/api/v1/local/outwardGetFee",
+              "EndpointSlug": "",
+              "MaxResponse": "1.639",
+              "TotalLogs": "2"
+            },
+            {
+              "LastRequestTime": "2026-07-23T08:00:52",
+              "EndpointName": "/api/v1/local/outwardTransfer",
+              "EndpointSlug": "",
+              "MaxResponse": "3.661",
+              "TotalLogs": "6"
+            }
+          ]
+        },
+        {
+          "ServiceName": "LOCAL",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T13:30:59",
+              "EndpointName": "/api/v1/local/outwardGetFee",
+              "EndpointSlug": "",
+              "MaxResponse": "1.254",
+              "TotalLogs": "9394"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "SiteName": "DCP_MG_OUTW",
+      "Port": "1300",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_MG_OUTW",
+      "PoolWorker": "3",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_MG_OUTW",
+      "Services": []
+    },
+    {
+      "SiteName": "DCP_RIA_INW",
+      "Port": "1400",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_RIA_INW",
+      "PoolWorker": "3",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_RIA_INW",
+      "Services": []
+    },
+    {
+      "SiteName": "DCP_RIA_OUTW",
+      "Port": "1500",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_RIA_OUTW",
+      "PoolWorker": "3",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_RIA_OUTW",
+      "Services": []
+    },
+    {
+      "SiteName": "DCP_UAPI_OUTW",
+      "Port": "1800",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_UAPI_OUTW",
+      "PoolWorker": "1",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_UAPI_OUTW",
+      "Services": []
+    },
+    {
+      "SiteName": "DCP_OPEN_CASA",
+      "Port": "1900",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_OPEN_CASA",
+      "PoolWorker": "3",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_OPEN_CASA",
+      "Services": [
+        {
+          "ServiceName": "OPENCASA",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T09:26:24",
+              "EndpointName": "/api/v1/casa/openCasa",
+              "EndpointSlug": "",
+              "MaxResponse": "3.451",
+              "TotalLogs": "1"
+            },
+            {
+              "LastRequestTime": "2026-07-23T11:05:46",
+              "EndpointName": "/api/v1/casa/openCasaJoint",
+              "EndpointSlug": "",
+              "MaxResponse": "3.757",
+              "TotalLogs": "1"
+            }
+          ]
+        },
+        {
+          "ServiceName": "-",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T11:05:42",
+              "EndpointName": "/api/v1/external/token",
+              "EndpointSlug": "",
+              "MaxResponse": "1.038",
+              "TotalLogs": "2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "SiteName": "DCP_CLOSE_CASA",
+      "Port": "2000",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_CLOSE_CASA",
+      "PoolWorker": "3",
+      "PoolQueue": "3000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_CLOSE_CASA",
+      "Services": [
+        {
+          "ServiceName": "CLOSECASA",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T11:33:30",
+              "EndpointName": "/api/v1/casa/preCloseCasa",
+              "EndpointSlug": "",
+              "MaxResponse": "3.61",
+              "TotalLogs": "4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "SiteName": "DCP_OPEN_FD",
+      "Port": "2100",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_OPEN_FD",
+      "PoolWorker": "3",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_OPEN_FD",
+      "Services": [
+        {
+          "ServiceName": "OPENFD",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T10:04:43",
+              "EndpointName": "/api/v1/fd/openAccountFixed",
+              "EndpointSlug": "",
+              "MaxResponse": "5.327",
+              "TotalLogs": "2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "SiteName": "DCP_OPEN_RFLX",
+      "Port": "2200",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_OPEN_RFLX",
+      "PoolWorker": "3",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_OPEN_RFLX",
+      "Services": []
+    },
+    {
+      "SiteName": "DCP_CIF_MNGT",
+      "Port": "2300",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_CIF_MNGT",
+      "PoolWorker": "1",
+      "PoolQueue": "3000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_CIF_MNGT",
+      "Services": [
+        {
+          "ServiceName": "CIFMNGT",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T10:11:00",
+              "EndpointName": "/api/v1/cifmngt/updateProfile",
+              "EndpointSlug": "",
+              "MaxResponse": "10.988",
+              "TotalLogs": "2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "SiteName": "DCP_SPC_OPEN",
+      "Port": "2400",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_SPC_OPEN",
+      "PoolWorker": "3",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_SPC_OPEN",
+      "Services": []
+    },
+    {
+      "SiteName": "DCP_SPC_UTL",
+      "Port": "2500",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_SPC_UTL",
+      "PoolWorker": "3",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_SPC_UTL",
+      "Services": []
+    },
+    {
+      "SiteName": "DCP_KID_UTL",
+      "Port": "2600",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_KID",
+      "PoolWorker": "2",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_KID_UTL",
+      "Services": []
+    },
+    {
+      "SiteName": "DCP_KID_CASA",
+      "Port": "2700",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_KID_CASA",
+      "PoolWorker": "2",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_KID_CASA",
+      "Services": []
+    },
+    {
+      "SiteName": "DCP_KID_FD",
+      "Port": "2800",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_KID_FD",
+      "PoolWorker": "2",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_KID_FD",
+      "Services": []
+    },
+    {
+      "SiteName": "DCP_ISA_UTL",
+      "Port": "2900",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_ISA_UTL",
+      "PoolWorker": "2",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_ISA_UTL",
+      "Services": [
+        {
+          "ServiceName": "ISA",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T11:47:24",
+              "EndpointName": "/api/v1/isa/flagUpd",
+              "EndpointSlug": "",
+              "MaxResponse": "0.169",
+              "TotalLogs": "3"
+            },
+            {
+              "LastRequestTime": "2026-07-23T11:47:26",
+              "EndpointName": "/api/v1/isa/imgUpd",
+              "EndpointSlug": "",
+              "MaxResponse": "0.084",
+              "TotalLogs": "3"
+            },
+            {
+              "LastRequestTime": "2026-07-23T11:46:58",
+              "EndpointName": "/api/v1/isa/preOpenAccount",
+              "EndpointSlug": "",
+              "MaxResponse": "4.931",
+              "TotalLogs": "18"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "SiteName": "DCP_ISA_OPEN_CASA",
+      "Port": "3000",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_ISA_OPEN_CASA",
+      "PoolWorker": "2",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_ISA_OPEN_CASA",
+      "Services": [
+        {
+          "ServiceName": "ISA",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T11:47:28",
+              "EndpointName": "/api/v1/isa/openIsaCasa",
+              "EndpointSlug": "",
+              "MaxResponse": "5.375",
+              "TotalLogs": "3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "SiteName": "DCP_ISA_OPEN",
+      "Port": "3100",
+      "Error": null,
+      "PoolState": "Started",
+      "PoolName": "DCP_ISA_OPEN",
+      "PoolWorker": "2",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_ISA_OPEN",
+      "Services": [
+        {
+          "ServiceName": "ISA",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T11:47:24",
+              "EndpointName": "/api/v1/isa/openIsaAccount",
+              "EndpointSlug": "",
+              "MaxResponse": "5.382",
+              "TotalLogs": "4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "SiteName": "DCP_LOAN_UTL",
+      "Port": "3200",
+      "Error": null,
+      "SiteState": "Stopped",
+      "PoolState": "Stopped",
+      "PoolName": "DCP_LOAN_UTL",
+      "PoolWorker": "2",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": false,
+      "FolderName": "DCP_LOAN_UTL",
+      "Services": [
+        {
+          "ServiceName": "LOAN",
+          "Endpoints": [
+            {
+              "LastRequestTime": "0001-01-01T00:00:00",
+              "EndpointName": "list",
+              "EndpointSlug": "list",
+              "MaxResponse": "-",
+              "TotalLogs": "-"
+            }
+          ]
+        },
+        {
+          "ServiceName": "MG, DBP, LOCAL, ISA, LOAN, OPENCASA, OPENFD, OPENRFLX, SPC, CLOSECASA, RIA, SWIFT, UAPI",
+          "Endpoints": [
+            {
+              "LastRequestTime": "0001-01-01T00:00:00",
+              "EndpointName": "-",
+              "EndpointSlug": "MG, DBP, LOCAL, ISA, LOAN, OPENCASA, OPENFD, OPENRFLX, SPC, CLOSECASA, RIA, SWIFT, UAPI",
+              "MaxResponse": "-",
+              "TotalLogs": "-"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "SiteName": "DCP_ISL",
+      "Port": "3300",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_ISL",
+      "PoolWorker": "2",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_ISL",
+      "Services": [
+        {
+          "ServiceName": "ISL",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T10:05:07",
+              "EndpointName": "/api/v1/isl/preOpen",
+              "EndpointSlug": "",
+              "MaxResponse": "0.696",
+              "TotalLogs": "1"
+            },
+            {
+              "LastRequestTime": "2026-07-23T10:05:30",
+              "EndpointName": "/api/v1/isl/accOpen",
+              "EndpointSlug": "",
+              "MaxResponse": "2.106",
+              "TotalLogs": "1"
+            },
+            {
+              "LastRequestTime": "2026-07-23T10:06:05",
+              "EndpointName": "/api/v1/isl/topUp",
+              "EndpointSlug": "",
+              "MaxResponse": "1.54",
+              "TotalLogs": "1"
+            },
+            {
+              "LastRequestTime": "2026-07-23T10:05:49",
+              "EndpointName": "/api/v1/isl/preTopUp",
+              "EndpointSlug": "",
+              "MaxResponse": "6.607",
+              "TotalLogs": "2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "SiteName": "DCP_SAL",
+      "Port": "3400",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_SAL",
+      "PoolWorker": "2",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_SAL",
+      "Services": []
+    },
+    {
+      "SiteName": "DCP_CLOSE_FD",
+      "Port": "3500",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_CLOSE_FD",
+      "PoolWorker": "2",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_CLOSE_FD",
+      "Services": [
+        {
+          "ServiceName": "CLOSEFD",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T10:00:35",
+              "EndpointName": "/api/v1/fd/preCloseAccount",
+              "EndpointSlug": "",
+              "MaxResponse": "4.448",
+              "TotalLogs": "1"
+            },
+            {
+              "LastRequestTime": "2026-07-23T10:00:56",
+              "EndpointName": "/api/v1/fd/closeAccount",
+              "EndpointSlug": "",
+              "MaxResponse": "0.845",
+              "TotalLogs": "1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "SiteName": "DCP_CLOSE_ISL",
+      "Port": "3600",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_CLOSE_ISL",
+      "PoolWorker": "2",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_CLOSE_ISL",
+      "Services": [
+        {
+          "ServiceName": "ISL",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T10:06:40",
+              "EndpointName": "/api/v1/isl/closeAccount",
+              "EndpointSlug": "",
+              "MaxResponse": "4.964",
+              "TotalLogs": "2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "SiteName": "DCP_AB_RIPPLE_GET_TRNX",
+      "Port": "5000",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_AB_RIPPLE_GET_TRNX",
+      "PoolWorker": "1",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_AB_RIPPLE_GET_TRNX",
+      "Services": []
+    },
+    {
+      "SiteName": "DCP_AB_RIPPLE_SPLIT_TRNX",
+      "Port": "5001",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_AB_RIPPLE_SPLIT_TRNX",
+      "PoolWorker": "1",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_AB_RIPPLE_SPLIT_TRNX",
+      "Services": [
+        {
+          "ServiceName": "JOB_RIPPLE_IN",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T13:30:41",
+              "EndpointName": "/api/ripple/ExtractFile",
+              "EndpointSlug": "",
+              "MaxResponse": "1.611",
+              "TotalLogs": "389"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "SiteName": "DCP_AB_RIPPLE_PARSE_TRNX",
+      "Port": "5002",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_AB_RIPPLE_PARSE_TRNX",
+      "PoolWorker": "1",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_AB_RIPPLE_PARSE_TRNX",
+      "Services": [
+        {
+          "ServiceName": "JOB_RIPPLE_IN",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T13:30:48",
+              "EndpointName": "/api/ripple/SaveDetail",
+              "EndpointSlug": "",
+              "MaxResponse": "0.96",
+              "TotalLogs": "389"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "SiteName": "DCP_AB_MT_SPLIT_TRNX",
+      "Port": "5003",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_AB_MT_SPLIT_TRNX",
+      "PoolWorker": "3",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_AB_MT_SPLIT_TRNX",
+      "Services": [
+        {
+          "ServiceName": "2025",
+          "Endpoints": [
+            {
+              "LastRequestTime": "0001-01-01T00:00:00",
+              "EndpointName": "08",
+              "EndpointSlug": "08",
+              "MaxResponse": "-",
+              "TotalLogs": "-"
+            },
+            {
+              "LastRequestTime": "0001-01-01T00:00:00",
+              "EndpointName": "09",
+              "EndpointSlug": "09",
+              "MaxResponse": "-",
+              "TotalLogs": "-"
+            },
+            {
+              "LastRequestTime": "0001-01-01T00:00:00",
+              "EndpointName": "10",
+              "EndpointSlug": "10",
+              "MaxResponse": "-",
+              "TotalLogs": "-"
+            },
+            {
+              "LastRequestTime": "0001-01-01T00:00:00",
+              "EndpointName": "11",
+              "EndpointSlug": "11",
+              "MaxResponse": "-",
+              "TotalLogs": "-"
+            },
+            {
+              "LastRequestTime": "0001-01-01T00:00:00",
+              "EndpointName": "12",
+              "EndpointSlug": "12",
+              "MaxResponse": "-",
+              "TotalLogs": "-"
+            }
+          ]
+        },
+        {
+          "ServiceName": "2026",
+          "Endpoints": [
+            {
+              "LastRequestTime": "0001-01-01T00:00:00",
+              "EndpointName": "01",
+              "EndpointSlug": "01",
+              "MaxResponse": "-",
+              "TotalLogs": "-"
+            },
+            {
+              "LastRequestTime": "0001-01-01T00:00:00",
+              "EndpointName": "02",
+              "EndpointSlug": "02",
+              "MaxResponse": "-",
+              "TotalLogs": "-"
+            },
+            {
+              "LastRequestTime": "0001-01-01T00:00:00",
+              "EndpointName": "03",
+              "EndpointSlug": "03",
+              "MaxResponse": "-",
+              "TotalLogs": "-"
+            },
+            {
+              "LastRequestTime": "0001-01-01T00:00:00",
+              "EndpointName": "04",
+              "EndpointSlug": "04",
+              "MaxResponse": "-",
+              "TotalLogs": "-"
+            },
+            {
+              "LastRequestTime": "0001-01-01T00:00:00",
+              "EndpointName": "05",
+              "EndpointSlug": "05",
+              "MaxResponse": "-",
+              "TotalLogs": "-"
+            },
+            {
+              "LastRequestTime": "0001-01-01T00:00:00",
+              "EndpointName": "06",
+              "EndpointSlug": "06",
+              "MaxResponse": "-",
+              "TotalLogs": "-"
+            },
+            {
+              "LastRequestTime": "0001-01-01T00:00:00",
+              "EndpointName": "07",
+              "EndpointSlug": "07",
+              "MaxResponse": "-",
+              "TotalLogs": "-"
+            }
+          ]
+        },
+        {
+          "ServiceName": "W3SVC18",
+          "Endpoints": [
+            {
+              "LastRequestTime": "0001-01-01T00:00:00",
+              "EndpointName": "-",
+              "EndpointSlug": "W3SVC18",
+              "MaxResponse": "-",
+              "TotalLogs": "-"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "SiteName": "DCP_AB_MT103_PARSE_TRNX",
+      "Port": "5004",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_AB_MT103_PARSE_TRNX",
+      "PoolWorker": "3",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_AB_MT103_PARSE_TRNX",
+      "Services": []
+    },
+    {
+      "SiteName": "DCP_AB_MT940_PARSE_TRNX",
+      "Port": "5005",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_AB_MT940_PARSE_TRNX",
+      "PoolWorker": "3",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_AB_MT940_PARSE_TRNX",
+      "Services": [
+        {
+          "ServiceName": "MT940_950",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T13:30:48",
+              "EndpointName": "/api/mt940/SaveDetail",
+              "EndpointSlug": "",
+              "MaxResponse": "3.248",
+              "TotalLogs": "332"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "SiteName": "DCP_AB_MT950_PARSE_TRNX",
+      "Port": "5006",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_AB_MT950_PARSE_TRNX",
+      "PoolWorker": "3",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_AB_MT950_PARSE_TRNX",
+      "Services": [
+        {
+          "ServiceName": "MT940_950",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T13:30:48",
+              "EndpointName": "/api/mt950/SaveDetail",
+              "EndpointSlug": "",
+              "MaxResponse": "3.159",
+              "TotalLogs": "332"
+            }
+          ]
+        },
+        {
+          "ServiceName": "JOB_QUEUE",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T13:30:48",
+              "EndpointName": "/api/mt950/SaveDetail",
+              "EndpointSlug": "",
+              "MaxResponse": "3.299",
+              "TotalLogs": "332"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "SiteName": "DCP_AB_NCS_SPLIT_TRNX",
+      "Port": "5007",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_AB_NCS_SPLIT_TRNX",
+      "PoolWorker": "1",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_AB_NCS_SPLIT_TRNX",
+      "Services": [
+        {
+          "ServiceName": "JOB_QUEUE",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T13:30:56",
+              "EndpointName": "/api/local/ExtractFile",
+              "EndpointSlug": "",
+              "MaxResponse": "3.17",
+              "TotalLogs": "2348"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "SiteName": "DCP_AB_NCS_PARSE_TRNX",
+      "Port": "5008",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_AB_NCS_PARSE_TRNX",
+      "PoolWorker": "1",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_AB_NCS_PARSE_TRNX",
+      "Services": [
+        {
+          "ServiceName": "JOB_QUEUE",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T13:30:56",
+              "EndpointName": "/api/local/SaveDetail",
+              "EndpointSlug": "",
+              "MaxResponse": "2.822",
+              "TotalLogs": "2348"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "SiteName": "DCP_CQM",
+      "Port": "3700",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolWorker": "2",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_CQM",
+      "Services": []
+    },
+    {
+      "SiteName": "DCP_ACCSTMN",
+      "Port": "3800",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_ACCSTMN",
+      "PoolWorker": "3",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_ACCSTMN",
+      "Services": [
+        {
+          "ServiceName": "BOTAL",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T11:29:15",
+              "EndpointName": "/api/v1/botal/CheckUser",
+              "EndpointSlug": "",
+              "MaxResponse": "2.773",
+              "TotalLogs": "1"
+            }
+          ]
+        },
+        {
+          "ServiceName": "KYCALERT",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T10:11:00",
+              "EndpointName": "/api/v1/kycalert/updateStatus",
+              "EndpointSlug": "",
+              "MaxResponse": "2.763",
+              "TotalLogs": "2"
+            }
+          ]
+        },
+        {
+          "ServiceName": "ACCSTMN",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T11:58:39",
+              "EndpointName": "/api/v1/accstmn/tranxDetail",
+              "EndpointSlug": "",
+              "MaxResponse": "1.451",
+              "TotalLogs": "3"
+            },
+            {
+              "LastRequestTime": "2026-07-23T09:00:14",
+              "EndpointName": "/api/v1/accstmn/getstatement",
+              "EndpointSlug": "",
+              "MaxResponse": "15.141",
+              "TotalLogs": "14"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "SiteName": "DCP_PWCARD",
+      "Port": "3900",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_PWCARD",
+      "PoolWorker": "2",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_PWCARD",
+      "Services": []
+    },
+    {
+      "SiteName": "DCP_LMS",
+      "Port": "6000",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_LMS",
+      "PoolWorker": "2",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_LMS",
+      "Services": [
+        {
+          "ServiceName": "LMS",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T09:57:27",
+              "EndpointName": "/api/getdata/coll_info",
+              "EndpointSlug": "",
+              "MaxResponse": "0.987",
+              "TotalLogs": "2"
+            },
+            {
+              "LastRequestTime": "2026-07-23T11:51:45",
+              "EndpointName": "/api/getdata/cif_ind_info",
+              "EndpointSlug": "",
+              "MaxResponse": "2.502",
+              "TotalLogs": "8"
+            },
+            {
+              "LastRequestTime": "2026-07-23T13:29:01",
+              "EndpointName": "/api/loan/casa_balance",
+              "EndpointSlug": "",
+              "MaxResponse": "3.151",
+              "TotalLogs": "10"
+            },
+            {
+              "LastRequestTime": "2026-07-23T13:29:02",
+              "EndpointName": "/api/getdata/cust_exp",
+              "EndpointSlug": "",
+              "MaxResponse": "3.49",
+              "TotalLogs": "58"
+            },
+            {
+              "LastRequestTime": "2026-07-23T08:06:26",
+              "EndpointName": "/api/getdata/loan_overdue",
+              "EndpointSlug": "",
+              "MaxResponse": "0.791",
+              "TotalLogs": "732"
+            },
+            {
+              "LastRequestTime": "2026-07-23T13:16:57",
+              "EndpointName": "/api/getdata/late_payment",
+              "EndpointSlug": "",
+              "MaxResponse": "4.265",
+              "TotalLogs": "21343"
+            },
+            {
+              "LastRequestTime": "2026-07-23T09:56:30",
+              "EndpointName": "/api/getdata/acc_info",
+              "EndpointSlug": "",
+              "MaxResponse": "4.264",
+              "TotalLogs": "25804"
+            }
+          ]
+        },
+        {
+          "ServiceName": "lms",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T11:46:59",
+              "EndpointName": "/api/getdata/cust_exp",
+              "EndpointSlug": "",
+              "MaxResponse": "3.998",
+              "TotalLogs": "17"
+            }
+          ]
+        },
+        {
+          "ServiceName": "-",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T12:59:47",
+              "EndpointName": "/api/v1/external/token",
+              "EndpointSlug": "",
+              "MaxResponse": "11.001",
+              "TotalLogs": "30"
+            }
+          ]
+        },
+        {
+          "ServiceName": "FCM",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T12:59:50",
+              "EndpointName": "/api/los/fcmScreening",
+              "EndpointSlug": "",
+              "MaxResponse": "20.439",
+              "TotalLogs": "101"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "SiteName": "DCP_GDT_DSH",
+      "Port": "5010",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_GDT_DSH",
+      "PoolWorker": "1",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_GDT_DSH",
+      "Services": []
+    },
+    {
+      "SiteName": "DCP_CASHIN",
+      "Port": "4000",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_CASHIN",
+      "PoolWorker": "3",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_CASHIN",
+      "Services": [
+        {
+          "ServiceName": "SBM_DISPUTE",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T09:59:28",
+              "EndpointName": "/api/v1/sbm/disputePreReg",
+              "EndpointSlug": "",
+              "MaxResponse": "0.175",
+              "TotalLogs": "1"
+            },
+            {
+              "LastRequestTime": "2026-07-23T10:00:26",
+              "EndpointName": "/api/v1/sbm/disputeReg",
+              "EndpointSlug": "",
+              "MaxResponse": "0.423",
+              "TotalLogs": "1"
+            },
+            {
+              "LastRequestTime": "2026-07-23T10:00:43",
+              "EndpointName": "/api/v1/sbm/disputeStat",
+              "EndpointSlug": "",
+              "MaxResponse": "0.046",
+              "TotalLogs": "1"
+            },
+            {
+              "LastRequestTime": "2026-07-23T10:00:51",
+              "EndpointName": "/api/v1/sbm/disputeMail",
+              "EndpointSlug": "",
+              "MaxResponse": "23.621",
+              "TotalLogs": "1"
+            },
+            {
+              "LastRequestTime": "2026-07-23T13:05:11",
+              "EndpointName": "/api/v1/sbm/disputeList",
+              "EndpointSlug": "",
+              "MaxResponse": "3.225",
+              "TotalLogs": "17"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "SiteName": "DCP_GDT_IBB",
+      "Port": "4100",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_GDT_IBB",
+      "PoolWorker": "2",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_GDT",
+      "Services": []
+    },
+    {
+      "SiteName": "DCP_AB_MX_PARSE_TRNX",
+      "Port": "5009",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_AB_MX_PARSE_TRNX",
+      "PoolWorker": "1",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_AB_MX_PARSE_TRNX",
+      "Services": [
+        {
+          "ServiceName": "JOB_QUEUE",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T13:30:40",
+              "EndpointName": "/api/MX008/SaveDetail",
+              "EndpointSlug": "",
+              "MaxResponse": "0.945",
+              "TotalLogs": "389"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "SiteName": "DCP_CHEQUE",
+      "Port": "4200",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_CHEQUE",
+      "PoolWorker": "2",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_CHEQUE",
+      "Services": []
+    },
+    {
+      "SiteName": "DCP_CARD_UTL",
+      "Port": "4300",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_CARDUTL",
+      "PoolWorker": "1",
+      "PoolQueue": "3000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:15:00",
+      "SitePreload": true,
+      "FolderName": "DCP_CARD_UTL",
+      "Services": []
+    },
+    {
+      "SiteName": "DCP_RESTAPI_MONITORING",
+      "Port": "3636",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_RESTAPI_MONITORING",
+      "PoolWorker": "1",
+      "PoolQueue": "1000",
+      "PoolStartMode": "OnDemand",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:20:00",
+      "SitePreload": true,
+      "FolderName": "DCP_RESTAPI_MONITORING",
+      "Services": [
+        {
+          "ServiceName": "-",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T13:30:44",
+              "EndpointName": "/api/v1/sites",
+              "EndpointSlug": "",
+              "MaxResponse": "0.734",
+              "TotalLogs": "2"
+            },
+            {
+              "LastRequestTime": "2026-07-23T13:30:24",
+              "EndpointName": "/api/v2/joblists",
+              "EndpointSlug": "",
+              "MaxResponse": "20.641",
+              "TotalLogs": "303"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "SiteName": "test_site",
+      "Port": "8888",
+      "Error": null,
+      "SiteState": "Stopped",
+      "PoolState": "Stopped",
+      "PoolName": "test_site",
+      "PoolWorker": "1",
+      "PoolQueue": "1000",
+      "PoolStartMode": "OnDemand",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:20:00",
+      "SitePreload": false,
+      "FolderName": "Test_Rest_Monitor",
+      "Services": [
+        {
+          "ServiceName": "-",
+          "Endpoints": [
+            {
+              "LastRequestTime": "0001-01-01T00:00:00",
+              "EndpointName": "-",
+              "EndpointSlug": "Test_Rest_Monitor",
+              "MaxResponse": "-",
+              "TotalLogs": "-"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "SiteName": "DCP_RIA_ATA",
+      "Port": "4400",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_RIA_ATA",
+      "PoolWorker": "2",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:00:00",
+      "SitePreload": true,
+      "FolderName": "DCP_RIA_ATA",
+      "Services": []
+    },
+    {
+      "SiteName": "DCP_MG_ATA",
+      "Port": "4500",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_MG_ATA",
+      "PoolWorker": "2",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:00:00",
+      "SitePreload": true,
+      "FolderName": "DCP_MG_ATA",
+      "Services": []
+    },
+    {
+      "SiteName": "DCP_SYNCSCRLINKAGE",
+      "Port": "5011",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_SYNCSCRLINKAGE",
+      "PoolWorker": "1",
+      "PoolQueue": "1000",
+      "PoolStartMode": "OnDemand",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:20:00",
+      "SitePreload": true,
+      "FolderName": "DCP_SYNCSCRLINKAGE",
+      "Services": [
+        {
+          "ServiceName": "JOB_GDT_DASHBOARD",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T13:30:48",
+              "EndpointName": "/api/Services/JobSyncData",
+              "EndpointSlug": "",
+              "MaxResponse": "0.876",
+              "TotalLogs": "389"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "SiteName": "DCP_AB_CQM",
+      "Port": "3703",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_AB_CQM",
+      "PoolWorker": "1",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:20:00",
+      "SitePreload": true,
+      "FolderName": "DCP_AB_CQM",
+      "Services": [
+        {
+          "ServiceName": "JOB_QUEUE",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T13:29:47",
+              "EndpointName": "/api/v1/TerminalCollected",
+              "EndpointSlug": "",
+              "MaxResponse": "1.005",
+              "TotalLogs": "196"
+            },
+            {
+              "LastRequestTime": "2026-07-23T13:30:48",
+              "EndpointName": "/api/v1/EntryTransactionData",
+              "EndpointSlug": "",
+              "MaxResponse": "3.056",
+              "TotalLogs": "389"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "SiteName": "DCP_SYNCAD",
+      "Port": "5012",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_SYNCAD",
+      "PoolWorker": "1",
+      "PoolQueue": "1000",
+      "PoolStartMode": "OnDemand",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:20:00",
+      "SitePreload": true,
+      "FolderName": "DCP_SYNCAD",
+      "Services": [
+        {
+          "ServiceName": "-",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T12:50:45",
+              "EndpointName": "/api/service/SyncHrms",
+              "EndpointSlug": "",
+              "MaxResponse": "127.672",
+              "TotalLogs": "6"
+            }
+          ]
+        },
+        {
+          "ServiceName": "JOB_ADUSR_MNMT",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T13:30:10",
+              "EndpointName": "/api/service/ResyncAdRoles",
+              "EndpointSlug": "",
+              "MaxResponse": "2.616",
+              "TotalLogs": "195"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "SiteName": "DCP_JOB_SMS",
+      "Port": "5013",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_JOB_SMS",
+      "PoolWorker": "1",
+      "PoolQueue": "1000",
+      "PoolStartMode": "OnDemand",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:20:00",
+      "SitePreload": true,
+      "FolderName": "DCP_JOB_SMS",
+      "Services": [
+        {
+          "ServiceName": "JOB_ADUSR_MNMT",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T13:30:51",
+              "EndpointName": "/api/v1/sms/send",
+              "EndpointSlug": "",
+              "MaxResponse": "1.087",
+              "TotalLogs": "769"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "SiteName": "DCP_MNT",
+      "Port": "6969",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_MNT",
+      "PoolWorker": "1",
+      "PoolQueue": "1000",
+      "PoolStartMode": "OnDemand",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:20:00",
+      "SitePreload": true,
+      "FolderName": "DCP_MNT",
+      "Services": []
+    },
+    {
+      "SiteName": "DCP_JOB_IBB",
+      "Port": "5014",
+      "Error": null,
+      "SiteState": "Stopped",
+      "PoolState": "Stopped",
+      "PoolName": "DCP_JOB_IBB",
+      "PoolWorker": "1",
+      "PoolQueue": "1000",
+      "PoolStartMode": "OnDemand",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:20:00",
+      "SitePreload": false,
+      "FolderName": "DCP_JOB_IBB",
+      "Services": [
+        {
+          "ServiceName": "-",
+          "Endpoints": [
+            {
+              "LastRequestTime": "0001-01-01T00:00:00",
+              "EndpointName": "-",
+              "EndpointSlug": "DCP_JOB_IBB",
+              "MaxResponse": "-",
+              "TotalLogs": "-"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "SiteName": "DCP_AD_MNT",
+      "Port": "3630",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "adapi",
+      "PoolWorker": "1",
+      "PoolQueue": "1000",
+      "PoolStartMode": "OnDemand",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:20:00",
+      "SitePreload": true,
+      "FolderName": "ADAPI",
+      "Services": []
+    },
+    {
+      "SiteName": "DCP_ABFCM_MSG",
+      "Port": "3660",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "ABFcmMsg",
+      "PoolWorker": "1",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:20:00",
+      "SitePreload": true,
+      "FolderName": "ABFcmMsg",
+      "Services": []
+    },
+    {
+      "SiteName": "DCP_POMNG",
+      "Port": "3711, 5050",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_POMNG",
+      "PoolWorker": "1",
+      "PoolQueue": "1000",
+      "PoolStartMode": "OnDemand",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:20:00",
+      "SitePreload": true,
+      "FolderName": "DCP_POMNG",
+      "Services": []
+    },
+    {
+      "SiteName": "DCP_IBB_ONBOARDING",
+      "Port": "9898, 3625",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_IBB_ONBOARDING",
+      "PoolWorker": "1",
+      "PoolQueue": "1000",
+      "PoolStartMode": "OnDemand",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:20:00",
+      "SitePreload": true,
+      "FolderName": "DCP_IBB_ONBOARDING",
+      "Services": []
+    },
+    {
+      "SiteName": "JOB_EUPL",
+      "Port": "5015",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "JOB_EUPL",
+      "PoolWorker": "3",
+      "PoolQueue": "1000",
+      "PoolStartMode": "AlwaysRunning",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:20:00",
+      "SitePreload": true,
+      "FolderName": "JOB_EUPL",
+      "Services": [
+        {
+          "ServiceName": "EUPL_TRADE_AUTO",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T13:30:51",
+              "EndpointName": "/api/v1/eupl/tradeAuto",
+              "EndpointSlug": "",
+              "MaxResponse": "6.062",
+              "TotalLogs": "2173"
+            }
+          ]
+        },
+        {
+          "ServiceName": "EUPL_CARD_AUTO",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T13:30:51",
+              "EndpointName": "/api/v1/eupl/cardAuto",
+              "EndpointSlug": "",
+              "MaxResponse": "17.949",
+              "TotalLogs": "10860"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "SiteName": "JOB_BUPL",
+      "Port": "5016",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "JOB_BUPL",
+      "PoolWorker": "1",
+      "PoolQueue": "1000",
+      "PoolStartMode": "OnDemand",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:20:00",
+      "SitePreload": true,
+      "FolderName": "JOB_BUPL",
+      "Services": []
+    },
+    {
+      "SiteName": "DCP_TRADE_BLKSCH",
+      "Port": "5025",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_TRADE_BLKSCH",
+      "PoolWorker": "1",
+      "PoolQueue": "1000",
+      "PoolStartMode": "OnDemand",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:20:00",
+      "SitePreload": true,
+      "FolderName": "DCP_TRADE_BLKSCH",
+      "Services": [
+        {
+          "ServiceName": "DC_TRAD_BLKSCH",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T12:50:06",
+              "EndpointName": "/api/v1/trade/blkschAuto",
+              "EndpointSlug": "",
+              "MaxResponse": "22.851",
+              "TotalLogs": "6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "SiteName": "DCP_EXTRACT_TWO",
+      "Port": "5026",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_EXTRACT_TWO",
+      "PoolWorker": "1",
+      "PoolQueue": "1000",
+      "PoolStartMode": "OnDemand",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:20:00",
+      "SitePreload": true,
+      "FolderName": "DCP_EXTRACT_TWO",
+      "Services": [
+        {
+          "ServiceName": "EXTRACT_TWOID",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T13:30:51",
+              "EndpointName": "/api/v1/extract/twoidAuto",
+              "EndpointSlug": "",
+              "MaxResponse": "1.011",
+              "TotalLogs": "4346"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "SiteName": "DCP_JOB_DROPFILE",
+      "Port": "5029",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_JOB_DROPFILE",
+      "PoolWorker": "1",
+      "PoolQueue": "1000",
+      "PoolStartMode": "OnDemand",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:20:00",
+      "SitePreload": true,
+      "FolderName": "DCP_JOB_DROPFILE",
+      "Services": []
+    },
+    {
+      "SiteName": "JOB_CRCD",
+      "Port": "5017",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "JOB_CRCD",
+      "PoolWorker": "1",
+      "PoolQueue": "1000",
+      "PoolStartMode": "OnDemand",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:20:00",
+      "SitePreload": true,
+      "FolderName": "JOB_CRCD",
+      "Services": [
+        {
+          "ServiceName": "CRCD_ACC_ENTRY",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T13:19:48",
+              "EndpointName": "/api/v1/crcd/cardAccEntry",
+              "EndpointSlug": "",
+              "MaxResponse": "7.535",
+              "TotalLogs": "40"
+            }
+          ]
+        },
+        {
+          "ServiceName": "CRCD_MIN_PAYMENT",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T13:27:03",
+              "EndpointName": "/api/v1/crcd/minPayment",
+              "EndpointSlug": "",
+              "MaxResponse": "0.335",
+              "TotalLogs": "78"
+            }
+          ]
+        },
+        {
+          "ServiceName": "CRCD_ACC_PRODUCT",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T13:27:03",
+              "EndpointName": "/api/v1/crcd/accProduct",
+              "EndpointSlug": "",
+              "MaxResponse": "2.613",
+              "TotalLogs": "78"
+            }
+          ]
+        },
+        {
+          "ServiceName": "CRCD_AUTO_SETTLE",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T13:30:40",
+              "EndpointName": "/api/v1/crcd/autoSettle",
+              "EndpointSlug": "",
+              "MaxResponse": "0.521",
+              "TotalLogs": "389"
+            }
+          ]
+        },
+        {
+          "ServiceName": "CRCD_STATEMENT",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T13:30:59",
+              "EndpointName": "/api/v1/crcd/statement",
+              "EndpointSlug": "",
+              "MaxResponse": "1.202",
+              "TotalLogs": "50437"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "SiteName": "JOB_PAYROLL_ENTRY_COLLECT",
+      "Port": "5027",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "JOB_PAYROLL_ENTRY_COLLECT",
+      "PoolWorker": "1",
+      "PoolQueue": "1000",
+      "PoolStartMode": "OnDemand",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:20:00",
+      "SitePreload": true,
+      "FolderName": "JOB_PAYROLL_ENTRY_COLLECT",
+      "Services": [
+        {
+          "ServiceName": "JOB_COLL_PAYROLL_TRNX",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T13:30:10",
+              "EndpointName": "/api/v1/payroll/collTrnx",
+              "EndpointSlug": "",
+              "MaxResponse": "114.678",
+              "TotalLogs": "415"
+            }
+          ]
+        },
+        {
+          "ServiceName": "JOB_SAL_FLAG_ACC",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T13:30:52",
+              "EndpointName": "/api/v1/sal/flagAcc",
+              "EndpointSlug": "",
+              "MaxResponse": "19.228",
+              "TotalLogs": "2172"
+            }
+          ]
+        },
+        {
+          "ServiceName": "JOB_PAYROLL_PKG",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T13:30:51",
+              "EndpointName": "/api/v1/payroll/updateRate",
+              "EndpointSlug": "",
+              "MaxResponse": "17.601",
+              "TotalLogs": "4344"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "SiteName": "JOB_SYNC_REC2DHUB",
+      "Port": "5019",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "JOB_SYNC_REC2DHUB",
+      "PoolWorker": "1",
+      "PoolQueue": "1000",
+      "PoolStartMode": "OnDemand",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:20:00",
+      "SitePreload": true,
+      "FolderName": "JOB_SYNC_XAPP",
+      "Services": []
+    },
+    {
+      "SiteName": "DCP_PAYROLL_CASHOUT",
+      "Port": "4510",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_PAYROLL_CASHOUT",
+      "PoolWorker": "1",
+      "PoolQueue": "1000",
+      "PoolStartMode": "OnDemand",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:20:00",
+      "SitePreload": true,
+      "FolderName": "DCP_PAYROLL_CASHOUT",
+      "Services": []
+    },
+    {
+      "SiteName": "DCP_CREDIT_CARD",
+      "Port": "4520",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "DCP_CREDIT_CARD",
+      "PoolWorker": "1",
+      "PoolQueue": "1000",
+      "PoolStartMode": "OnDemand",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:20:00",
+      "SitePreload": true,
+      "FolderName": "DCP_CREDIT_CARD",
+      "Services": [
+        {
+          "ServiceName": "INST_CRCD",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T12:10:05",
+              "EndpointName": "/api/v1/crcd/stlAccList",
+              "EndpointSlug": "",
+              "MaxResponse": "21.002",
+              "TotalLogs": "28"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "SiteName": "JOB_SWIFT_OUTW",
+      "Port": "5021",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "JOB_SWIFT_OUTW",
+      "PoolWorker": "1",
+      "PoolQueue": "1000",
+      "PoolStartMode": "OnDemand",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:20:00",
+      "SitePreload": true,
+      "FolderName": "JOB_SWIFT_OUTW",
+      "Services": [
+        {
+          "ServiceName": "-",
+          "Endpoints": [
+            {
+              "LastRequestTime": "0001-01-01T00:00:00",
+              "EndpointName": "-",
+              "EndpointSlug": "JOB_SWIFT_OUTW",
+              "MaxResponse": "-",
+              "TotalLogs": "-"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "SiteName": "JOB_SWIFT_INW",
+      "Port": "5022",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "JOB_SWIFT_INW",
+      "PoolWorker": "1",
+      "PoolQueue": "1000",
+      "PoolStartMode": "OnDemand",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:20:00",
+      "SitePreload": true,
+      "FolderName": "JOB_SWIFT_INW",
+      "Services": [
+        {
+          "ServiceName": "JOB_SWIFT_INW_REG",
+          "Endpoints": [
+            {
+              "LastRequestTime": "0001-01-01T00:00:00",
+              "EndpointName": "IIS_LOGS",
+              "EndpointSlug": "IIS_LOGS",
+              "MaxResponse": "-",
+              "TotalLogs": "-"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "SiteName": "JOB_RPPL_INW",
+      "Port": "5023",
+      "Error": null,
+      "SiteState": "Started",
+      "PoolState": "Started",
+      "PoolName": "JOB_RPPL_INW",
+      "PoolWorker": "1",
+      "PoolQueue": "1000",
+      "PoolStartMode": "OnDemand",
+      "PoolPingEnabled": true,
+      "PoolIdleTimeout": "00:20:00",
+      "SitePreload": true,
+      "FolderName": "JOB_RPPL_INW",
+      "Services": [
+        {
+          "ServiceName": "JOB_RPPL_INW_RETRY",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T13:28:41",
+              "EndpointName": "/api/v1/ripple/inwardRetry",
+              "EndpointSlug": "",
+              "MaxResponse": "0.889",
+              "TotalLogs": "78"
+            }
+          ]
+        },
+        {
+          "ServiceName": "JOB_RPPL_INW_FAIL_AUTO",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T13:30:41",
+              "EndpointName": "/api/v1/ripple/inwardFail",
+              "EndpointSlug": "",
+              "MaxResponse": "1.386",
+              "TotalLogs": "195"
+            }
+          ]
+        },
+        {
+          "ServiceName": "JOB_RPPL_INW_PROCESS",
+          "Endpoints": [
+            {
+              "LastRequestTime": "2026-07-23T13:30:41",
+              "EndpointName": "/api/v1/ripple/inwardProcess",
+              "EndpointSlug": "",
+              "MaxResponse": "1.204",
+              "TotalLogs": "195"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

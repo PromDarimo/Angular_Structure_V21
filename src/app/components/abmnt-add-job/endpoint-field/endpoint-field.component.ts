@@ -1,7 +1,10 @@
+/* eslint-disable @angular-eslint/prefer-inject */
+/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @angular-eslint/component-selector */
 import { ChangeDetectorRef, Component, Input } from '@angular/core';
 import { shortScaleAnimation } from '../../../common/animation';
-import { AbmntModifyJob } from '../../../models/modify-job';
 import { SECURITY_TYPE } from '../../../models/main';
+import { AbmntModifyJob } from '../../../models/modify-job';
 
 @Component({
   selector: 'abmnt-job-endpoint',

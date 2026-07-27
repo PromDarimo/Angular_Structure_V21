@@ -12,7 +12,7 @@ import { AbmntDialogBoxService } from './dialog-box.service';
 import { AbmntSecureAuthService } from './secure-auth.service';
 import { AbmntTokenStorageService } from './token-storage.service';
 
-const { API_URL }= environment
+const { API_URL } = environment;
 
 @Injectable()
 export class CoreService {

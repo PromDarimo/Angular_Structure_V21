@@ -79,11 +79,6 @@ export class AbmntLinuxJobComponent extends DestroyObservable implements OnDestr
     this.searchFilterInput.emit(event);
   }
 
-  private _resetProgress() {
-    clearInterval(this._interval);
-    isEmpty(this.interval) && (this.interval = this._cookieService.getInterval());
-    this.interval > 0 && this._loadIntervalRequest();
-  }
 
   onUpdateIntervalProject(params: any) {
     const _data = this._getConfirmation(params);
@@ -117,9 +112,7 @@ export class AbmntLinuxJobComponent extends DestroyObservable implements OnDestr
    * fetch linux lists
    */
   private _fetchJobList() {
-    this._sub$ && this._sub$?.unsubscribe();
-    this._intervalService.setIsIUpdate(false);
-    this._sub$ = this._monitorService
+    this._monitorService
       .fetchLinuxLists(this.requestUrl)
       .pipe(filter(res => !isEmpty(res)))
       .subscribe((res: Array<ILinuxJob>) => this._afterFetchJobList(res));

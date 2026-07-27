@@ -18,7 +18,7 @@ export const LINUX_INTERVAL_CHECK_ENABLE = `api/v1/dropzone/enable`;
 export const LINUX_INTERVAL_CHECK_DISABLE = `api/v1/dropzone/disable`;
 
 // Rest Api
-export const REST_API_LISTS_ENDPOINT = `api/v1/sites`;
+export const REST_API_LISTS_ENDPOINT = `api/v1/restApiLists`;
 export const REST_API_VIEW_DETAIL_ENDPOINT = `api/v1/getrestlogs`;
 export const REST_API_SERVERS_ENDPOINT = `api/v1/getRestServers`;  // server lists
 export const REST_API_HOST_ENDPOINT = `api/v1/getRestServer`;        // server host

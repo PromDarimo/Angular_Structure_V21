@@ -1,13 +1,10 @@
-import { Component, EventEmitter, Input, OnChanges, OnDestroy, Output, SimpleChanges } from '@angular/core';
-import { concat, isEmpty, isEqual, map } from 'lodash-es';
-import { Subscription } from 'rxjs';
+import { Component, EventEmitter, inject, Input, OnDestroy, Output } from '@angular/core';
+import { concat, isEmpty, map } from 'lodash-es';
 import { filter } from 'rxjs/operators';
 import { DestroyObservable } from '../../common/destroy-observable';
 import { resetRowNumbers, singleRow } from '../../common/grid-helper';
 import { seenRowNumber } from '../../common/helper';
 import { colDefRestApi, IAbmntscreen, IRestApi, VIEW_BUTTON } from '../../models/grid';
-import { MONITORING_SWITCH_SITE } from '../../models/main';
-import { AbmntCookieService } from '../../service/cookie.service';
 import { AbmntIntervalService } from '../../service/interval.service';
 import { AbmntMonitoringService } from '../../service/monitoring.service';
 import { AbmntActionCellRendererComponent } from '../grid/actions/abmnt-grid-action.component';
@@ -18,7 +15,7 @@ import { AbmntActionCellRendererComponent } from '../grid/actions/abmnt-grid-act
   templateUrl: './abmnt-rest-api.component.html',
   styleUrl: './abmnt-rest-api.component.scss'
 })
-export class AbmntRestApiComponent extends DestroyObservable implements OnChanges, OnDestroy {
+export class AbmntRestApiComponent extends DestroyObservable implements OnDestroy {
   @Input() restApiurl!: string;
   @Input() interval!: number;
   @Input() rowData: Array<IRestApi> = [];
@@ -29,67 +26,35 @@ export class AbmntRestApiComponent extends DestroyObservable implements OnChange
   viewlogBtn!: Array<IAbmntscreen>;
 
   private _actionFields: any;
-  private _interval!: any;
-  private _sub$!: Subscription;
 
-  constructor(
-    private readonly _monitorService: AbmntMonitoringService,
-    private readonly _cookieService: AbmntCookieService,
-    private readonly _intervalService: AbmntIntervalService
-  ) {
+  private readonly _monitorService = inject(AbmntMonitoringService);
+  private readonly _intervalService = inject(AbmntIntervalService);
+  
+  constructor() {
     super();
     this._getColumnDef();
-  }
-
-  ngOnChanges(changes: SimpleChanges) {
-    if (changes['rowData'] ) {
-      !isEmpty(this.rowData) && this._afterFetchRestApiList(this.rowData);
-    }
-
-    if (changes['restApiurl'] && !isEmpty(this.restApiurl) || changes['interval'] && this.interval > 0) {
-      // clear old interval before trigger new one
-      this._resetProgress();
-    }
-  }
-
-  override ngOnDestroy() {
-    clearInterval(this._interval);
-    this._onDestroy$.next();
-    this._onDestroy$.complete();
+    this._fetchRestApiList();
+    console.log(this.colDefs);
+    console.log(this.rowData)
   }
 
   searchGirdFilter(event: any) {
     this.searchFilterInput.emit(event);
   }
 
-  private _resetProgress() {
-    clearInterval(this._interval);
-    isEmpty(this.interval) && (this.interval = this._cookieService.getInterval());
-    this.interval > 0 && this._loadIntervalRequest();
-  }
-
-  private _loadIntervalRequest() {
-    this._interval = setInterval(() => this._fetchRestApiList(), this.interval);
-    this._intervalService.setIntervalId(MONITORING_SWITCH_SITE.REST_API, this._interval);
-  }
-
   private _fetchRestApiList() {
-    this._sub$ && this._sub$?.unsubscribe();
-    this._intervalService.setIsIUpdate(false);
-    this._sub$ = this._monitorService
+    this._monitorService
       .fetchRestApiLists(this.restApiurl)
       .pipe(filter(res => !isEmpty(res)))
       .subscribe((res: Array<IRestApi>) => this._afterFetchRestApiList(res));
   }
 
   private _afterFetchRestApiList(res: Array<IRestApi>) {
-    this.rowData = res;
+    console.log(res);
     resetRowNumbers();
-    const _updated = this._onSeenRowNumber(res);
-    // Update only if changed to avoid flash refresh
-    !isEqual(this.rowData, _updated) && (this.rowData = _updated);
-    this._intervalService.setIsIUpdate(true);
-    setTimeout(() => this._sub$?.unsubscribe());
+    this._onSeenRowNumber(res);
+    this.rowData = res;
+    console.log(this.rowData)
   }
 
   private _onSeenRowNumber(data: Array<IRestApi>) {

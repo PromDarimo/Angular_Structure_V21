@@ -16,6 +16,7 @@ import { UI_THEME_TYPE } from '../../models/nav-header';
 import { AbmntStaticService } from '../../service/abmnt-static.service';
 import { AuthService } from '../../service/auth.service';
 import { AbmntCookieService } from '../../service/cookie.service';
+import { AbmntMonitoringService } from '../../service/monitoring.service';
 import { AbmntTokenStorageService } from '../../service/token-storage.service';
 import { AbmntDialogComponent } from './abrd-dialog/abmnt-dialog.component';
 
@@ -58,11 +59,13 @@ export class AbmntLoginComponent implements AfterViewInit {
   private readonly _tokenStorageService = inject(AbmntTokenStorageService);
   private readonly _spinnerService = inject(NgxSpinnerService);
   private readonly _monitoringStaticServer = inject(AbmntStaticService);
+  private readonly _monitoringService = inject(AbmntMonitoringService);
   private readonly _dialog = inject(MatDialog);
 
   constructor() {
     this._loadStaticContent();
     this._initFormGroup();
+    this._monitoringService.init('');
   }
 
   ngAfterViewInit(): void {

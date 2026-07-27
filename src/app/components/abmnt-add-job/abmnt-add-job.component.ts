@@ -68,7 +68,7 @@ export class AbmntAddJobComponent implements AfterViewInit {
   }
 
   ngAfterViewInit() {
-    setTimeout(() => this.animationState = SHOW);
+   this.animationState = SHOW;
     const _inputPro = this.inputProject?.nativeElement;
     _inputPro?.focus();
     this._cdr.detectChanges();

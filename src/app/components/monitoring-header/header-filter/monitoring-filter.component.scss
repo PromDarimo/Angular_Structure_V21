@@ -1,0 +1,351 @@
+@use '../../../../assets/mixin' as mix;
+@use '../../../../assets/svg' as icon;
+
+$text: var(--text);
+$primary-color: var(--primary-color);
+$select-bg-color: var(--header-toggle-bg);
+$menu-bg: var(--menu-bg);
+$light-shadow: var(--light-shadow);
+$option-border: var(--input-border);
+$btn-bg: var(--header-toggle-bg);
+$input-bg: light-dark(#fff, #333);
+
+// Shared grid layout for the filter row. `$rest` is every column after the
+// search input; the search column itself grows 200px -> 300px on focus and a
+// trailing save-button column is added once a save action is present.
+@mixin header-filter-grid($rest) {
+  display: grid;
+  grid-template-columns: 200px $rest;
+  align-items: center;
+  gap: 12px;
+  transition: 0.15s ease-in-out;
+
+  &:has(.abmnt__header_select_save) {
+    grid-template-columns: 200px $rest minmax(60px, 70px);
+
+    .abmnt__header_select_save.mdc-button {
+      width: 100%;
+      min-width: 60px;
+    }
+  }
+
+  &:has(.abmnt__header_search:focus) {
+    grid-template-columns: 300px $rest;
+  }
+}
+
+// Shared visual base for the pill-shaped header action buttons (refresh /
+// save). Callers still set their own width/cursor/flex behavior.
+@mixin header-action-button-base {
+  --mdc-text-button-container-height: 31px;
+  --mdc-text-button-label-text-color: #{$primary-color};
+
+  padding: 0 12px;
+  background-color: $btn-bg;
+  height: 31px;
+  border-radius: 6px;
+}
+
+@mixin header-action-button-label($gap) {
+  @include mix.flex(row, normal, center);
+
+  gap: $gap;
+  font: 600 14px/20px var(--font-family);
+  color: $primary-color;
+  letter-spacing: 0;
+}
+
+:host {
+  flex: 0 1 auto;
+  overflow: hidden;
+
+  &::ng-deep {
+    .abmnt__header {
+      &_filter {
+        @include header-filter-grid(150px 100px);
+      }
+
+      &_refresh.mdc-button {
+        @include header-action-button-base;
+        @include mix.flex(row, space-between, center);
+
+        cursor: pointer;
+
+        .mdc-button__label {
+          @include header-action-button-label(20px);
+
+          svg {
+            width: 16px;
+            height: 16px;
+
+            path {
+              fill: $primary-color;
+            }
+          }
+        }
+      }
+
+      &_refresh_icon {
+        @include mix.flex(column, center, normal);
+      }
+
+      &_filter_hidden {
+        // search, hidden, server, interval, save, user
+        @include header-filter-grid(150px 150px 100px);
+      }
+
+      &_input {
+        --input-height: 31px;
+        --input-font-family: var(--font-family);
+
+        @include mix.mat-input(100%, $text);
+
+        font: 600 12px/16px var(--font-family);
+        color: $text;
+        margin-bottom: 0;
+        transition: 0.25s ease-in-out;
+
+        &.mat-mdc-form-field {
+          border-radius: 6px;
+          margin-top: 0;
+
+          .mat-mdc-text-field-wrapper {
+            background-color: $input-bg;
+            border-radius: 6px;
+          }
+
+          .mat-mdc-form-field-bottom-align {
+            display: none;
+          }
+        }
+
+        .mdc-text-field--no-label .mat-mdc-form-field-infix {
+          @include mix.flex(row, center, center);
+        }
+      }
+
+      &_clear_btn.mdc-button {
+        position: absolute;
+        right: 0;
+        width: 22px;
+        min-width: 22px;
+        height: 22px;
+        padding: 0;
+        border-radius: 50%;
+
+        &:hover .mdc-button__label svg {
+          opacity: 1;
+        }
+
+        .mdc-button__label {
+          @include mix.flex(row, center, center);
+
+          svg {
+            width: 9px;
+            height: 9px;
+            opacity: 0.5;
+            transition: 0.15s opacity;
+
+            path {
+              fill: $primary-color;
+            }
+          }
+        }
+      }
+
+      &_search_icon {
+        position: absolute;
+        right: 0;
+        margin-top: 2px;
+        pointer-events: none;
+        padding: 0;
+        border-radius: 0;
+
+        svg {
+          width: 16px;
+          height: 16px;
+          opacity: 0.8;
+          transition: 150ms opacity ease-in-out;
+
+          path {
+            fill: $primary-color;
+          }
+        }
+      }
+
+      &_select {
+        --input-height: 31px;
+        --input-font-family: var(--font-family);
+
+        @include mix.mat-input(auto, $text);
+
+        position: relative;
+        font: 600 14px/20px var(--input-font-family);
+
+        .mat-mdc-form-field-subscript-wrapper {
+          display: none;
+        }
+
+        &.mat-mdc-form-field {
+          background-color: $select-bg-color;
+          border-radius: 6px;
+          margin-top: 0;
+
+          .mdc-notched-outline {
+            opacity: 0;
+          }
+
+          .mat-mdc-select-value-text {
+            color: $primary-color;
+          }
+        }
+
+        &::after {
+          content: '';
+          position: absolute;
+          pointer-events: none;
+          width: 100%;
+          height: 100%;
+          background-color: #000;
+          border-radius: 6px;
+          opacity: 0;
+        }
+
+        &:hover::after {
+          opacity: 0.04;
+        }
+      }
+
+      &_select_interval {
+        .mat-mdc-select {
+          display: inline-flex;
+        }
+
+        .mat-mdc-select-trigger {
+          &::before {
+            @include icon.interval-svg(cover);
+
+            content: '';
+            display: block;
+            width: 16px;
+            height: 16px;
+            flex: 0 0 16px;
+            margin-right: 5px;
+            background-color: $primary-color;
+          }
+        }
+      }
+
+      &_select_hidden.abmnt__header_select {
+        .mat-mdc-select.hidden .mat-mdc-select-trigger::before {
+          @include icon.hide-svg(cover);
+        }
+
+        .mat-mdc-select.unhidden .mat-mdc-select-trigger::before {
+          @include icon.unhide-svg(cover);
+        }
+      }
+    }
+  }
+}
+
+::ng-deep {
+  .abmnt__header_select {
+    // Menu
+    &_menu {
+      @include mix.mat-mdc-select-panel(500px, $menu-bg, $light-shadow);
+
+      &.mat-mdc-select-panel.mdc-menu-surface.mat-primary {
+        @include mix.flex(column, normal, normal);
+
+        border-radius: 6px;
+        overflow: hidden;
+      }
+
+      .abmnt__header_server_opt.mdc-list-item {
+        &:hover .mdc-list-item__primary-text::after {
+          background-color: $primary-color;
+          opacity: 1;
+        }
+
+        .mdc-list-item__primary-text {
+          @include mix.flex(row, space-between, center);
+
+          gap: 8px;
+          width: 100%;
+
+          &::after {
+            @include icon.plus-svg(cover);
+
+            content: '';
+            display: block;
+            width: 20px;
+            height: 20px;
+            background-color: $text;
+            opacity: 0.8;
+            transition:
+              0.15s opacity ease-in-out,
+              0.15s background-color ease-in-out;
+          }
+        }
+
+        &.mdc-list-item {
+          border: 1px solid #57b4ff33;
+        }
+      }
+
+      .abmnt__header_server_list {
+        @include mix.scrollable-alt(5px, 5px, 2.5px, #75757540);
+        @include mix.scroll-shadow($menu-bg, $light-shadow);
+
+        flex: 1 1 auto;
+        overflow: hidden scroll;
+
+        &:hover::-webkit-scrollbar-thumb {
+          background-color: #75757575;
+        }
+      }
+
+      .abmnt__header_server_act {
+        @include mix.flex(column, normal, normal);
+
+        flex: 0 0 auto;
+        gap: 5px;
+        height: max-content;
+        padding-right: 5px;
+
+        &:has(.abmnt__header_server_opt)::before {
+          display: block;
+        }
+
+        &::before {
+          content: '';
+          display: none;
+          width: 100%;
+          height: 1px;
+          margin-top: 5px;
+          background-color: $option-border;
+        }
+      }
+    }
+
+    &_save.mdc-button {
+      @include header-action-button-base;
+
+      width: 0;
+      min-width: 0;
+
+      .mdc-button__label {
+        @include header-action-button-label(10px);
+      }
+    }
+  }
+
+  .cdk-overlay-pane:has(.abmnt__header_select_menu) {
+    width: max-content !important;
+  }
+
+  .abmnt__header_filter .abmnt__header_select.mat-mdc-form-field .mat-mdc-select-arrow svg {
+    background-color: $primary-color;
+  }
+}

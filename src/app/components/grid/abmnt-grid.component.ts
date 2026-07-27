@@ -45,13 +45,19 @@ export class AgGridComponent implements OnInit, OnChanges {
 
   ngOnChanges(changes: SimpleChanges) {
     if (changes['rowData']) {
+    // // console.log(this.rowData);
+    // console.log(this.colDef);
+    // console.log(this.rowData)
+
       this.pinnedTopRowData = [];
       if (!isEmpty(this.rowData)) {
-        this.pinnedTopRowData = this._storageService.loadPinnedData(this.isLinux);
+        this.pinnedTopRowData = this._storageService.loadPinnedData(false);
+        console.log(this.pinnedTopRowData)
       }
 
       this._refreshColumn();
     }
+    console.log(this.rowData)
   }
 
   onGridSizeChanged(params: GridSizeChangedEvent) {

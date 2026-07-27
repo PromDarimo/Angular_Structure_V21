@@ -1,3 +1,4 @@
+<!-- eslint-disable @angular-eslint/template/prefer-control-flow -->
 <ng-container [formGroup]="formGroups">
   <!-- endpoint -->
   <mat-form-field
@@ -27,8 +28,8 @@
         formControlName="securityType"
       >
         <ng-template
-          ngFor
           let-type
+          ngFor
           [ngForOf]="securityTypes"
         >
           <mat-option [value]="type">
@@ -50,8 +51,8 @@
         formControlName="intervalType"
       >
         <ng-template
-          ngFor
           let-type
+          ngFor
           [ngForOf]="intervalTypes"
         >
           <mat-option [value]="type">
@@ -161,19 +162,11 @@
       <!-- Is Running -->
       <div class="abmnt__toggle_running">
         <span class="abmnt__toggle_label">Running Status:</span>
-        <mat-slide-toggle
-          formControlName="isRunning"
-          [checked]="false"
-        ></mat-slide-toggle>
       </div>
 
       <!-- Is Interval Check -->
       <div class="abmnt__toggle_interval">
         <span class="abmnt__toggle_label">Interval Check:</span>
-        <mat-slide-toggle
-          formControlName="intervalCheck"
-          [checked]="true"
-        ></mat-slide-toggle>
       </div>
     </div>
   </div>
@@ -190,8 +183,8 @@
         formControlName="optionType"
       >
         <ng-template
-          ngFor
           let-type
+          ngFor
           [ngForOf]="optionTypes"
         >
           <mat-option [value]="type">
@@ -214,8 +207,8 @@
         (selectionChange)="onSelectScheduleType($event)"
       >
         <ng-template
-          ngFor
           let-type
+          ngFor
           [ngForOf]="scheduleTypes"
         >
           <mat-option [value]="type">
@@ -257,9 +250,9 @@
     >
       <ng-container *ngIf="!schedule.isSpecificDay">
         <ng-template
-          ngFor
           let-day
           let-last="last"
+          ngFor
           [ngForOf]="days"
         >
           <mat-option
@@ -273,8 +266,8 @@
 
       <ng-container *ngIf="schedule.isSpecificDay">
         <ng-template
-          ngFor
           let-day
+          ngFor
           [ngForOf]="specificDays"
         >
           <mat-option [value]="day">
@@ -329,8 +322,8 @@
       (selectionChange)="onSelectTime($event)"
     >
       <ng-template
-        ngFor
         let-time
+        ngFor
         [ngForOf]="times"
       >
         <mat-option [value]="time">
@@ -353,8 +346,8 @@
         formControlName="fromTime"
       >
         <ng-template
-          ngFor
           let-time
+          ngFor
           [ngForOf]="fromTimes"
         >
           <mat-option [value]="time">
@@ -377,8 +370,8 @@
         formControlName="toTime"
       >
         <ng-template
-          ngFor
           let-time
+          ngFor
           [ngForOf]="toTimes"
         >
           <mat-option [value]="time">

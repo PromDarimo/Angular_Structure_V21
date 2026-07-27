@@ -18,7 +18,7 @@ import { AbmntOverlayRef } from '../util/overlay/abmnt-overlay-ref';
 import { OVERLAY_DATA } from '../util/overlay/abmnt-overlay.token';
 
 @Component({
-  selector: 'abmnt-abmnt-viewlog-job',
+  selector: 'abmnt-viewlog-job',
   standalone: false,
   templateUrl: './abmnt-viewlog-job.component.html',
   styleUrl: './abmnt-viewlog-job.component.scss',

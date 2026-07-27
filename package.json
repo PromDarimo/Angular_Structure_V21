@@ -15,12 +15,12 @@
     "build:uat": "set BUILD_ENV=uat && pnpm run build:default",
     "build:lck": "set BUILD_ENV=lck && pnpm run build:default",
     "build:prod": "set BUILD_ENV=prod && pnpm run setup-env && ng build --configuration production",
+    "pwa": "npx http-server -p 8080 -c-1 dist/browser",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "prepare": "husky",
-    "mock-api": "json-server mock-api/db.json --port 3000"
+    "prepare": "husky"
   },
   "private": true,
   "packageManager": "pnpm@11.17.0",

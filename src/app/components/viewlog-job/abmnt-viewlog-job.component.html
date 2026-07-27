@@ -1,3 +1,5 @@
+<!-- eslint-disable @angular-eslint/template/prefer-control-flow -->
+<!-- eslint-disable @angular-eslint/template/elements-content -->
 <div
   cdkDrag
   cdkDragRootElement=".cdk-overlay-pane"
@@ -11,10 +13,10 @@
       class="abmnt__viewlog_title"
       [matTooltip]="fullTitle"
     >
-      <div
+      <!-- <div
         class="abmnt__viewlog_aba_logo"
         [innerHTML]="abaIcon | safe: 'html'"
-      ></div>
+      ></div> -->
 
       <span>{{ jobTitle }} > {{ displayDate }}</span>
     </div>
@@ -66,9 +68,9 @@
         <input
           matInput
           required
+          formControlName="selectedDate"
           [max]="today"
           [matDatepicker]="filterPicker"
-          formControlName="selectedDate"
         />
 
         <mat-datepicker-toggle
@@ -92,9 +94,9 @@
           <mat-label>From Time</mat-label>
           <input
             matInput
+            formControlName="startTime"
             [max]="today"
             [matTimepicker]="fromTime"
-            formControlName="startTime"
           />
 
           <mat-timepicker-toggle
@@ -112,9 +114,9 @@
           <mat-label>To Time</mat-label>
           <input
             matInput
+            formControlName="endTime"
             [max]="today"
             [matTimepicker]="toTime"
-            formControlName="endTime"
           />
 
           <mat-timepicker-toggle
@@ -147,8 +149,8 @@
       </button>
 
       <button
-        mat-button
         type="button"
+        mat-button
         class="abmnt__viewlog_close_btn"
         (click)="close()"
       ></button>

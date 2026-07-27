@@ -1,6 +1,6 @@
 /* eslint-disable max-len */
 /* eslint-disable no-console */
-require('dotenv').config({ path: process.env.BUILD_ENV ? `.env.${ process.env.BUILD_ENV }` : '.env.dev' });
+require('dotenv').config({ path: process.env.BUILD_ENV?.trim() ? `.env.${process.env.BUILD_ENV?.trim()}` : '.env.dev' });
 
 const fs = require('fs');
 const path = require('path');
@@ -19,8 +19,6 @@ const getENVContent = () => {
   let _count = 0;
   const _keyLength = Object.keys(ENVIRONMENT).length;
   const _env = { ...env };
-
-  // _env.AG_GRID_LICENSE = ENVIRONMENT.production ? ENVIRONMENT.AG_GRID_LICENSE : '';
 
   for (const key in ENVIRONMENT) {
     _count++;
@@ -41,7 +39,7 @@ const getENVContent = () => {
 };
 
 const generateEnvironmentFile = () => {
-  ENVIRONMENT.production = !!env.BUILD_ENV;
+  ENVIRONMENT.production = !!env.BUILD_ENV?.trim();
 
   const _envPath = path.join(SRC_PATH, 'environments');
   fs.mkdirSync(_envPath, { recursive: true });

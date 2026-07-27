@@ -6,34 +6,36 @@ import { toCamelCaseHash } from '../common/helper';
 import { IAbmntOverlayConfig } from '../components/util/overlay/abmnt-overlay';
 import { AbmntOverlayService } from '../components/util/overlay/abmnt-overlay.service';
 import {
-    LINUX_ADD_NEW_JOB_ENDPOINT,
-    LINUX_ADD_SERVER,
-    LINUX_DELETE_SERVER,
-    LINUX_DISABLE_JOB_ENDPOINT,
-    LINUX_ENABLE_JOB_ENDPOINT,
-    LINUX_HOST_ENDPOINT,
-    LINUX_INTERVAL_CHECK_DISABLE,
-    LINUX_INTERVAL_CHECK_ENABLE,
-    LINUX_JOB_LISTS_ENDPOINT,
-    LINUX_PREMODIFY_JOB_ENDPOINT,
-    LINUX_REFRESH_JOB,
-    LINUX_SERVERS_ENDPOINT,
-    LINUX_UPDATE_JOB_ENDPOINT,
-    LINUX_UPDATE_SERVER,
-    LINUX_VIEW_DETAIL_JOB_ENDPOINT,
-    REST_API_ADD_SERVER,
-    REST_API_DELETE_SERVER,
-    REST_API_HOST_ENDPOINT,
-    REST_API_LISTS_ENDPOINT,
-    REST_API_SERVERS_ENDPOINT,
-    REST_API_UPDATE_SERVER,
-    REST_API_VIEW_DETAIL_ENDPOINT
+  LINUX_ADD_NEW_JOB_ENDPOINT,
+  LINUX_ADD_SERVER,
+  LINUX_DELETE_SERVER,
+  LINUX_DISABLE_JOB_ENDPOINT,
+  LINUX_ENABLE_JOB_ENDPOINT,
+  LINUX_HOST_ENDPOINT,
+  LINUX_INTERVAL_CHECK_DISABLE,
+  LINUX_INTERVAL_CHECK_ENABLE,
+  LINUX_JOB_LISTS_ENDPOINT,
+  LINUX_PREMODIFY_JOB_ENDPOINT,
+  LINUX_REFRESH_JOB,
+  LINUX_SERVERS_ENDPOINT,
+  LINUX_UPDATE_JOB_ENDPOINT,
+  LINUX_UPDATE_SERVER,
+  LINUX_VIEW_DETAIL_JOB_ENDPOINT,
+  REST_API_ADD_SERVER,
+  REST_API_DELETE_SERVER,
+  REST_API_HOST_ENDPOINT,
+  REST_API_LISTS_ENDPOINT,
+  REST_API_SERVERS_ENDPOINT,
+  REST_API_UPDATE_SERVER,
+  REST_API_VIEW_DETAIL_ENDPOINT
 } from '../models/endpoints';
 import { EMPTY_STRING } from '../models/main';
 import { CoreService } from './core.service';
 
 @Injectable()
 export class AbmntMonitoringService {
+  publicKey: any;
+
   constructor(
     private readonly _overlayService: AbmntOverlayService,
     private readonly _coreService: CoreService,
@@ -46,6 +48,14 @@ export class AbmntMonitoringService {
 
   fetchPresetFilter() {
     return this._http.get('/assets/data/preset_filter.json', {});
+  }
+
+  init(url: string) {
+    this._coreService.post(url, 'api/v1/init', {})
+      .subscribe((res) => {
+        this.publicKey = res?.data?.publicKey;
+        console.log({ publicKey: this.publicKey });
+      });
   }
 
   fetchLinuxLists(url: string): Observable<any> {
@@ -64,11 +74,13 @@ export class AbmntMonitoringService {
   }
 
   fetchLinuxServer() {
+    return;
     return this._coreService.postV2(EMPTY_STRING, LINUX_SERVERS_ENDPOINT, {})
       .pipe(mergeMap(this._afterGetDataSuccess.bind(this)));
   }
 
   getLinuxHostServer(payload: any) {
+    return;
     return this._coreService.postV2(EMPTY_STRING, LINUX_HOST_ENDPOINT, payload)
       .pipe(mergeMap(this._afterGetDataSuccess.bind(this)));
   }
@@ -114,7 +126,7 @@ export class AbmntMonitoringService {
   }
 
   fetchRestApiLists(url: string): Observable<any> {
-    return this._coreService.postV2(url, REST_API_LISTS_ENDPOINT, {})
+    return this._coreService.post(url, REST_API_LISTS_ENDPOINT, {})
       .pipe(mergeMap(this._afterGetDataSuccess.bind(this)));
   }
 
@@ -124,11 +136,13 @@ export class AbmntMonitoringService {
   }
 
   fetchRestApiServers() {
+    return;
     return this._coreService.postV2(EMPTY_STRING, REST_API_SERVERS_ENDPOINT, {})
       .pipe(mergeMap(this._afterGetDataSuccess.bind(this)));
   }
 
   getRestApiHostServer(payload: any) {
+    return;
     return this._coreService.postV2(EMPTY_STRING, REST_API_HOST_ENDPOINT, payload)
       .pipe(mergeMap(this._afterGetDataSuccess.bind(this)));
   }

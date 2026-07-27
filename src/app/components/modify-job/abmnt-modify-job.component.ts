@@ -12,7 +12,7 @@ import { filter, finalize } from 'rxjs';
 import { HIDE, shortScaleAnimation, SHOW } from '../../common/animation';
 import { customSecurityValidator, nvl, toCamelCaseHash } from '../../common/helper';
 import { CLOSE_SVG } from '../../common/svg';
-import { COLON_SYMBL, EMPTY_STRING, IAbmntServer, MONITORING_SPINNER, MONITORING_SWITCH_SITE, SCHEDULE_DATE_TYPE } from '../../models/main';
+import { COLON_SYMBL, EMPTY_STRING, IAbmntServer, MONITORING_SPINNER, SCHEDULE_DATE_TYPE } from '../../models/main';
 import { AbmntModifyJob } from '../../models/modify-job';
 import { AbmntDialogBoxService } from '../../service/dialog-box.service';
 import { AbmntMonitoringService } from '../../service/monitoring.service';
@@ -88,7 +88,7 @@ export class AbmntModifyJobComponent extends AbmntModifyJob implements AfterView
 
   ngAfterViewInit() {
     setTimeout(() => this.animationState = SHOW);
-    if (!this.data.isModifyJob) {
+    if (!this.data?.isModifyJob) {
       this.serverFilterList = this.data;
       this.onSelectServer(first(this.serverFilterList));
     } else {
@@ -100,7 +100,7 @@ export class AbmntModifyJobComponent extends AbmntModifyJob implements AfterView
 
   submit() {
     this._spinnerService.show(MONITORING_SPINNER);
-    this.data.isModifyJob ? this._modifyJob() : this._modifyServer();
+    this.data?.isModifyJob ? this._modifyJob() : this._modifyServer();
   }
 
   close() {
@@ -209,42 +209,42 @@ export class AbmntModifyJobComponent extends AbmntModifyJob implements AfterView
   }
 
   private _modifyServer() {
-    const { newServerName, newIp, newPort } = this.formGroups.value;
-    const _payload = {
-      serverName: this.selectedServer?.serverName,
-      newServerName,
-      host: newIp,
-      port: toNumber(newPort)
-    };
+    // const { newServerName, newIp, newPort } = this.formGroups.value;
+    // const _payload = {
+    //   serverName: this.selectedServer?.serverName,
+    //   newServerName,
+    //   host: newIp,
+    //   port: toNumber(newPort)
+    // };
 
-    let _obs$ = this._monitoringService.updateLinuxServer(_payload);
-    (this._selectedTab === MONITORING_SWITCH_SITE.REST_API) && (_obs$ = this._monitoringService.updateRestApiServer(_payload));
-    const _sub$ = _obs$
-      .pipe(
-        filter((res) => !isEmpty(res)),
-        finalize(() => this._spinnerService.hide(MONITORING_SPINNER))
-      )
-      .subscribe((res: any) => {
-        !isEmpty(res) && this._dialogBoxService.openDialogBox('Success', `Server has been updated`, 'SUCCESS');
-        this.close();
-        setTimeout(() => _sub$.unsubscribe());
-      });
+    // let _obs$ = this._monitoringService.updateLinuxServer(_payload);
+    // (this._selectedTab === MONITORING_SWITCH_SITE.REST_API) && (_obs$ = this._monitoringService.updateRestApiServer(_payload));
+    // const _sub$ = _obs$
+    //   .pipe(
+    //     filter((res) => !isEmpty(res)),
+    //     finalize(() => this._spinnerService.hide(MONITORING_SPINNER))
+    //   )
+    //   .subscribe((res: any) => {
+    //     !isEmpty(res) && this._dialogBoxService.openDialogBox('Success', `Server has been updated`, 'SUCCESS');
+    //     this.close();
+    //     setTimeout(() => _sub$.unsubscribe());
+    //   });
   }
 
   private _getHostServer() {
-    let _obs$ = this._monitoringService.getLinuxHostServer(this.selectedServer);
-    (this._selectedTab === MONITORING_SWITCH_SITE.REST_API) && (_obs$ = this._monitoringService.getRestApiHostServer(this.selectedServer));
-    const _sub$ = _obs$
-      .pipe(filter((res) => !isEmpty(res)))
-      .subscribe((res: any) => {
-        const _host: IAbmntServer = first(res);
-        this.formGroups.patchValue({
-          port: nvl(_host?.port, EMPTY_STRING),
-          ip: nvl(_host?.host, EMPTY_STRING)
-        });
+    // let _obs$ = this._monitoringService.getLinuxHostServer(this.selectedServer);
+    // (this._selectedTab === MONITORING_SWITCH_SITE.REST_API) && (_obs$ = this._monitoringService.getRestApiHostServer(this.selectedServer));
+    // const _sub$ = _obs$
+    //   .pipe(filter((res) => !isEmpty(res)))
+    //   .subscribe((res: any) => {
+    //     const _host: IAbmntServer = first(res);
+    //     this.formGroups.patchValue({
+    //       port: nvl(_host?.port, EMPTY_STRING),
+    //       ip: nvl(_host?.host, EMPTY_STRING)
+    //     });
 
-        setTimeout(() => _sub$.unsubscribe());
-      })
+    //     setTimeout(() => _sub$.unsubscribe());
+    //   })
   }
 
   private _initFormGroup() {

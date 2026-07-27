@@ -49,7 +49,7 @@ export class AbmntAddServerComponent implements AfterViewInit {
   }
 
   ngAfterViewInit() {
-    setTimeout(() => this.animationState = SHOW);
+    this.animationState = SHOW;
     const _inputServer = this.serverInput.nativeElement;
     _inputServer.focus();
     this._cdr.detectChanges();

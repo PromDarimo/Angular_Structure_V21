@@ -8,15 +8,49 @@
 
       <span class="abmnt__header_title"></span>
     </div>
+
+    <mat-tab-group
+      *ngIf="isUserloggedIn"
+      disableRipple="true"
+      class="abmnt__header_toggle"
+      (selectedTabChange)="onTabChange($event)"
+    >
+      <mat-tab>
+        <ng-template mat-tab-label>
+          <mat-icon
+            aria-label="Linux Job"
+            class="abmnt__header_toggle_icon"
+          ></mat-icon>
+          Linux Job
+        </ng-template>
+      </mat-tab>
+
+      <mat-tab>
+        <ng-template mat-tab-label>
+          <mat-icon
+            aria-label="Rest Api"
+            class="abmnt__header_toggle_icon"
+          ></mat-icon>
+          Rest Api
+        </ng-template>
+      </mat-tab>
+    </mat-tab-group>
   </div>
 
   <div
     *ngIf="isUserloggedIn"
     class="abmnt__header_actions"
   >
+    <abmnt-monitoring-filter
+      [selectedTab]="selectedTab"
+      [filterGirdApi]="filterGirdApi"
+      (requestLinuxUrl)="requestLinuxUrl($event)"
+      (requestApiUrl)="requestApiUrl($event)"
+    ></abmnt-monitoring-filter>
 
     <button
       mat-button
+      type="button"
       class="abmnt__header_user_menu"
       [matMenuTriggerFor]="menu"
     >
